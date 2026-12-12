@@ -1,0 +1,114 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+/* Three measured figures under the hero, each with a short label; their
+   sources are named under the questions (#faq) and are in docs/. */
+import { copy } from '../data/i18n';
+import { BENCH, MEASURED, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const t = copy[Astro.props.lang];
+const p = t.proof;
+const num = new Intl.NumberFormat(t.htmlLang);
+const scroll = Math.round((1 - BENCH.scrolling.vitral / BENCH.scrolling.flat) * 100);
+/* The window figure is the range of the runs, so it is shown as it is,
+   without counting up. */
+const drags = MEASURED.drag.runs.map((r) => Math.floor(r.none / r.copies));
+const dragLow = Math.min(...drags);
+const dragHigh = Math.max(...drags);
+const counters = [
+  { to: scroll, kind: 'percent', suffix: '' },
+  null,
+  { to: MEASURED.audio.lane, kind: 'num', suffix: ' ms' },
+];
+const values = [
+  new Intl.NumberFormat(t.htmlLang, { style: 'percent' }).format(scroll / 100),
+  `${num.format(dragLow)}–${num.format(dragHigh)}×`,
+  `${num.format(MEASURED.audio.lane)} ms`,
+];
+---
+<section class="section proof" aria-label={p.label}>
+  <div class="wrap">
+    <dl class="cells cells-3">
+      {p.items.map((item, i) => (
+        <div class="cell">
+          <dt
+            class="num"
+            data-count-to={counters[i]?.to}
+            data-count-kind={counters[i]?.kind}
+            data-count-suffix={counters[i]?.suffix}
+          >{values[i]}</dt>
+          <dd>{item.label}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+<style>
+  .cells-3 {
+    border-top: 0;
+  }
+  .cells-3 > * {
+    border-bottom: 0;
+  }
+  .cell {
+    padding: 28px var(--pad) 30px;
+  }
+  dt {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: clamp(30px, 3.2vw, 40px);
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    color: var(--fg-strong);
+  }
+  dd {
+    margin-top: 6px;
+    font-size: 15px;
+    color: var(--fg);
+  }
+  @media (max-width: 900px) {
+    .cells-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .cells-3 > * {
+      border-right: 1px solid var(--line) !important;
+      border-bottom: 0;
+    }
+    .cells-3 > :last-child {
+      border-right: 0 !important;
+    }
+    .cell {
+      padding: 22px 14px 24px;
+    }
+    dd {
+      font-size: 13px;
+    }
+  }
+  @media (max-width: 560px) {
+    .cells-3 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .cells-3 > * {
+      border-right: 0 !important;
+      border-bottom: 1px solid var(--line);
+    }
+    .cells-3 > :last-child {
+      border-bottom: 0;
+    }
+    .cell {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      padding: 16px var(--pad);
+    }
+    dt {
+      flex: none;
+      min-width: 6.2ch;
+      font-size: 28px;
+      white-space: nowrap;
+    }
+    dd {
+      margin-top: 0;
+      font-size: 14px;
+    }
+  }
+</style>

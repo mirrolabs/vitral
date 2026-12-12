@@ -1,0 +1,78 @@
+name: Display driver
+
+# Builds Vitral's display driver for Windows (drivers/windows) with the
+# Windows Driver Kit, then installs it on the runner and checks that it adds
+# and removes displays (drivers/windows/test.ps1). The driver package is kept
+# as an artifact; the Binaries workflow puts it in the Windows package, where
+# vitral-windows signs it for the computer that installs it.
+on:
+  push:
+    paths: ["drivers/windows/**", ".github/workflows/driver.yml"]
+  pull_request:
+    paths: ["drivers/windows/**", ".github/workflows/driver.yml"]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      # What to build: a tag such as refs/tags/v0.1.0 (the Release workflow,
+      # through Binaries); empty for the commit the caller runs on.
+      ref:
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: microsoft/setup-msbuild@6fb02220983dee41ce7ae257b6f4d8f9bf5ed4ce # v2.0.0
+        with:
+          # The Driver Kit's INF checker comes for 64-bit builds only.
+          msbuild-architecture: x64
+      - name: Build
+        run: >-
+          msbuild drivers/windows/VitralDisplay.vcxproj /m /nologo
+          /p:Configuration=Release /p:Platform=x64
+          /p:OutDir=${{ github.workspace }}\out\
+      - name: Where IddCx's library is, if the build failed
+        if: failure()
+        shell: pwsh
+        run: Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\Lib" -Recurse -Filter IddCxStub.lib | Select-Object -ExpandProperty FullName
+      - name: Collect the package
+        shell: pwsh
+        run: |
+          # The Driver Kit puts the package (with its catalog) in a folder
+          # named after the project.
+          $package = 'out\VitralDisplay'
+          if (-not (Test-Path $package)) { Get-ChildItem -Recurse out | Format-Table FullName; throw 'no package' }
+          New-Item -ItemType Directory driver | Out-Null
+          foreach ($name in 'VitralDisplay.inf', 'VitralDisplay.dll', 'VitralDisplay.cat') {
+            $found = Get-ChildItem $package | Where-Object { $_.Name -ieq $name } | Select-Object -First 1
+            if ($found) { Copy-Item $found.FullName (Join-Path driver $name) }
+          }
+          Get-ChildItem driver | Format-Table Name, Length
+          foreach ($name in 'VitralDisplay.inf', 'VitralDisplay.dll', 'VitralDisplay.cat') {
+            if (-not (Test-Path (Join-Path driver $name))) { throw "missing $name" }
+          }
+      - name: Install and test on this runner
+        shell: pwsh
+        run: drivers/windows/test.ps1 -Package driver
+      - name: Driver errors, if any
+        if: failure()
+        shell: pwsh
+        run: |
+          Get-WinEvent -LogName System -MaxEvents 200 |
+            Where-Object { $_.ProviderName -match 'WUDF|DriverFrameworks|UserPnp|Kernel-PnP' } |
+            Format-List TimeCreated, Id, ProviderName, Message
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: vitral-display-driver
+          path: |
+            driver/VitralDisplay.inf
+            driver/VitralDisplay.dll
+            driver/VitralDisplay.cat

@@ -1,0 +1,180 @@
+// SPDX-License-Identifier: CC-BY-4.0
+import type { Copy } from './es';
+
+const zh: Copy = {
+  htmlLang: 'zh-Hans',
+  meta: {
+    title: '平板、手机当电脑副屏（第二屏幕）— Vitral',
+    description:
+      '把平板、手机、iPad 或旧笔记本变成 Windows 或 Linux 电脑的副屏，通过 Wi-Fi 无线扩展屏幕，或用 USB-C 连接。免费开源，设备上无需安装。',
+    imageAlt: 'Vitral：任何屏幕，都是又一台显示器。平板或手机作为 Windows 或 Linux 电脑的第二屏幕。',
+    ogLine: '平板、手机当电脑副屏。',
+    howTo: '如何把平板或手机当作电脑副屏',
+  },
+  intro: {
+    title: 'Vitral 是什么？',
+    text: 'Vitral 是一款免费开源软件，可以通过 Wi-Fi 或 USB-C，把手机、平板或任何浏览器变成 Windows 或 Linux 电脑的扩展显示器，设备上无需安装任何东西。文字逐像素清晰显示，只有画面在动的部分才以视频传输，连接全程端到端加密。',
+  },
+  nav: {
+    how: '工作原理',
+    difference: '有何不同',
+    features: '功能',
+    security: '安全',
+    faq: '常见问题',
+    download: '下载',
+    code: '源代码',
+    language: '语言',
+    skip: '跳到正文',
+  },
+  hero: {
+    title: '任何屏幕，都是又一台显示器。',
+    sub: '把平板或手机当作电脑副屏，无需安装。',
+    ctaDownload: '下载',
+    ctaOpen: '在此设备上打开',
+    scene: {
+      label: '一台笔记本电脑的桌面通过 ML-KEM-768 加密连接扩展到一台平板和一部手机上。一个窗口随光标滑到平板：移动时以视频传输，停下后恢复为精确画面。手机播放声音。',
+      laptop: '电脑',
+      tablet: '平板 · 扩展',
+      phone: '手机 · 声音',
+      exact: '精确',
+      video: '视频',
+      sound: '声音在这里',
+      docTitle: '文字逐像素清晰。',
+      pause: '暂停',
+      play: '播放',
+    },
+  },
+  proof: {
+    label: '实测',
+    items: [
+      { label: '滚动时减少的数据量' },
+      { label: '移动窗口时减少的数据量' },
+      { label: '声音延迟' },
+    ],
+  },
+  steps: {
+    kicker: '工作原理',
+    title: '三步即可多一块屏幕。',
+    items: [
+      { title: '安装', desc: '在 Windows 或 Linux 电脑上安装 Vitral。' },
+      { title: '扫码', desc: '用设备扫描二维码。' },
+      { title: '完成', desc: '多了一块屏幕。' },
+    ],
+    usb: '也可以用 USB-C 线连接，无需 Wi-Fi。',
+    devicesLabel: '支持的设备',
+    devices: ['手机', '平板 / iPad', '笔记本电脑', 'Raspberry Pi'],
+  },
+  diff: {
+    kicker: '有何不同',
+    title: '静止时清晰，移动时流畅。',
+    lead: '文字精确；只有在动的地方才用视频。',
+    demo: {
+      label: '图块示意图：一个窗口在移动；它经过的图块变为视频，停下后又恢复为精确画面。',
+      hint: '拖动窗口或使用方向键。以四分之一速度演示。',
+      moving: '移动中 · 视频',
+      still: '静止 · 精确',
+      videoTiles: '个图块为视频',
+      pause: '暂停',
+      play: '播放动画',
+    },
+    kinds: [
+      { name: '精确', desc: '无损文字；画面静止时不发送任何数据。' },
+      { name: '视频', desc: '只用在画面变动处，由 GPU 编码。' },
+      { name: '复制', desc: '移动的内容直接在设备上复制。' },
+    ],
+  },
+  features: {
+    kicker: '功能',
+    title: '显示器能做的，它都能做。',
+    items: [
+      { title: '声音', desc: '电脑的声音在设备上播放。' },
+      { title: 'Windows 和 Linux', desc: 'Windows 10 和 11、GNOME、KDE Plasma、Sway、Hyprland 及 Raspberry Pi OS。' },
+      { title: '多块屏幕', desc: '可同时连接多台设备。' },
+      { title: '触控', desc: '在设备上点按和输入。' },
+    ],
+  },
+  security: {
+    kicker: '安全',
+    items: [
+      { title: '后量子加密', desc: 'ML-KEM-768 + X25519' },
+      { title: '仅限局域网', desc: '无需账号，不经云端' },
+      { title: '开源', desc: 'AGPL-3.0' },
+    ],
+    report: '发现安全问题？请私下报告。',
+  },
+  download: {
+    kicker: '下载',
+    title: '下载 Vitral。',
+    dim: '免费。',
+    preview: '预览版',
+    soon: '即将推出',
+    windows: { name: 'Windows', detail: 'Windows 10 和 11 · x86-64', button: '下载 Windows 版' },
+    linux: { name: 'Linux', detail: 'GNOME、KDE Plasma、Sway、Hyprland · x86-64', button: '下载 Linux 版' },
+    pi: { name: 'Raspberry Pi', tag: '指南', detail: 'Pi 4 和 5 · Raspberry Pi OS', button: '阅读指南' },
+    open: { title: '在此设备上打开', desc: '要用它当屏幕？从这里开始。', button: '打开' },
+    install: {
+      title: '一条命令安装',
+      windows: 'Windows · 在 PowerShell 中',
+      linux: 'Linux · 在终端中',
+      note: '仅为当前用户安装，无需管理员权限。先校验 SHA-256，再打开 Vitral。',
+      script: '阅读脚本',
+      copy: '复制',
+      copied: '已复制',
+    },
+    guide: {
+      title: '分步指南。',
+      dim: 'Windows，使用 .zip。',
+      steps: [
+        '在本页下载 Windows 版 Vitral。',
+        '将文件解压到一个文件夹，例如“文档”。不要直接在 .zip 里打开程序。',
+        '打开 vitral.exe。如果蓝色界面提示“Windows 已保护你的电脑”，先点“更多信息”，再点“仍要运行”。',
+        '在 Vitral 中选择共享屏幕的方式，然后用手机或平板扫描二维码。',
+      ],
+      whyTitle: '为什么 Windows 会提示？',
+      why: '这个测试版尚未签名，所以 Windows 不认识发布者。代码是开源的，每个下载都可以校验。只有从 vitral.sh 或 GitHub 下载的 Vitral 才应继续。',
+      mock: {
+        title: 'Windows 已保护你的电脑',
+        more: '更多信息',
+        run: '仍要运行',
+        dont: '不运行',
+        alt: '蓝色 Windows 界面示意图：先点“更多信息”，再点“仍要运行”。',
+      },
+    },
+    verify: {
+      title: '校验下载',
+      sha: '将它的 SHA-256 与公布的列表比对：',
+      attest: '确认它是 GitHub 用这份代码构建的：',
+    },
+  },
+  faq: {
+    kicker: '问题',
+    title: '常见问题。',
+    items: [
+      { q: '平板或手机可以当电脑副屏吗？', a: '可以。Vitral 能把平板、手机、iPad 或笔记本变成 Windows 或 Linux 电脑的副屏：设备扫描 Vitral 显示的二维码，就成为又一块屏幕，可扩展也可镜像。' },
+      { q: '手机或平板上需要安装什么吗？', a: '不需要。只有电脑运行 Vitral；手机或平板扫描二维码后，在浏览器中打开一个页面即可。' },
+      { q: 'Vitral 支持哪些电脑？', a: 'Vitral 支持 Windows 10 和 11，以及使用 GNOME、KDE Plasma、Sway、Hyprland 或 Raspberry Pi OS 的 Linux。Mac 可以在浏览器中作为屏幕，但不能共享自己的屏幕。' },
+      { q: 'Linux 上能把平板当副屏吗？', a: '能。在 GNOME、KDE Plasma、Sway 和 Hyprland 上，Vitral 会把平板或手机添加为 Linux 桌面的又一台显示器，窗口可以像拖到任何显示器一样拖过去。' },
+      { q: 'Vitral 能通过 Wi-Fi 无线使用吗？', a: '能。Vitral 通过局域网 Wi-Fi 无线工作，不需要线缆。USB-C 线是可选的：连接更稳定，而且不需要 Wi-Fi。' },
+      { q: '可以添加几块屏幕？', a: '使用 Vitral，多台设备可以同时作为屏幕，每台都是独立的显示器。能流畅运行几台，取决于电脑和 Wi-Fi。' },
+      { q: '我的屏幕画面会经过服务器吗？', a: '不会。Vitral 以端到端加密的方式，通过局域网或 USB 线把屏幕直接从电脑发送到设备，无需账号，也不经过云端。' },
+      { q: 'Vitral 免费吗？', a: '免费。Vitral 是基于 AGPL-3.0 许可的免费开源软件。如需商业许可，请发邮件至 hola@mirrolabs.com。' },
+    ],
+    sources: '这些数字均在代码库中实测：',
+  },
+  support: {
+    title: '支持 Vitral',
+    text: 'Vitral 免费且开源。如果它对你有帮助，请我们喝杯咖啡，让它继续成长。',
+    external: '打开外部页面',
+  },
+  contact: {
+    sub: '合作与授权',
+    by: '出品方',
+    donate: '请我喝杯咖啡',
+  },
+  footer: {
+    rights: 'Vitral 是一个开源项目。',
+    made: '哥伦比亚制造',
+  },
+};
+
+export default zh;

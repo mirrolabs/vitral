@@ -1,0 +1,46 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+/*
+ * One pencil drawing (data/raspberry/sketch.ts) as inline SVG: lit screens
+ * under the strokes, then the strokes, then labels, pixel blocks and small
+ * moving details. Each part carries when it appears (--t) and how long it
+ * takes to draw (--u); guide.css draws it live once it is in view, or shows
+ * it finished where motion is reduced, without script and in print.
+ */
+import type { Sketch } from '../../data/raspberry/sketch';
+interface Props {
+  sketch: Sketch;
+  viewBox: string;
+  label?: string;
+  class?: string;
+}
+const { sketch, viewBox, label, class: cls } = Astro.props;
+/** Seconds, as short as CSS takes them (0.20 → .2s). */
+const S = (v: number) => `${Math.max(0, v).toFixed(2).replace(/0+$/, '').replace(/\.$/, '').replace(/^0(?=\.)/, '')}s`;
+const T = (t: number) => `--t:${S(t)}`;
+const n = (v: number) => Math.round(v * 10) / 10;
+const glows = sketch.extras.filter((e) => e.e === 'glow');
+const rest = sketch.extras.filter((e) => e.e !== 'glow');
+---
+<svg class:list={['ink', 'draw', cls]} viewBox={viewBox} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'} data-draw>
+  {glows.map((g) => g.e === 'glow' && <rect class="glow fade" x={n(g.x)} y={n(g.y)} width={n(g.w)} height={n(g.h)} rx={n(g.r)} style={T(g.t)} />)}
+  <g class="pen">{sketch.strokes.map((p) => <path class={p.c} d={p.d} pathLength="1" style={`${T(p.t)};--u:${S(p.u)}`} />)}</g>
+  {rest.map((e) => {
+    switch (e.e) {
+      case 'text':
+        return <text class={`${e.cls} fade`} x={n(e.x)} y={n(e.y)} font-size={n(e.size)} text-anchor={e.anchor} textLength={e.w === undefined ? undefined : n(e.w)} lengthAdjust={e.w === undefined ? undefined : 'spacingAndGlyphs'} style={T(e.t)}>{e.text}</text>;
+      case 'blocks':
+        return e.cells.map(([c, r], i) => <rect class={`${e.cls} fade`} x={n(e.x + c * e.g)} y={n(e.y + r * e.g)} width={n(e.s)} height={n(e.s)} style={T(e.t + i * e.dt)} />);
+      case 'led':
+        return <rect class="led" x={n(e.x - e.r)} y={n(e.y - e.r)} width={n(e.r * 2)} height={n(e.r * 2)} style={T(e.t)} />;
+      case 'tap':
+        return <circle class="tap" cx={n(e.x)} cy={n(e.y)} r={n(e.r)} style={T(e.t)} />;
+      case 'scan':
+        return <line class="scan" x1={n(e.x)} y1={n(e.y)} x2={n(e.x + e.w)} y2={n(e.y)} style={`${T(e.t)};--h:${n(e.h)}px`} />;
+      case 'caret':
+        return <rect class="caret" x={n(e.x)} y={n(e.y)} width={n(e.w)} height={n(e.h)} style={T(e.t)} />;
+      default:
+        return null;
+    }
+  })}
+</svg>

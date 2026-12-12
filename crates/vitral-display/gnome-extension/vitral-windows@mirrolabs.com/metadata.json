@@ -1,0 +1,8 @@
+{
+  "uuid": "vitral-windows@mirrolabs.com",
+  "name": "Vitral window list",
+  "description": "Tells Vitral's sender where the windows are, so that a device copies a moved window instead of receiving it again; lists them, and moves one to a monitor when a paired device asks to bring it to its screen.",
+  "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
+  "url": "https://github.com/mirrolabs/vitral",
+  "version": 4
+}

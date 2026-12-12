@@ -1,0 +1,180 @@
+// SPDX-License-Identifier: CC-BY-4.0
+import type { Copy } from './es';
+
+const de: Copy = {
+  htmlLang: 'de',
+  meta: {
+    title: 'Tablet oder Handy als zweiter Monitor für PC — Vitral',
+    description:
+      'Tablet, Handy, iPad oder Laptop als zweiten Monitor für Windows oder Linux nutzen, per WLAN oder USB-C. Kostenlos, Open Source, ohne Installation am Gerät.',
+    imageAlt: 'Vitral: Jeder Bildschirm, ein Monitor mehr. Ein Tablet oder Handy als zweiter Bildschirm eines Windows- oder Linux-PCs.',
+    ogLine: 'Dein Tablet oder Handy als zweiter Monitor.',
+    howTo: 'So nutzt du ein Tablet oder Handy als zweiten Monitor',
+  },
+  intro: {
+    title: 'Was ist Vitral?',
+    text: 'Vitral ist kostenlose Open-Source-Software, die ein Handy, ein Tablet oder jeden Browser zu einem zusätzlichen Monitor für einen Windows- oder Linux-PC macht, per WLAN oder USB-C, ohne Installation auf dem Gerät. Text kommt pixelgenau an, nur was sich bewegt, läuft als Video, und die Verbindung ist Ende-zu-Ende-verschlüsselt.',
+  },
+  nav: {
+    how: 'So funktioniert’s',
+    difference: 'Was anders ist',
+    features: 'Funktionen',
+    security: 'Sicherheit',
+    faq: 'Fragen',
+    download: 'Download',
+    code: 'Code',
+    language: 'Sprache',
+    skip: 'Zum Inhalt springen',
+  },
+  hero: {
+    title: 'Jeder Bildschirm, ein Monitor mehr.',
+    sub: 'Nutze dein Tablet oder Handy als zweiten Monitor für deinen PC – ohne Installation.',
+    ctaDownload: 'Herunterladen',
+    ctaOpen: 'Auf diesem Gerät öffnen',
+    scene: {
+      label: 'Ein Laptop, dessen Desktop sich über eine ML-KEM-768-verschlüsselte Verbindung auf ein Tablet und ein Smartphone erweitert. Ein Fenster wandert samt Cursor zum Tablet: in Bewegung als Video, im Stillstand wieder exakt. Das Smartphone spielt den Ton.',
+      laptop: 'Computer',
+      tablet: 'Tablet · erweitert',
+      phone: 'Smartphone · Ton',
+      exact: 'exakt',
+      video: 'Video',
+      sound: 'Ton hier',
+      docTitle: 'Scharfer Text, Pixel für Pixel.',
+      pause: 'Anhalten',
+      play: 'Abspielen',
+    },
+  },
+  proof: {
+    label: 'Gemessen',
+    items: [
+      { label: 'weniger Daten beim Scrollen' },
+      { label: 'weniger Daten beim Fensterziehen' },
+      { label: 'Tonverzögerung' },
+    ],
+  },
+  steps: {
+    kicker: 'So funktioniert’s',
+    title: 'Ein zweiter Bildschirm in drei Schritten.',
+    items: [
+      { title: 'Installieren', desc: 'Vitral, auf deinem Windows- oder Linux-PC.' },
+      { title: 'Scannen', desc: 'Den QR-Code, mit dem Gerät.' },
+      { title: 'Fertig', desc: 'Ein Bildschirm mehr.' },
+    ],
+    usb: 'Auch per USB-C-Kabel, ohne WLAN.',
+    devicesLabel: 'Unterstützte Geräte',
+    devices: ['Smartphone', 'Tablet / iPad', 'Laptop', 'Raspberry Pi'],
+  },
+  diff: {
+    kicker: 'Was anders ist',
+    title: 'Scharf im Stillstand. Flüssig in Bewegung.',
+    lead: 'Exakter Text; Video nur, wo sich etwas bewegt.',
+    demo: {
+      label: 'Kacheldiagramm: Ein Fenster bewegt sich; die überstrichenen Kacheln werden zu Video und nach dem Anhalten wieder exakt.',
+      hint: 'Ziehe das Fenster oder nutze die Pfeiltasten. In Viertelgeschwindigkeit.',
+      moving: 'In Bewegung · Video',
+      still: 'Ruhend · exakt',
+      videoTiles: 'Kacheln als Video',
+      pause: 'Anhalten',
+      play: 'Animieren',
+    },
+    kinds: [
+      { name: 'Exakt', desc: 'Verlustfreier Text; ein ruhendes Bild sendet nichts.' },
+      { name: 'Video', desc: 'Nur, wo sich etwas bewegt, per GPU.' },
+      { name: 'Kopie', desc: 'Bewegtes kopiert das Gerät selbst.' },
+    ],
+  },
+  features: {
+    kicker: 'Funktionen',
+    title: 'Alles, was ein Monitor kann.',
+    items: [
+      { title: 'Ton', desc: 'Der Ton des PCs spielt auf dem Gerät.' },
+      { title: 'Windows und Linux', desc: 'Windows 10 und 11, GNOME, KDE Plasma, Sway, Hyprland und Raspberry Pi OS.' },
+      { title: 'Mehrere Bildschirme', desc: 'Mehrere Geräte gleichzeitig.' },
+      { title: 'Touch', desc: 'Tippen und schreiben auf dem Gerät.' },
+    ],
+  },
+  security: {
+    kicker: 'Sicherheit',
+    items: [
+      { title: 'Post-Quanten', desc: 'ML-KEM-768 + X25519' },
+      { title: 'Nur im lokalen Netz', desc: 'Kein Konto, keine Cloud' },
+      { title: 'Open Source', desc: 'AGPL-3.0' },
+    ],
+    report: 'Ein Sicherheitsproblem? Melde es vertraulich.',
+  },
+  download: {
+    kicker: 'Download',
+    title: 'Vitral herunterladen.',
+    dim: 'Kostenlos.',
+    preview: 'Vorabversion',
+    soon: 'Demnächst',
+    windows: { name: 'Windows', detail: 'Windows 10 und 11 · x86-64', button: 'Für Windows herunterladen' },
+    linux: { name: 'Linux', detail: 'GNOME, KDE Plasma, Sway, Hyprland · x86-64', button: 'Für Linux herunterladen' },
+    pi: { name: 'Raspberry Pi', tag: 'Anleitung', detail: 'Pi 4 und 5 · Raspberry Pi OS', button: 'Zur Anleitung' },
+    open: { title: 'Auf diesem Gerät öffnen', desc: 'Wird es der Bildschirm? Hier starten.', button: 'Öffnen' },
+    install: {
+      title: 'Mit einem Befehl installieren',
+      windows: 'Windows · in PowerShell',
+      linux: 'Linux · im Terminal',
+      note: 'Nur für deinen Benutzer, ohne Administrator. Prüft die SHA-256 und öffnet dann Vitral.',
+      script: 'Skript lesen',
+      copy: 'Kopieren',
+      copied: 'Kopiert',
+    },
+    guide: {
+      title: 'Schritt für Schritt.',
+      dim: 'Windows, mit der .zip.',
+      steps: [
+        'Lade Vitral für Windows auf dieser Seite herunter.',
+        'Entpacke die Datei in einen Ordner, zum Beispiel unter Dokumente. Öffne die Programme nicht direkt in der .zip.',
+        'Öffne vitral.exe. Zeigt ein blauer Bildschirm „Der Computer wurde durch Windows geschützt“, klicke auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“.',
+        'Wähle in Vitral, wie der Bildschirm geteilt wird, und scanne den QR-Code mit Smartphone oder Tablet.',
+      ],
+      whyTitle: 'Warum warnt Windows?',
+      why: 'Diese Beta ist noch nicht signiert, daher kennt Windows den Herausgeber nicht. Der Code ist offen, und jeder Download lässt sich prüfen. Fahre nur fort, wenn du Vitral von vitral.sh oder GitHub geladen hast.',
+      mock: {
+        title: 'Der Computer wurde durch Windows geschützt',
+        more: 'Weitere Informationen',
+        run: 'Trotzdem ausführen',
+        dont: 'Nicht ausführen',
+        alt: 'Illustration des blauen Windows-Bildschirms: erst „Weitere Informationen“, dann „Trotzdem ausführen“.',
+      },
+    },
+    verify: {
+      title: 'Prüfe deinen Download',
+      sha: 'Vergleiche die SHA-256 mit der veröffentlichten Liste:',
+      attest: 'Prüfe, dass GitHub ihn aus diesem Code gebaut hat:',
+    },
+  },
+  faq: {
+    kicker: 'Fragen',
+    title: 'Häufige Fragen.',
+    items: [
+      { q: 'Kann ich mein Tablet oder Handy als zweiten Monitor nutzen?', a: 'Ja. Vitral macht ein Tablet, Handy, iPad oder einen Laptop zum zweiten Monitor eines Windows- oder Linux-PCs: Das Gerät scannt den QR-Code, den Vitral zeigt, und wird ein weiterer Bildschirm, erweitert oder gespiegelt.' },
+      { q: 'Muss ich auf dem Handy oder Tablet etwas installieren?', a: 'Nein. Nur der Computer führt Vitral aus; das Handy oder Tablet öffnet beim Scannen des QR-Codes eine Seite im Browser.' },
+      { q: 'Mit welchen Computern funktioniert Vitral?', a: 'Vitral läuft unter Windows 10 und 11 sowie unter Linux mit GNOME, KDE Plasma, Sway, Hyprland oder Raspberry Pi OS. Ein Mac kann im Browser Bildschirm sein, aber seinen eigenen nicht teilen.' },
+      { q: 'Kann ich ein Tablet unter Linux als zweiten Monitor nutzen?', a: 'Ja. Unter GNOME, KDE Plasma, Sway und Hyprland fügt Vitral das Tablet oder Handy als weiteren Monitor des Linux-Desktops hinzu, und Fenster wandern darauf wie auf jeden Monitor.' },
+      { q: 'Funktioniert Vitral per WLAN, ohne Kabel?', a: 'Ja. Vitral funktioniert über das lokale WLAN, ohne Kabel. Ein USB-C-Kabel ist optional: Es gibt eine stabilere Verbindung und braucht kein WLAN.' },
+      { q: 'Wie viele Bildschirme kann ich hinzufügen?', a: 'Mit Vitral können mehrere Geräte gleichzeitig Bildschirme sein, jedes ein eigener Monitor. Wie viele flüssig laufen, hängt vom Computer und vom WLAN ab.' },
+      { q: 'Läuft mein Bildschirm über einen Server?', a: 'Nein. Vitral sendet den Bildschirm Ende-zu-Ende-verschlüsselt direkt vom Computer zum Gerät, über das lokale Netz oder ein USB-Kabel, ohne Konto und ohne Cloud.' },
+      { q: 'Ist Vitral kostenlos?', a: 'Ja. Vitral ist kostenlos und Open Source unter der AGPL-3.0. Für eine kommerzielle Lizenz schreib an hola@mirrolabs.com.' },
+    ],
+    sources: 'Die Zahlen, gemessen im Repository:',
+  },
+  support: {
+    title: 'Vitral unterstützen',
+    text: 'Vitral ist kostenlos und Open Source. Wenn es dir hilft, spendier uns einen Kaffee, damit es weiter wächst.',
+    external: 'Öffnet eine externe Seite',
+  },
+  contact: {
+    sub: 'Zusammenarbeit und Lizenzen',
+    by: 'Ein Projekt von',
+    donate: 'Einen Kaffee spendieren',
+  },
+  footer: {
+    rights: 'Vitral ist ein Open-Source-Projekt.',
+    made: 'Hergestellt in Kolumbien',
+  },
+};
+
+export default de;

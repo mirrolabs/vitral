@@ -1,0 +1,27 @@
+[package]
+name = "vitral-engine"
+description = "Sender side of the Vitral display protocol: mirrors the receiver's layers and sends only changes"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme = "README.md"
+keywords = ["vitral", "remote-display", "protocol", "layers", "screen-sharing"]
+categories = ["network-programming", "multimedia::video", "graphics"]
+
+[dependencies]
+vitral-proto.workspace = true
+vitral-codec = { workspace = true, features = ["zstd-encode"] }
+rayon.workspace = true
+
+# The crate documentation's example and `examples/loopback.rs`: the receiver
+# that the engine's messages are checked against, joined by an in-memory link.
+[dev-dependencies]
+vitral-receiver-core.workspace = true
+vitral-transport.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,282 @@
+name: Release
+
+# Publishes a GitHub release for a version tag (docs/releasing.md): the
+# application for Windows and Linux, built by the Binaries workflow from the
+# tag and packed by scripts/package-downloads.sh under the names the
+# one-command installers ask for (website/public/install.sh and install.ps1):
+#   vitral-windows-x86_64.zip, vitral-linux-x86_64.tar.gz
+# and, to check them:
+#   <package>.sha256, SHA256SUMS     their SHA-256
+#   <file>.sigstore.json             Sigstore bundle (cosign, keyless), for
+#                                    each package and SHA256SUMS
+#   <file>.asc                       detached GPG signature, for each package
+#                                    and SHA256SUMS, only where a GPG key is
+#                                    configured (GPG_PRIVATE_KEY)
+# and GitHub's build provenance attestation of the packages
+# (gh attestation verify <package> --repo mirrolabs/vitral).
+#
+# Started by pushing a tag such as v0.1.0 or v0.1.0-beta (a hyphen makes it a
+# pre-release), or by hand (Actions > Release > Run workflow) for a tag that
+# exists, to publish it again: choose that tag under "Use workflow from" and
+# type it in "tag", so that the signatures name the tag.
+#
+# Sigstore signatures and attestations record the repository and the workflow
+# in public logs, and attestations need a public repository (or GitHub
+# Enterprise Cloud): both steps run only once the repository is public, as in
+# the Binaries workflow. While it is private, a release carries the SHA-256
+# and, if configured, the GPG signatures only.
+#
+# Secrets (Settings > Secrets and variables > Actions), all optional:
+#   GPG_PRIVATE_KEY, GPG_PASSPHRASE    the release key, armored (docs/releasing.md)
+#   WINDOWS_SIGNING_CERTIFICATE, WINDOWS_SIGNING_PASSWORD
+#                                      Authenticode, as in the Binaries workflow
+# None is ever kept in the repository.
+#
+# Third-party actions are pinned to a full commit SHA, with the version it
+# was tagged as in a comment.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to publish (e.g. v0.1.0-beta); run the workflow from that same tag"
+        type: string
+        required: true
+
+permissions: {}
+
+# One run per tag; a run in progress is not cut short.
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Check the tag
+    runs-on: ubuntu-latest
+    permissions: {}
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+      prerelease: ${{ steps.tag.outputs.prerelease }}
+    steps:
+      - id: tag
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+          REF: ${{ github.ref }}
+        run: |
+          # vMAJOR.MINOR.PATCH with an optional -suffix, as Semantic Versioning.
+          if ! printf '%s' "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$'; then
+            echo "::error::$TAG is not a version tag such as v0.1.0 or v0.1.0-beta"
+            exit 1
+          fi
+          # The Sigstore certificate names the ref the workflow runs from: it
+          # must be the tag, as the verification commands expect.
+          if [ "$REF" != "refs/tags/$TAG" ]; then
+            echo "::error::run this workflow from the tag $TAG (Use workflow from > Tags), not from $REF"
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          case "$TAG" in
+            *-*) echo "prerelease=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo "prerelease=false" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+  binaries:
+    name: Build the application
+    needs: prepare
+    uses: ./.github/workflows/binaries.yml
+    # Its provenance attestation.
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    secrets:
+      WINDOWS_SIGNING_CERTIFICATE: ${{ secrets.WINDOWS_SIGNING_CERTIFICATE }}
+      WINDOWS_SIGNING_PASSWORD: ${{ secrets.WINDOWS_SIGNING_PASSWORD }}
+    with:
+      include_macos: false
+      ref: refs/tags/${{ needs.prepare.outputs.tag }}
+      published: true
+
+  package:
+    name: Pack, sign and attest
+    needs: [prepare, binaries]
+    runs-on: ubuntu-latest
+    # id-token: the workflow's identity, for the Sigstore certificate and the
+    # attestation; attestations: to store the attestation.
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    env:
+      TAG: ${{ needs.prepare.outputs.tag }}
+      PUBLIC: ${{ github.event.repository.visibility == 'public' }}
+      # Whether a GPG key is configured: true or false, never the key itself,
+      # which only the GPG step sees.
+      HAS_GPG_KEY: ${{ secrets.GPG_PRIVATE_KEY != '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ needs.prepare.outputs.tag }}
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          pattern: vitral-*-x86_64
+          path: target/artifacts
+      - name: Pack the downloads
+        run: scripts/package-downloads.sh target/artifacts target
+      - name: Checksums
+        working-directory: target/download
+        run: |
+          for asset in vitral-windows-x86_64.zip vitral-linux-x86_64.tar.gz; do
+            sha256sum "$asset" > "$asset.sha256"
+          done
+          sha256sum -c SHA256SUMS
+      - name: Install cosign
+        if: env.PUBLIC == 'true'
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      # Keyless: the certificate is issued for this workflow's identity,
+      # https://github.com/<repo>/.github/workflows/release.yml@refs/tags/<tag>,
+      # and the signature is recorded in Sigstore's public transparency log.
+      - name: Sign with Sigstore
+        if: env.PUBLIC == 'true'
+        working-directory: target/download
+        run: |
+          identity="https://github.com/$GITHUB_REPOSITORY/.github/workflows/release.yml@refs/tags/$TAG"
+          for file in vitral-windows-x86_64.zip vitral-linux-x86_64.tar.gz SHA256SUMS; do
+            cosign sign-blob --yes --bundle "$file.sigstore.json" "$file"
+            # As people check it (docs/releasing.md), before it is published.
+            cosign verify-blob --bundle "$file.sigstore.json" \
+              --certificate-identity "$identity" \
+              --certificate-oidc-issuer https://token.actions.githubusercontent.com "$file"
+          done
+      - name: Sigstore signatures skipped
+        if: env.PUBLIC != 'true'
+        run: echo "::notice::The repository is not public; no Sigstore signatures or attestations for $TAG."
+      # Anyone can check that a package was built here, from this tag:
+      #   gh attestation verify vitral-windows-x86_64.zip --repo mirrolabs/vitral
+      - name: Attest the packages' provenance
+        if: env.PUBLIC == 'true'
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            target/download/vitral-windows-x86_64.zip
+            target/download/vitral-linux-x86_64.tar.gz
+            target/download/SHA256SUMS
+      # Optional: a detached, armored GPG signature, where the repository's
+      # secrets hold the release key (GPG_PRIVATE_KEY, and GPG_PASSPHRASE if
+      # it has one); skipped otherwise. The key lives in a keyring made for
+      # this step and deleted after it.
+      - name: Sign with GPG
+        if: env.HAS_GPG_KEY == 'true'
+        working-directory: target/download
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+        run: |
+          GNUPGHOME="$(mktemp -d "$RUNNER_TEMP/gnupg.XXXXXX")"
+          export GNUPGHOME
+          trap 'gpgconf --kill all; rm -rf "$GNUPGHOME"' EXIT
+          printf '%s\n' "$GPG_PRIVATE_KEY" | gpg --batch --import
+          fingerprint=$(gpg --batch --with-colons --list-secret-keys | awk -F: '$1 == "fpr" { print $10; exit }')
+          echo "Signing with the key $fingerprint"
+          for file in vitral-windows-x86_64.zip vitral-linux-x86_64.tar.gz SHA256SUMS; do
+            if [ -n "$GPG_PASSPHRASE" ]; then
+              printf '%s' "$GPG_PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 \
+                --local-user "$fingerprint" --armor --detach-sign --output "$file.asc" "$file"
+            else
+              gpg --batch --yes --local-user "$fingerprint" --armor --detach-sign --output "$file.asc" "$file"
+            fi
+            gpg --batch --verify "$file.asc" "$file"
+          done
+      - name: List the release files
+        working-directory: target/download
+        run: ls -l
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-files
+          path: target/download/
+          if-no-files-found: error
+
+  publish:
+    name: Publish the release
+    needs: [prepare, package]
+    runs-on: ubuntu-latest
+    # To create the release and upload its files; nothing else.
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ needs.prepare.outputs.tag }}
+      PRERELEASE: ${{ needs.prepare.outputs.prerelease }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ needs.prepare.outputs.tag }}
+          sparse-checkout: CHANGELOG.md
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: release-files
+          path: release-files
+      # The section of CHANGELOG.md for this version ("## [0.1.0-beta]" or
+      # "## 0.1.0-beta", with or without a date), else a short note; then how
+      # to install and verify.
+      - name: Release notes
+        run: |
+          version="${TAG#v}"
+          awk -v v="$version" '
+            /^## / {
+              if (found) exit
+              h = $0
+              sub(/^## +/, "", h)
+              sub(/^\[/, "", h)
+              if (index(h, v) == 1) {
+                next_char = substr(h, length(v) + 1, 1)
+                if (next_char == "" || next_char == "]" || next_char == " ") { found = 1; next }
+              }
+            }
+            found { print }
+          ' CHANGELOG.md > notes.md
+          if ! grep -q '[^[:space:]]' notes.md; then
+            printf 'Vitral %s. See [CHANGELOG.md](https://github.com/%s/blob/%s/CHANGELOG.md) for the changes.\n' \
+              "$TAG" "$GITHUB_REPOSITORY" "$TAG" > notes.md
+          fi
+          cat >> notes.md <<EOF
+
+          ## Install
+
+          - Windows (PowerShell): \`irm https://vitral.sh/install.ps1 | iex\`
+          - Linux: \`curl -fsSL https://vitral.sh/install.sh | sh\`
+
+          ## Verify
+
+          Each file's SHA-256 is in \`SHA256SUMS\` and \`<file>.sha256\`. With
+          [cosign](https://docs.sigstore.dev/cosign/system_config/installation/), check that this
+          release workflow signed it for \`$TAG\`:
+
+          \`\`\`
+          cosign verify-blob --bundle vitral-linux-x86_64.tar.gz.sigstore.json \\
+            --certificate-identity-regexp '^https://github\.com/mirrolabs/vitral/\.github/workflows/release\.yml@refs/tags/v' \\
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com \\
+            vitral-linux-x86_64.tar.gz
+          \`\`\`
+
+          See [SECURITY.md](https://github.com/$GITHUB_REPOSITORY/blob/$TAG/SECURITY.md#verifying-downloads)
+          for the build provenance and the GPG signature.
+          EOF
+          cat notes.md
+      # Created as a draft with every file, then published, so that the
+      # installers never see a release that lacks its files. Run again for a
+      # tag that has a release, the files are replaced.
+      - name: Publish
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --silent 2>/dev/null; then
+            gh release upload "$TAG" release-files/* --clobber --repo "$GITHUB_REPOSITORY"
+            gh release edit "$TAG" --notes-file notes.md --prerelease="$PRERELEASE" --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" release-files/* --repo "$GITHUB_REPOSITORY" --verify-tag --draft \
+              --title "Vitral $TAG" --notes-file notes.md --prerelease="$PRERELEASE"
+            gh release edit "$TAG" --draft=false --repo "$GITHUB_REPOSITORY"
+          fi
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY"

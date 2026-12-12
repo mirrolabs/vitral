@@ -1,0 +1,74 @@
+; SPDX-License-Identifier: AGPL-3.0-only
+; Vitral's display driver: an indirect display adapter with no hardware
+; behind it, whose displays Vitral shows on other devices (docs/windows.md,
+; "The display driver"). Programs of the computer's users may add and remove
+; its displays (Security below); only the system and administrators may do
+; anything else with it.
+
+[Version]
+PnpLockdown=1
+Signature="$Windows NT$"
+ClassGUID={4D36E968-E325-11CE-BFC1-08002BE10318}
+Class=Display
+ClassVer=2.0
+Provider=%Vitral%
+CatalogFile=VitralDisplay.cat
+DriverVer=
+
+; Windows 10, version 1903 or later: the first with what the driver uses.
+[Manufacturer]
+%Vitral%=Vitral,NT$ARCH$.10.0...18362
+
+[Vitral.NT$ARCH$.10.0...18362]
+%DeviceName%=VitralDisplay_Install,Root\VitralDisplay
+
+[SourceDisksNames]
+1=%DiskName%
+
+[SourceDisksFiles]
+VitralDisplay.dll=1
+
+[DestinationDirs]
+VitralDisplay_Files=13
+
+[VitralDisplay_Files]
+VitralDisplay.dll
+
+[VitralDisplay_Install.NT]
+CopyFiles=VitralDisplay_Files
+
+[VitralDisplay_Install.NT.hw]
+AddReg=VitralDisplay_Device
+
+[VitralDisplay_Device]
+HKR,,"UpperFilters",%REG_MULTI_SZ%,"IndirectKmd"
+HKR,"WUDF","DeviceGroupId",%REG_SZ%,"VitralDisplayGroup"
+HKR,,"Security",,"D:P(A;;GA;;;SY)(A;;GA;;;BA)(A;;GRGW;;;IU)"
+
+[VitralDisplay_Install.NT.Services]
+AddService=WUDFRd,0x000001fa,WUDFRD_ServiceInstall
+
+[VitralDisplay_Install.NT.Wdf]
+UmdfService=VitralDisplay,VitralDisplay_Install
+UmdfServiceOrder=VitralDisplay
+UmdfKernelModeClientPolicy=AllowKernelModeClients
+
+[VitralDisplay_Install]
+UmdfLibraryVersion=$UMDFVERSION$
+ServiceBinary=%13%\VitralDisplay.dll
+UmdfExtensions=IddCx0102
+
+[WUDFRD_ServiceInstall]
+DisplayName=%WudfRdDisplayName%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%12%\WUDFRd.sys
+
+[Strings]
+Vitral="Vitral"
+DiskName="Vitral display driver"
+DeviceName="Vitral display adapter"
+WudfRdDisplayName="Windows Driver Foundation - User-mode Driver Framework Reflector"
+REG_MULTI_SZ=0x00010000
+REG_SZ=0x00000000

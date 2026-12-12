@@ -1,0 +1,28 @@
+[package]
+name = "vitral-codec"
+description = "Pixel encodings of Vitral layer updates: raw, LZ4 and Zstandard"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme = "README.md"
+keywords = ["vitral", "pixels", "lz4", "zstd", "remote-display"]
+categories = ["compression", "multimedia::images", "encoding"]
+
+[dependencies]
+vitral-proto.workspace = true
+lz4_flex.workspace = true
+# Decodes straight into the pixels, seen as bytes: no copy, no conversion.
+bytemuck = "1"
+ruzstd = { version = "0.9.1", default-features = false, features = ["std"] }
+zstd = { version = "0.13", default-features = false, optional = true }
+
+[features]
+# Compressing with Zstandard, for senders; every build decodes it.
+zstd-encode = ["dep:zstd"]
+
+[lints]
+workspace = true

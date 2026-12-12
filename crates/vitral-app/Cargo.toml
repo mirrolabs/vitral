@@ -1,0 +1,42 @@
+[package]
+name = "vitral-app"
+description = "The Vitral application: share this computer's screen, or use this computer as a screen"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords = ["remote-display", "screen-sharing", "second-screen", "vitral"]
+categories = ["gui", "multimedia::video"]
+publish = false
+
+[[bin]]
+name = "vitral"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.37", default-features = false, features = ["glow", "x11", "wayland", "links", "clipboard"] }
+qrcode = { version = "0.14", default-features = false }
+sys-locale = "0.3"
+# The log lines of the programs it runs, which it reads (`events`).
+vitral-transport.workspace = true
+# Checks that a system font read for a script parses and has its characters
+# before egui gets it (egui's own reader of fonts, already built with it).
+skrifa = { version = "0.44", default-features = false, features = ["std"] }
+
+# The icon written as PNG files for the desktop's applications menu
+# (`desktop_entry`); already built for eframe's clipboard.
+[target.'cfg(target_os = "linux")'.dependencies]
+png = { version = "0.18", default-features = false }
+
+# The icon beside the clock while the window is hidden, and the choice of
+# graphics card kept where Windows reads it.
+[target.'cfg(windows)'.dependencies]
+tray-icon = { version = "0.26", default-features = false }
+vitral-win32.workspace = true
+winreg = "0.56"
+
+[lints]
+workspace = true

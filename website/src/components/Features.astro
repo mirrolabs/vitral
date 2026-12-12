@@ -1,0 +1,75 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+/* What Vitral does, in four cards, and its security in one row beneath. */
+import SectionHead from './SectionHead.astro';
+import Security from './Security.astro';
+import PixelIcon, { type IconName } from './PixelIcon.astro';
+import { copy } from '../data/i18n';
+import type { Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang].features;
+const icons: IconName[] = ['sound', 'os', 'monitors', 'touch'];
+---
+<section class="section" id="features">
+  <div class="wrap">
+    <SectionHead index={3} label={t.kicker} title={t.title} />
+    <ul class="cells cells-4 grid">
+      {t.items.map((f, i) => (
+        <li class="cell feat" data-reveal style={`--delay:${i * 70}ms`}>
+          <span class="ic"><PixelIcon name={icons[i]} size={26} /></span>
+          <h3>{f.title}</h3>
+          <p>{f.desc}</p>
+        </li>
+      ))}
+    </ul>
+    <Security lang={lang} />
+  </div>
+</section>
+<style>
+  ul {
+    list-style: none;
+  }
+  .feat {
+    display: flex;
+    flex-direction: column;
+    padding-top: 28px;
+    padding-bottom: 32px;
+  }
+  .ic {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 24px;
+    border: 1px solid var(--line-strong);
+    color: var(--fg-strong);
+    transition:
+      color 0.2s,
+      border-color 0.2s;
+  }
+  .feat:hover .ic {
+    color: var(--signal);
+    border-color: var(--signal);
+  }
+  .feat p {
+    font-size: 15px;
+  }
+  @media (max-width: 600px) {
+    .feat {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr);
+      column-gap: 20px;
+      align-items: start;
+      padding-top: 20px;
+      padding-bottom: 22px;
+    }
+    .ic {
+      grid-row: 1 / span 2;
+      margin-bottom: 0;
+    }
+    .feat p {
+      margin-top: 4px;
+    }
+  }
+</style>

@@ -1,0 +1,35 @@
+[package]
+name = "vitral-windows"
+description = "Makes a Vitral receiver a monitor of a Windows computer"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords = ["remote-display", "virtual-monitor", "windows", "vitral"]
+categories = ["os::windows-apis", "multimedia::video"]
+publish = false
+
+[dependencies]
+vitral-proto.workspace = true
+vitral-engine.workspace = true
+vitral-sender = { workspace = true, default-features = false, features = ["video", "audio"] }
+vitral-video.workspace = true
+vitral-transport.workspace = true
+sha2 = "0.10"
+clap = { version = "4.5", features = ["derive"] }
+vitral-win32.workspace = true
+
+# Windows, and X11 on Linux, where it is tested.
+[target.'cfg(any(windows, target_os = "linux"))'.dependencies]
+xcap = "0.9"
+enigo = "0.6"
+
+# Windows Graphics Capture, and the cursor's picture.
+[target.'cfg(windows)'.dependencies]
+windows-capture = "2.0"
+
+[lints]
+workspace = true

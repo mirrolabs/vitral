@@ -1,0 +1,45 @@
+[package]
+name = "vitral-sender"
+description = "Shared parts of Vitral's screen senders: links to receivers, input checks, flow control and statistics"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords = ["remote-display", "screen-sharing", "vitral"]
+categories = ["network-programming", "multimedia::video"]
+publish = false
+
+[dependencies]
+vitral-proto.workspace = true
+vitral-engine.workspace = true
+vitral-transport = { workspace = true, features = ["webtransport"] }
+rayon.workspace = true
+clap = { version = "4.5", features = ["derive"] }
+vitral-video = { workspace = true, optional = true }
+vitral-audio = { workspace = true, optional = true }
+
+[dev-dependencies]
+# A receiver on the other end of a link, in tests.
+vitral-receiver-core.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+zbus = { version = "5", default-features = false, features = ["blocking-api", "async-io"], optional = true }
+# The credentials of the GNOME Shell extension's cursor datagrams
+# (`SCM_CREDENTIALS`), without unsafe code; zbus already depends on it.
+rustix = { version = "1", default-features = false, features = ["std", "net", "process"], optional = true }
+
+[features]
+default = ["gnome"]
+# GNOME's screen cast and remote desktop interfaces, for senders of a GNOME
+# desktop. The compositor, which is its own desktop, leaves it out.
+gnome = ["dep:zbus", "dep:rustix"]
+# Video layers for areas where a video plays, encoded by the system.
+video = ["dep:vitral-video"]
+# The computer's sound, recorded by the system and coded as Opus.
+audio = ["dep:vitral-audio"]
+
+[lints]
+workspace = true

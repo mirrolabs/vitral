@@ -1,0 +1,103 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+/* A way's common problems, each opening to its fix (all open in print). */
+import Rich from './Rich.astro';
+import type { Qa } from '../../data/raspberry/types';
+interface Props {
+  title: string;
+  items: readonly Qa[];
+}
+const { title, items } = Astro.props;
+---
+<div class="trouble">
+  <h3 class="sub-h"><span class="label">{title}</span></h3>
+  <div class="list">
+    {items.map((it) => (
+      <details>
+        <summary><span class="mark" aria-hidden="true"></span><span data-faq-q>{it.q}</span></summary>
+        <p><Rich text={it.a} /></p>
+      </details>
+    ))}
+  </div>
+</div>
+<style>
+  .sub-h {
+    padding: 0 var(--pad) 16px;
+  }
+  .list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+  }
+  details {
+    border-bottom: 1px solid var(--line);
+    min-width: 0;
+    break-inside: avoid;
+  }
+  details:nth-child(odd) {
+    border-right: 1px solid var(--line);
+  }
+  summary {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    padding: 18px var(--pad);
+    list-style: none;
+    cursor: pointer;
+    font-size: 15.5px;
+    font-weight: 500;
+    color: var(--fg-strong);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover {
+    background: var(--cell);
+  }
+  .mark {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border: 1px solid var(--signal);
+    transform: translateY(-1px);
+    transition: background 0.2s;
+  }
+  details[open] .mark {
+    background: var(--signal);
+  }
+  p {
+    padding: 0 var(--pad) 20px calc(var(--pad) + 20px);
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+  @media (max-width: 760px) {
+    .list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    details:nth-child(odd) {
+      border-right: 0;
+    }
+  }
+  @media print {
+    summary {
+      padding: 10px 10px 4px;
+      font-size: 12.5px;
+    }
+    p {
+      padding: 0 10px 10px 30px;
+      font-size: 11px;
+    }
+  }
+</style>
+<script>
+  // Every fix shows in print, whichever are open on screen.
+  addEventListener('beforeprint', () => {
+    for (const d of document.querySelectorAll<HTMLDetailsElement>('.trouble details')) {
+      d.dataset.wasOpen = d.open ? '1' : '';
+      d.open = true;
+    }
+  });
+  addEventListener('afterprint', () => {
+    for (const d of document.querySelectorAll<HTMLDetailsElement>('.trouble details')) d.open = d.dataset.wasOpen === '1';
+  });
+</script>

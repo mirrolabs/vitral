@@ -1,0 +1,156 @@
+// SPDX-License-Identifier: CC-BY-4.0
+// The Raspberry Pi guide in Turkish (from ./en.ts).
+import type { RaspberryCopy } from './types';
+
+const tr: RaspberryCopy = {
+  meta: {
+    title: 'Raspberry Pi ile bilgisayara ikinci ekran veya TV kutusu',
+    description:
+      'Raspberry Pi 4 veya 5’i HDMI ile bilgisayarınıza ikinci ekran ya da TV kutusu yapın veya Raspberry Pi masaüstünü telefonunuzda gösterin.',
+  },
+  nav: { skip: 'İçeriğe geç', home: 'Vitral', screen: 'Ekran olarak', phone: 'Telefonda', language: 'Dil', pdf: 'PDF' },
+  hero: {
+    kicker: 'Raspberry Pi kılavuzu',
+    title: 'Raspberry Pi’niz, iki şekilde.',
+    dim: 'Bilgisayarınıza bir ekran ya da masaüstü telefonunuzda.',
+    sub: 'Raspberry Pi’yi bilgisayarınızı HDMI ile gösteren bir TV kutusuna çevirin ya da Pi’nin kendi masaüstünü telefon veya tablette açın.',
+    ctaScreen: 'Ekran olarak kullan',
+    ctaPhone: 'Masaüstü telefonunuzda',
+    replay: 'Yeniden çiz',
+    facts: ['Raspberry Pi 4 ve 5', 'Wi-Fi veya ağ kablosu', 'Şifreli, kendi ağınızda'],
+    scene: {
+      label: 'Tek kartlı bir bilgisayarın kurşun kalem çizimi. Ondan bir HDMI kablosu bir televizyona gider ve televizyon bilgisayarın ekranıyla yanar; ardından Wi-Fi üzerinden bir telefon kartın masaüstünü gösterir.',
+      board: 'Raspberry Pi',
+      tv: 'TV · bilgisayarınızın ekranı',
+      phone: 'Telefon · Pi’nin masaüstü',
+    },
+  },
+  ui: {
+    choose: 'Ne yapacağınızı seçin',
+    need: 'Neler gerekli',
+    steps: 'Adım adım',
+    step: 'Adım {n}',
+    tips: 'Bilmekte fayda var',
+    works: 'Neler çalışır',
+    video: 'Video',
+    trouble: 'Bir sorun olursa',
+    copy: 'Kopyala',
+    copied: 'Kopyalandı',
+  },
+  screen: {
+    tab: 'Raspberry Pi’yi ekran olarak kullanın',
+    tabDesc: 'Bir TV kutusu: bilgisayarınızın ekranını HDMI ile televizyonda gösterir.',
+    kicker: 'A · TV kutusu',
+    title: 'Ekran olarak bir Raspberry Pi.',
+    dim: 'Bilgisayarınız, televizyonda.',
+    lead: 'HDMI ile bir televizyona veya monitöre bağlanan kart, bilgisayarınızın ekranını genişletilmiş ya da yansıtılmış olarak Wi-Fi veya ağ kablosu üzerinden gösterir. Bilgisayarınız onu bir cihaz daha olarak görür ve kartta hiçbir şey derlemek gerekmez.',
+    need: [
+      { title: 'Raspberry Pi 4 veya 5', desc: 'Pi 3 metin ve pencereler için yeterlidir; videolar Pi 4 ve sonrasında daha akıcıdır.' },
+      { title: 'Güç adaptörü', desc: 'Kartın her zamanki adaptörü.' },
+      { title: 'Bir microSD kart', desc: 'Raspberry Pi OS (masaüstlü) yüklü.' },
+      { title: 'HDMI kablosu ve televizyon', desc: 'Ya da bir monitör: ekran o olur.' },
+      { title: 'Aynı ağ', desc: 'Bilgisayarınızla aynı, Wi-Fi veya kabloyla. Kablo en düşük gecikmeyi verir.' },
+    ],
+    steps: [
+      { title: 'microSD kartı hazırlayın', desc: 'Raspberry Pi OS’i (masaüstlü) resmî yazma aracıyla karta yazın ve kartı Pi’ye takın.' },
+      { title: 'HDMI ve gücü takın', desc: 'Kartı HDMI kablosuyla televizyona bağlayın, sonra gücü takın. İlk açılışı tamamlayın: kullanıcınız ve Wi-Fi.' },
+      { title: 'Chromium ve curl’ü kurun', desc: 'Kart üzerinde bir terminalde. Eski sistemlerde tarayıcının adı `chromium-browser` olur.' },
+      { title: 'Bilgisayarda paylaşımı başlatın', desc: 'PC’nizdeki Vitral’de. Sunduğu sayfanın adresini gösterir, örneğin `http://192.168.1.10:7421`. Kartın yeniden başlatmadan sonra bulabilmesi için bilgisayara modemde sabit bir adres verin.' },
+      { title: 'Betiği kartta çalıştırın', desc: 'Bu siteden indirip bilgisayarınızın adresiyle çalıştırın. Bundan sonra kart her oturum açışta o sayfayı açar.' },
+      { title: 'Yeniden başlatın', desc: 'Ekranın kararmasını kapatın, sonra yeniden başlatın (ya da oturumu kapatıp açın). Kart bilgisayarınızı bekler, ardından sayfasını tam ekran açar.' },
+      { title: 'Bir kez eşleştirin', desc: 'İlk seferde televizyon altı haneli bir kod gösterir: bilgisayara yazın. Kart eşleşmeyi hatırlar ve sonra kendiliğinden bağlanır.' },
+    ],
+    tips: [
+      { title: 'Fare ve klavye', desc: 'Karta takılıyken, tıpkı başka bir cihazdan olduğu gibi bilgisayarınızı kontrol eder.' },
+      { title: 'Yeni bir adres', desc: 'Betiği yeni adresle tekrar çalıştırın. Her şeyi geri almak için: `bash raspberry-pi.sh --remove`.' },
+      { title: 'Hep aynı sürüm', desc: 'Kart, bilgisayarınızın sunduğu sayfayı açar; böylece ikisi de hep aynı Vitral sürümünü çalıştırır.' },
+    ],
+    usb: {
+      title: 'USB kablosuyla',
+      desc: 'USB-C bağlantı noktasından bir kabloyla bilgisayara bağlı bir Pi 4 veya 5 kendine ait, Wi-Fi’dan daha hızlı ve kararlı bir bağlantı kazanır. Kartı bir kez USB ağ cihazı olarak ayarlayın, sonra betiğe önce kablodaki adresi, ardından ağdaki adresi verin. Sayfa kabloyu kullanırken “USB” gösterir.',
+    },
+    other: {
+      title: 'Diğer kartlar',
+      desc: 'Orange Pi, Banana Pi, Rock Pi veya benzer bir kart da aynı şekilde çalışır: masaüstü olan bir imaj (Debian, Ubuntu, Armbian ya da üreticininki), HDMI ve Chromium yeterli. Video, dört hızlı çekirdekli 64 bit kartlarda (örneğin Orange Pi 5) akıcı oynar; en küçük kartlar metin ve pencereleri gösterir ama akıcı video göstermez.',
+    },
+    trouble: [
+      { q: '“Chromium is not installed”', a: '`sudo apt install chromium` ile kurun (eski sistemlerde `chromium-browser`) ve betiği yeniden çalıştırın. Snap ile gelen Chromium da olur.' },
+      { q: 'Televizyon birkaç dakika sonra kararıyor', a: 'Ekran karartmayı `sudo raspi-config nonint do_blanking 1` ile kapatın ve yeniden başlatın.' },
+      { q: 'Yeniden başlatınca kart bilgisayarı bulamıyor', a: 'Bilgisayarınızın adresi değişti. Modemde ona sabit bir adres ayırın ya da betiği yeni adresle tekrar çalıştırın.' },
+      { q: 'Sayfa hiç açılmıyor', a: 'Kart, bir hata sayfası açmamak için bilgisayarınızın yanıt vermesini bekler. Vitral’in paylaşım yaptığını ve ikisinin aynı ağda olduğunu kontrol edin. Yeniden oturum açmadan başlatmak için: `~/.local/bin/vitral-screen &`.' },
+      { q: 'Videolar takılıyor', a: 'Pi 3 metin ve pencereler için yeterlidir; videolar Pi 4 ve sonrasında daha akıcıdır. Ağ kablosu en düşük gecikmeyi, USB kablosu ise ayrı bir bağlantı verir.' },
+      { q: 'Nasıl geri alırım?', a: '`bash raspberry-pi.sh --remove` çalıştırın. Eşleşme, siz silene kadar `~/.config/vitral-screen` içinde kalır.' },
+    ],
+  },
+  phone: {
+    tab: 'Masaüstünü telefonunuzda gösterin',
+    tabDesc: 'Pi’nin kendi masaüstü telefon veya tablette; dokunma, fare ve klavyeyle.',
+    kicker: 'B · Pi masaüstü',
+    title: 'Raspberry Pi masaüstü telefonunuzda.',
+    dim: 'Tarayıcıdan görülür ve yönetilir.',
+    lead: 'Bir telefon, tablet veya bilgisayar Pi’nin sunduğu sayfayı açar, ekranını gösterir ve onu parmak, fare ve klavyeyle yönetir. Vitral masaüstü kullanıcısı olarak çalışır: root yok, sistemde değişiklik yok.',
+    need: [
+      { title: 'Raspberry Pi 4 veya 5', desc: 'Ekim 2024’ten beri varsayılan olan labwc üzerinde Raspberry Pi OS (masaüstlü) ile.' },
+      { title: 'Güç adaptörü', desc: 'Kartın her zamanki adaptörü.' },
+      { title: 'Bir microSD kart', desc: 'Raspberry Pi OS (masaüstlü) yüklü.' },
+      { title: 'Aynı ağ', desc: 'Pi ve telefon, Wi-Fi veya kabloyla.' },
+      { title: 'Telefon veya tablet', desc: 'Tarayıcısı olan. Bir bilgisayar da olur.' },
+    ],
+    steps: [
+      { title: 'Masaüstünün labwc olduğunu kontrol edin', desc: 'Ekim 2024’ten beri varsayılan budur. Wayfire veya X11 kullanan eski bir imaj `sudo raspi-config` içinden geçebilir: Advanced Options, Wayland, labwc.' },
+      { title: 'Araçları kurun', desc: 'Vitral’in ihtiyaç duyduğu kütüphaneler, sonra Rust. Rust’ı aynı terminalde yükleyin ya da yeni bir terminal açın.' },
+      { title: 'Kodu alın ve derleyin', desc: 'Bu, `vitral-display`’i Pi’nin işlemcisi (`aarch64`) için derler. Biraz sürer.' },
+      { title: 'Web alıcısını derleyin', desc: 'Telefonun açtığı sayfa. Her işlemci için aynıdır: başka bir bilgisayarda derleyip `crates/vitral-web/dist` klasörünü programın yanındaki `web` adlı klasöre de kopyalayabilirsiniz.' },
+      { title: 'Paylaşımı başlatın', desc: 'Pi’nin masaüstündeki bir terminalden, `vitral` klasöründe. Günlük ne bulduğunu söyler: `recording HDMI-A-1 of labwc`.' },
+      { title: 'Telefonda açın', desc: 'Terminalin gösterdiği QR kodu okutun ya da `http://<Pi’nin adresi>:7421` adresini açın. Bu komut Pi’nin adresini gösterir.' },
+      { title: 'Bir kez eşleştirin', desc: 'İlk seferde sayfa bir eşleştirme kodu gösterir: Pi’nin terminaline yazın.' },
+    ],
+    works: [
+      { title: 'Görüntü', desc: 'labwc nasıl çiziyorsa öyle, imleçle birlikte kaydedilir. Yalnızca değişen gönderilir ve sayfa onu birebir gösterir.' },
+      { title: 'İmleç ve tuşlar', desc: 'Fare hareket ettirir, tıklar ve kaydırır; tuşlar Pi’nin kendi klavye düzeniyle yazar.' },
+      { title: 'Parmaklar', desc: 'Dokunma ve kaydırmalar imlecin tıklamalarına ve tekerleğine dönüşür.' },
+      { title: 'Birden çok cihaz', desc: 'Hepsi aynı anda aynı monitörü yansıtır.' },
+    ],
+    monitor: {
+      title: 'Telefonunuza ayrı bir monitör',
+      desc: 'labwc, tuşlara atanmış eylemlerle sanal bir monitör ekleyebilir. Bunları `~/.config/labwc/rc.xml` dosyasının `<keyboard>` bölümünde atayın (dosya yoksa önce `/etc/xdg/labwc/rc.xml` dosyasını oraya kopyalayın), sonra labwc yapılandırmasını yeniden yükleyin. Bağlanan ilk cihaz, kendi boyutunda ve diğerlerinin sağında ayrı bir monitör alır; diğerleri yansıtır.',
+    },
+    video: [
+      { title: 'Raspberry Pi 4', desc: 'H.264’ü donanımla kodlar (`v4l2h264enc`), 1920’ye 1080’e kadar; daha büyük bir monitörde videolar kayıpsız gider. Kontrol etmek için:' },
+      { title: 'Raspberry Pi 5', desc: 'Video kodlayıcısı yoktur, bu yüzden videolar kayıpsız gider. `--video software` kodlamayı çekirdeklerinin yarısıyla işlemciye yaptırır:' },
+      { title: 'Her şey kayıpsız', desc: 'Birebir görüntüler kodlayıcıya ihtiyaç duymaz ve her yerde çalışır. Her şeyi kayıpsız göndermek için:' },
+    ],
+    status: 'Durum: derleme aarch64 için doğrulandı ve sıradan bir bilgisayarda labwc ile test edildi, ancak henüz gerçek bir Pi üzerinde çalıştırılmadı.',
+    other: {
+      title: 'Diğer kartlar',
+      desc: '`vitral-display`, wlroots masaüstleri olan labwc, Sway ve Hyprland’i aynı şekilde kaydeder: bunlardan birini çalıştıran başka bir kart da, Vitral üzerinde derlendikten sonra aynı şekilde çalışır.',
+    },
+    trouble: [
+      { q: 'SSH ile başlatınca masaüstünü bulamıyor', a: 'Ona masaüstünün oturumunu verin: `XDG_RUNTIME_DIR=/run/user/$(id -u)` ve `WAYLAND_DISPLAY=wayland-0`. labwc’nin tuşlarını da kullanması için `XDG_CURRENT_DESKTOP=labwc` ekleyin.' },
+      { q: 'Pi’m Wayfire veya X11 kullanıyor', a: '`sudo raspi-config` içinden labwc’ye geçin: Advanced Options, Wayland, labwc.' },
+      { q: 'Pi iki monitör sürüyor: hangisi gösteriliyor?', a: 'labwc’nin listelediği ilki. Başkasını `--mirror --connector HDMI-A-2` ile seçin.' },
+      { q: 'Telefon yalnızca Pi’nin monitörünü yansıtıyor', a: 'Varsayılan budur: labwc programların monitör eklemesine izin vermez. Ayrı bir monitör için tuşlarını atayın (yukarıda); labwc hiçbir şey eklemezse günlük nedenini söyler.' },
+      { q: 'Videolar çok bant genişliği kullanıyor', a: 'Video kodlayıcı olmadan kayıpsız giderler. Pi 4’te `--list-video-encoders` ile kontrol edin; Pi 5’te `--video software` deneyin.' },
+      { q: 'Taşınan bir pencere geç takip ediyor', a: 'labwc diğer programlara pencerelerinin nerede olduğunu söylemez; bu yüzden taşınan pencere cihazda kopyalanmak yerine yeniden gönderilir.' },
+    ],
+  },
+  pdf: {
+    kicker: 'PDF',
+    title: 'Kılavuzu yanınızda taşıyın.',
+    dim: 'Basılı ya da çevrimdışı.',
+    lead: 'İki yol, tüm komutlar ve sık sorunların çözümleri, yazdırmaya hazır.',
+    download: 'PDF’yi indir',
+    print: 'PDF olarak kaydet',
+    hint: 'Yazdırma penceresinde “PDF olarak kaydet”i seçin.',
+    english: 'İngilizce PDF',
+  },
+  footer: {
+    about: 'Vitral açık kaynaklı bir projedir.',
+    home: 'Ana sayfa',
+    download: 'Vitral’i indir',
+    made: 'Kolombiya’da yapıldı',
+    crumb: 'Raspberry Pi kılavuzu',
+  },
+};
+
+export default tr;

@@ -1,0 +1,136 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+import { copy } from '../data/i18n';
+import { MEASURED, REPO_PUBLIC, repoFile, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const t = copy[Astro.props.lang].faq;
+/* Where the figures under the hero come from. */
+const sources = [MEASURED.bench.source, MEASURED.drag.source, MEASURED.audio.source];
+const label = t.kicker.replace(/\//g, '').trim();
+---
+<section class="section" id="faq">
+  <div class="wrap faq">
+    <div class="side" data-reveal>
+      <span class="label"><span class="idx num">05</span>{label.charAt(0).toUpperCase() + label.slice(1)}</span>
+      <h2 class="h2">{t.title}</h2>
+    </div>
+    <div class="list" data-reveal style="--delay:80ms">
+      {t.items.map((f, i) => (
+        <details open={i === 0}>
+          <summary>{f.q}<span class="pm" aria-hidden="true"></span></summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+      <p class="sources">
+        {t.sources}{' '}
+        {sources.map((path, i) => (
+          <>
+            {REPO_PUBLIC ? <a href={repoFile(path)}>{path}</a> : <code>{path}</code>}
+            {i < sources.length - 1 ? ' · ' : ''}
+          </>
+        ))}
+      </p>
+    </div>
+  </div>
+</section>
+<style>
+  .faq {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+  .side {
+    padding: 72px var(--pad);
+    border-right: 1px solid var(--line);
+  }
+  .side > * {
+    position: sticky;
+    top: 96px;
+  }
+  details {
+    border-bottom: 1px solid var(--line);
+  }
+  .sources {
+    padding: 22px var(--pad) 28px;
+    font-size: 13px;
+    color: var(--subtle);
+  }
+  .sources code,
+  .sources a {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  .sources a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 22px var(--pad);
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--fg-strong);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .pm {
+    position: relative;
+    width: 12px;
+    height: 12px;
+    flex: none;
+  }
+  .pm::before,
+  .pm::after {
+    content: '';
+    position: absolute;
+    background: var(--fg-strong);
+  }
+  .pm::before {
+    left: 0;
+    right: 0;
+    top: 5px;
+    height: 2px;
+  }
+  .pm::after {
+    top: 0;
+    bottom: 0;
+    left: 5px;
+    width: 2px;
+    transition: transform 0.2s;
+  }
+  details[open] .pm::after {
+    transform: scaleY(0);
+  }
+  details p {
+    color: var(--muted);
+    padding: 0 var(--pad) 28px;
+    max-width: 62ch;
+  }
+  .list {
+    padding-top: 40px;
+  }
+  @media (max-width: 860px) {
+    .faq {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .side {
+      border-right: 0;
+      padding-top: 72px;
+      padding-bottom: 24px;
+    }
+    .side > * {
+      position: static;
+    }
+    .list {
+      padding-top: 0;
+      border-top: 1px solid var(--line);
+    }
+  }
+</style>

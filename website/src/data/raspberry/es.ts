@@ -1,0 +1,156 @@
+// SPDX-License-Identifier: CC-BY-4.0
+// The Raspberry Pi guide in Spanish (from ./en.ts).
+import type { RaspberryCopy } from './types';
+
+const es: RaspberryCopy = {
+  meta: {
+    title: 'Raspberry Pi como segunda pantalla o TV box para tu PC',
+    description:
+      'Convierte una Raspberry Pi 4 o 5 en segunda pantalla o TV box de tu PC por HDMI, o ve el escritorio de la Raspberry Pi en tu teléfono.',
+  },
+  nav: { skip: 'Ir al contenido', home: 'Vitral', screen: 'Como pantalla', phone: 'En tu teléfono', language: 'Idioma', pdf: 'PDF' },
+  hero: {
+    kicker: 'Guía de Raspberry Pi',
+    title: 'Tu Raspberry Pi, de dos formas.',
+    dim: 'Una pantalla para tu PC, o su escritorio en tu teléfono.',
+    sub: 'Haz de una Raspberry Pi una TV box que muestra tu computador por HDMI, o abre el escritorio de la Pi en un teléfono o una tablet.',
+    ctaScreen: 'Usarla como pantalla',
+    ctaPhone: 'Su escritorio en tu teléfono',
+    replay: 'Dibujar de nuevo',
+    facts: ['Raspberry Pi 4 y 5', 'Wi-Fi o cable de red', 'Cifrado, en tu red'],
+    scene: {
+      label: 'Dibujo a lápiz de una placa computadora. Un cable HDMI va de ella a un televisor, que se enciende con la pantalla del computador; luego, por Wi-Fi, un teléfono muestra el escritorio de la placa.',
+      board: 'Raspberry Pi',
+      tv: 'TV · la pantalla de tu PC',
+      phone: 'Teléfono · el escritorio de la Pi',
+    },
+  },
+  ui: {
+    choose: 'Elige qué hacer',
+    need: 'Qué necesitas',
+    steps: 'Paso a paso',
+    step: 'Paso {n}',
+    tips: 'Bueno saberlo',
+    works: 'Qué funciona',
+    video: 'Video',
+    trouble: 'Si algo falla',
+    copy: 'Copiar',
+    copied: 'Copiado',
+  },
+  screen: {
+    tab: 'Usar una Raspberry Pi como pantalla',
+    tabDesc: 'Una TV box: muestra la pantalla de tu computador en un televisor por HDMI.',
+    kicker: 'A · TV box',
+    title: 'Una Raspberry Pi como pantalla.',
+    dim: 'Tu computador, en el televisor.',
+    lead: 'Conectada a un televisor o un monitor por HDMI, la placa muestra la pantalla de tu computador, extendida o duplicada, por Wi-Fi o por cable de red. Tu computador la ve como un dispositivo más, y no hay que compilar nada en la placa.',
+    need: [
+      { title: 'Raspberry Pi 4 o 5', desc: 'Una Pi 3 sirve para texto y ventanas; los videos van más fluidos en una Pi 4 o posterior.' },
+      { title: 'Su fuente de alimentación', desc: 'La habitual de la placa.' },
+      { title: 'Una tarjeta microSD', desc: 'Con Raspberry Pi OS (con escritorio).' },
+      { title: 'Un cable HDMI y un televisor', desc: 'O un monitor: será la pantalla.' },
+      { title: 'La misma red', desc: 'Que tu computador, por Wi-Fi o por cable. El cable da la menor latencia.' },
+    ],
+    steps: [
+      { title: 'Prepara la tarjeta microSD', desc: 'Graba Raspberry Pi OS (con escritorio) en la tarjeta con el grabador oficial, y pon la tarjeta en la placa.' },
+      { title: 'Conecta el HDMI y la corriente', desc: 'Une la placa al televisor con el cable HDMI y después conecta la corriente. Termina el primer arranque: tu usuario y el Wi-Fi.' },
+      { title: 'Instala Chromium y curl', desc: 'En una terminal de la placa. En sistemas más antiguos el navegador se llama `chromium-browser`.' },
+      { title: 'Empieza a compartir en tu computador', desc: 'En Vitral, en tu PC. Muestra la dirección de la página que sirve, como `http://192.168.1.10:7421`. Dale a tu computador una dirección fija en el router, para que la placa lo encuentre tras reiniciar.' },
+      { title: 'Ejecuta el script en la placa', desc: 'Descárgalo de este sitio y ejecútalo con la dirección de tu computador. Desde entonces la placa abre esa página en cada inicio de sesión.' },
+      { title: 'Reinicia', desc: 'Evita que la pantalla se apague y reinicia (o cierra sesión y vuelve a entrar). La placa espera a tu computador y abre su página a pantalla completa.' },
+      { title: 'Empareja una vez', desc: 'La primera vez, el televisor muestra un código de seis dígitos: escríbelo en tu computador. La placa recuerda el emparejamiento y después se conecta sola.' },
+    ],
+    tips: [
+      { title: 'Ratón y teclado', desc: 'Conectados a la placa, controlan tu computador, como desde cualquier otro dispositivo.' },
+      { title: 'Una dirección nueva', desc: 'Ejecuta el script otra vez con la nueva dirección. Para deshacerlo todo: `bash raspberry-pi.sh --remove`.' },
+      { title: 'Siempre la misma versión', desc: 'La placa abre la página que sirve tu computador, así que ambos usan siempre la misma versión de Vitral.' },
+    ],
+    usb: {
+      title: 'Por un cable USB',
+      desc: 'Una Pi 4 o 5 unida a tu computador por un cable desde su puerto USB-C tiene un enlace propio, más rápido y estable que el Wi-Fi. Configura la placa una vez como dispositivo de red USB y dale al script primero la dirección del cable y después la de la red. La página muestra «USB» mientras usa el cable.',
+    },
+    other: {
+      title: 'Otras placas',
+      desc: 'Una Orange Pi, Banana Pi, Rock Pi o una placa parecida funciona igual, con una imagen que tenga escritorio (Debian, Ubuntu, Armbian o la del fabricante), HDMI y Chromium. El video va fluido en placas de 64 bits con cuatro núcleos rápidos, como una Orange Pi 5; las placas más pequeñas muestran texto y ventanas, pero no video fluido.',
+    },
+    trouble: [
+      { q: '«Chromium is not installed»', a: 'Instálalo con `sudo apt install chromium` (`chromium-browser` en sistemas antiguos) y ejecuta el script de nuevo. Chromium desde un snap también sirve.' },
+      { q: 'El televisor se pone negro a los pocos minutos', a: 'Desactiva el apagado de pantalla con `sudo raspi-config nonint do_blanking 1` y reinicia.' },
+      { q: 'Tras reiniciar, la placa ya no encuentra mi computador', a: 'La dirección de tu computador cambió. Resérvale una dirección fija en el router, o ejecuta el script otra vez con la nueva.' },
+      { q: 'La página nunca se abre', a: 'La placa espera a que tu computador responda, así que nunca abre una página de error. Comprueba que Vitral está compartiendo y que ambos están en la misma red. Para empezar sin volver a iniciar sesión: `~/.local/bin/vitral-screen &`.' },
+      { q: 'Los videos van a saltos', a: 'Una Pi 3 va bien para texto y ventanas; los videos van más fluidos en una Pi 4 o posterior. Un cable de red da la menor latencia, y un cable USB, un enlace propio.' },
+      { q: '¿Cómo lo deshago?', a: 'Ejecuta `bash raspberry-pi.sh --remove`. El emparejamiento queda en `~/.config/vitral-screen` hasta que lo borres.' },
+    ],
+  },
+  phone: {
+    tab: 'Ver su escritorio en tu teléfono',
+    tabDesc: 'El escritorio de la Pi en un teléfono o una tablet, con tacto, ratón y teclado.',
+    kicker: 'B · Escritorio de la Pi',
+    title: 'El escritorio de la Raspberry Pi en tu teléfono.',
+    dim: 'Visto y manejado desde el navegador.',
+    lead: 'Un teléfono, una tablet o un computador abre la página que sirve la Pi, muestra su pantalla y la maneja con los dedos, el ratón y el teclado. Vitral se ejecuta como el usuario del escritorio: sin root y sin cambios en el sistema.',
+    need: [
+      { title: 'Raspberry Pi 4 o 5', desc: 'Con Raspberry Pi OS (con escritorio) en labwc, el predeterminado desde octubre de 2024.' },
+      { title: 'Su fuente de alimentación', desc: 'La habitual de la placa.' },
+      { title: 'Una tarjeta microSD', desc: 'Con Raspberry Pi OS (con escritorio).' },
+      { title: 'La misma red', desc: 'La Pi y el teléfono, por Wi-Fi o por cable.' },
+      { title: 'Un teléfono o una tablet', desc: 'Con navegador. Un computador también sirve.' },
+    ],
+    steps: [
+      { title: 'Comprueba que el escritorio es labwc', desc: 'Es el predeterminado desde octubre de 2024. Una imagen anterior con Wayfire o X11 puede cambiar en `sudo raspi-config`: Advanced Options, Wayland, labwc.' },
+      { title: 'Instala las herramientas', desc: 'Las bibliotecas que necesita Vitral y después Rust. Carga Rust en la misma terminal, o abre una nueva.' },
+      { title: 'Descarga el código y compílalo', desc: 'Esto compila `vitral-display` para el procesador de la Pi (`aarch64`). Tarda un rato.' },
+      { title: 'Compila el receptor web', desc: 'La página que abre el teléfono. Es la misma para cualquier procesador: también puedes compilarla en otro computador y copiar `crates/vitral-web/dist` a una carpeta llamada `web` junto al programa.' },
+      { title: 'Empieza a compartir', desc: 'Desde una terminal en el escritorio de la Pi, en la carpeta `vitral`. El registro dice qué encontró: `recording HDMI-A-1 of labwc`.' },
+      { title: 'Ábrelo en tu teléfono', desc: 'Escanea el código QR que muestra la terminal, o abre `http://<la dirección de la Pi>:7421`. Este comando muestra la dirección de la Pi.' },
+      { title: 'Empareja una vez', desc: 'La primera vez, la página muestra un código de emparejamiento: escríbelo en la terminal de la Pi.' },
+    ],
+    works: [
+      { title: 'Imagen', desc: 'Se graba tal como labwc la dibuja, con el puntero. Solo se envía lo que cambió, y la página lo muestra exacto.' },
+      { title: 'Puntero y teclas', desc: 'El ratón mueve, hace clic y desplaza; las teclas escriben con la distribución de teclado de la Pi.' },
+      { title: 'Dedos', desc: 'Toques y deslizamientos se vuelven clics y rueda del puntero.' },
+      { title: 'Varios dispositivos', desc: 'Todos duplican el mismo monitor a la vez.' },
+    ],
+    monitor: {
+      title: 'Un monitor propio para tu teléfono',
+      desc: 'labwc puede añadir un monitor virtual con acciones asignadas a teclas. Asígnalas en la sección `<keyboard>` de `~/.config/labwc/rc.xml` (si no lo tienes, copia antes ahí `/etc/xdg/labwc/rc.xml`) y vuelve a cargar la configuración de labwc. El primer dispositivo que se conecta recibe un monitor propio, a su medida y a la derecha de los demás; el resto duplica.',
+    },
+    video: [
+      { title: 'Raspberry Pi 4', desc: 'Codifica H.264 por hardware (`v4l2h264enc`), hasta 1920 por 1080; en un monitor más grande los videos van sin pérdida. Para comprobarlo:' },
+      { title: 'Raspberry Pi 5', desc: 'No tiene codificador de video, así que los videos van sin pérdida. `--video software` hace que el procesador los codifique, con la mitad de sus núcleos:' },
+      { title: 'Todo sin pérdida', desc: 'Las imágenes exactas no necesitan codificador y funcionan en todas partes. Para enviarlo todo sin pérdida:' },
+    ],
+    status: 'Estado: la compilación está comprobada para aarch64 y probada con labwc en un computador normal, pero aún no se ha ejecutado en una Pi real.',
+    other: {
+      title: 'Otras placas',
+      desc: '`vitral-display` graba labwc, Sway y Hyprland, los escritorios de wlroots, de la misma forma: otra placa con uno de ellos funciona igual, una vez compilado Vitral en ella.',
+    },
+    trouble: [
+      { q: 'Iniciado por SSH, no encuentra el escritorio', a: 'Dale la sesión del escritorio: `XDG_RUNTIME_DIR=/run/user/$(id -u)` y `WAYLAND_DISPLAY=wayland-0`. Añade `XDG_CURRENT_DESKTOP=labwc` para usar también las teclas de labwc.' },
+      { q: 'Mi Pi usa Wayfire o X11', a: 'Cambia a labwc en `sudo raspi-config`: Advanced Options, Wayland, labwc.' },
+      { q: 'La Pi maneja dos monitores: ¿cuál se muestra?', a: 'El primero que lista labwc. Elige otro con `--mirror --connector HDMI-A-2`.' },
+      { q: 'El teléfono solo duplica el monitor de la Pi', a: 'Es lo predeterminado: labwc no deja a los programas añadir monitores. Asigna sus teclas (arriba) para tener un monitor propio; si labwc no añade nada, el registro dice por qué.' },
+      { q: 'Los videos usan mucho ancho de banda', a: 'Sin codificador de video van sin pérdida. En una Pi 4, revisa `--list-video-encoders`; en una Pi 5, prueba `--video software`.' },
+      { q: 'Una ventana movida tarda en seguir', a: 'labwc no dice a otros programas dónde están sus ventanas, así que una ventana movida se envía de nuevo en lugar de copiarse en el dispositivo.' },
+    ],
+  },
+  pdf: {
+    kicker: 'PDF',
+    title: 'Llévate la guía.',
+    dim: 'Impresa o sin conexión.',
+    lead: 'Las dos formas, todos los comandos y las soluciones a los problemas habituales, listos para imprimir.',
+    download: 'Descargar el PDF',
+    print: 'Guardar como PDF',
+    hint: 'En la ventana de impresión, elige «Guardar como PDF».',
+    english: 'PDF en inglés',
+  },
+  footer: {
+    about: 'Vitral es un proyecto de código abierto.',
+    home: 'Inicio',
+    download: 'Descargar Vitral',
+    made: 'Hecho en Colombia',
+    crumb: 'Guía de Raspberry Pi',
+  },
+};
+
+export default es;

@@ -1,0 +1,56 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+/* Supporting Vitral: one line and the coffee, after the download on the home
+   page and at the end of each guide. The page it opens is on another site. */
+import CoffeeCup from './CoffeeCup.astro';
+import { copy } from '../data/i18n';
+import { DONATE_URL, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const all = copy[Astro.props.lang];
+const t = all.support;
+---
+<section class="section" id="support" aria-labelledby="support-title">
+  <div class="wrap support" data-reveal>
+    <div class="say">
+      <h2 id="support-title" class="label">{t.title}</h2>
+      <p>{t.text}</p>
+    </div>
+    <div class="act">
+      <CoffeeCup size={42} />
+      <a class="btn btn-primary" href={DONATE_URL} target="_blank" rel="noopener" title={t.external}>
+        {all.contact.donate} <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+<style>
+  .support {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 24px 48px;
+    padding: 40px var(--pad);
+  }
+  .say p {
+    margin-top: 14px;
+    font-size: 20px;
+    line-height: 1.45;
+    letter-spacing: -0.02em;
+    color: var(--fg-strong);
+    max-width: 46ch;
+  }
+  .act {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+  }
+  @media (max-width: 760px) {
+    .support {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .act {
+      justify-content: flex-start;
+    }
+  }
+</style>

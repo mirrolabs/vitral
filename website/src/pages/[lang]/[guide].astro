@@ -1,0 +1,15 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+/* The guides in the other languages, at /<lang>/<slug>/. */
+import GuidePage from '../../components/GuidePage.astro';
+import { GUIDES, GUIDE_SLUGS, type Guide } from '../../data/guides';
+import { LANGS, DEFAULT_LANG, type Lang } from '../../data/site';
+
+export function getStaticPaths() {
+  return LANGS.filter((l) => l !== DEFAULT_LANG).flatMap((lang) =>
+    GUIDES.map((guide) => ({ params: { lang, guide: GUIDE_SLUGS[lang][guide] }, props: { lang, guide } })),
+  );
+}
+const { lang, guide } = Astro.props as { lang: Lang; guide: Guide };
+---
+<GuidePage lang={lang} guide={guide} />

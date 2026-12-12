@@ -1,0 +1,305 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* The corner menu (menu.js): the V in the bottom-right corner, the pins
+   above it, and the menu. They float over the picture, fixed, and never
+   change its layout; while the device's keyboard is up they rise right
+   above it (--keyboard, set by the page; body.typing), and the menu, open
+   over it, shows its keys first (keys.js). Black, rounded, pixel icons. */
+:root {
+  --m-bg: #0a0a0a; --m-line: #2c2c2c; --m-rule: #1f1f1f; --m-tile: #121212;
+  --m-tile-line: #2a2a2a; --m-on: #0d1a2b; --m-on-line: #3a6fb8; --m-accent: #5ea2ff;
+  --m-link: #8fbaff; --m-text: #e8e8e8; --m-soft: #c9c9c9; --m-dim: #8a9099;
+  --m-red: #ff8a7a; --m-ok: #3ecf6e;
+  --m-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --m-gap: 16px;
+  /* Rounded corners: small for chips and keys, plain for buttons and tiles,
+     large for the panel. */
+  --m-r-sm: 8px; --m-r: 12px; --m-r-lg: 18px;
+}
+/* On the body, whose class says when the keyboard is up: then the V stands
+   a gap above the keyboard, which covers the screen's bottom edge. */
+body {
+  --m-right: max(var(--m-gap), env(safe-area-inset-right));
+  --m-left: max(var(--m-gap), env(safe-area-inset-left));
+  --m-bottom: max(var(--m-gap), env(safe-area-inset-bottom));
+}
+body.typing { --m-bottom: calc(var(--m-gap) + var(--keyboard, 0px)); }
+#corner, #pins button, #menu button, #menu a {
+  font: 400 13px/1.25 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--m-text); border-radius: var(--m-r); touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+#corner:focus-visible, #pins button:focus-visible, #menu button:focus-visible,
+#menu a:focus-visible { outline: 2px solid var(--m-accent); outline-offset: 2px; }
+#corner[hidden], #pins[hidden], #pins [hidden], #scrim[hidden], #menu[hidden],
+#menu [hidden] { display: none !important; }
+
+/* The V. */
+#corner { position: fixed; right: var(--m-right); bottom: var(--m-bottom); z-index: 3;
+  width: 52px; height: 52px; padding: 0; display: flex; align-items: center;
+  justify-content: center; background: rgba(0, 0, 0, .62); border: 1px solid #2e2e2e;
+  border-radius: 16px;
+  opacity: var(--m-idle, .6); cursor: pointer; touch-action: none; overflow: hidden;
+  transition: opacity 120ms ease-out, border-color 120ms ease-out, bottom 180ms ease-out; }
+/* Opaque while pressed or with the menu open, to be easy to hit; but while
+   the menu's slider moves, as the transparency chosen (fade.js). */
+#corner:focus-visible, #corner.pressing, #corner[aria-expanded="true"] { opacity: 1; }
+/* A mouse over them; a finger's tap leaves no hover that would keep them
+   opaque. */
+@media (hover: hover) { #corner:hover, #pins button:hover { opacity: 1; } }
+#corner.previewing { opacity: var(--m-idle, .6); }
+#corner.pressing, #corner[aria-expanded="true"] { border-color: var(--m-accent); }
+#corner[aria-expanded="true"] { background: #111; }
+#corner svg { width: 26px; height: 26px; pointer-events: none; }
+#corner .bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 0;
+  background: var(--m-accent); pointer-events: none; }
+#corner.pressing .bar { width: 100%; transition: width 500ms linear; }
+
+/* The pins, stacked above the V, the first next to it. */
+#pins { position: fixed; right: calc(var(--m-right) + 4px); z-index: 3;
+  bottom: calc(var(--m-bottom) + 52px + 10px); display: flex;
+  flex-direction: column-reverse; gap: 8px; transition: bottom 180ms ease-out; }
+#pins button { width: 44px; height: 44px; padding: 0; display: flex; align-items: center;
+  border-radius: 14px;
+  justify-content: center; background: rgba(0, 0, 0, .62); border: 1px solid #2e2e2e;
+  opacity: var(--m-idle, .6); cursor: pointer; transition: opacity 120ms ease-out; }
+#pins button:active, #pins button:focus-visible { opacity: 1; }
+#pins button[aria-pressed="true"] { border-color: var(--m-on-line); }
+#pins svg { width: 20px; height: 20px; pointer-events: none; }
+
+/* What closes the menu when tapped beside it, without reaching the
+   computer. */
+#scrim { position: fixed; inset: 0; z-index: 3; background: transparent; }
+
+/* The menu: a panel by the V, above it, at most 420 pixels wide (720 on a
+   wide screen held sideways, as a tablet's) and 85 % of the screen high,
+   scrolled within; on a narrow screen, never from edge to edge. Its width
+   decides its columns (below). */
+#menu { position: fixed; z-index: 3; right: var(--m-right); container: menu / inline-size;
+  bottom: calc(var(--m-bottom) + 52px + 12px); width: min(420px, calc(100% - 2 * var(--m-gap)));
+  max-height: min(85%, calc(100% - var(--m-bottom) - 52px - 12px - var(--m-gap)));
+  box-sizing: border-box; display: flex; flex-direction: column; background: var(--m-bg);
+  border-radius: var(--m-r-lg); overflow: hidden;
+  border: 1px solid var(--m-line); box-shadow: 0 20px 60px rgba(0, 0, 0, .6); color: var(--m-text);
+  font: 400 13px/1.25 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  transition: bottom 180ms ease-out; }
+@media (max-width: 480px) { #menu { width: min(420px, 86%); } }
+@media (orientation: landscape) and (min-width: 760px) {
+  #menu { width: min(720px, calc(100% - 2 * var(--m-gap))); } }
+#menu .head { padding: 12px 18px; border-bottom: 1px solid var(--m-rule); display: flex;
+  flex-direction: column; gap: 4px; flex: none; }
+#menu .name { font: 400 11px/1.3 var(--m-mono); letter-spacing: .08em; color: var(--m-dim);
+  text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#menu .state { display: flex; align-items: center; gap: 8px; color: var(--m-soft); }
+#menu .state::before { content: ""; width: 7px; height: 7px; background: var(--m-ok); flex: none; }
+#menu .body { flex: 1 1 auto; min-height: 0; overflow-y: auto; touch-action: pan-y;
+  overscroll-behavior: contain; padding-bottom: 12px; }
+#menu .label { margin: 0; padding: 14px 18px 6px; font: 400 11px/1.3 var(--m-mono);
+  letter-spacing: .08em; color: var(--m-dim); text-transform: uppercase; }
+#menu .grid { padding: 0 18px; display: grid; gap: 6px; }
+#menu .tiles { grid-template-columns: repeat(var(--tile-columns, 2), minmax(0, 1fr)); }
+#menu .chips { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#menu .keys { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 400px) { #menu .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#menu .tile { min-height: 64px; padding: 9px 10px; display: flex; flex-direction: column;
+  justify-content: space-between; gap: 6px; text-align: left; background: var(--m-tile);
+  border: 1px solid var(--m-tile-line); cursor: pointer; min-width: 0; }
+#menu .tile .dot { width: 8px; height: 8px; background: #3a3a3a; }
+#menu .tile .what { font-weight: 500; overflow-wrap: anywhere; }
+#menu .tile .how { font: 400 10px/1.2 var(--m-mono); letter-spacing: .06em; color: var(--m-dim);
+  text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#menu .tile[aria-pressed="true"], #menu .chip[aria-pressed="true"] { background: var(--m-on);
+  border-color: var(--m-on-line); }
+#menu .tile[aria-pressed="true"] .dot { background: var(--m-accent); }
+#menu .tile[aria-disabled="true"] { cursor: default; }
+#menu .tile[aria-disabled="true"] .what { color: var(--m-dim); }
+#menu .chip, #menu .key { min-height: 44px; padding: 4px 6px; background: var(--m-tile);
+  border: 1px solid var(--m-tile-line); cursor: pointer; font-size: 12px; min-width: 0;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  border-radius: var(--m-r-sm); }
+#menu .chip .box { width: 8px; height: 8px; border: 1px solid var(--m-dim); border-radius: 2px;
+  flex: none; }
+#menu .chip[aria-pressed="true"] .box { background: var(--m-accent); border-color: var(--m-accent); }
+/* The keys (keys.js): the arrows' cluster, Esc and Tab beside the up
+   arrow, then the shortcuts, two by two. */
+#menu .keypad { padding: 0 18px; display: grid; gap: 6px; }
+#menu .pad, #menu .combos { display: grid; gap: 6px; }
+#menu .pad { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#menu .combos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#menu .press { min-height: 44px; padding: 4px 6px; background: var(--m-tile); min-width: 0;
+  border: 1px solid var(--m-tile-line); border-radius: var(--m-r-sm); cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; font-weight: 500; text-align: center; transition: background 100ms ease-out; }
+#menu .press:active { background: var(--m-on); border-color: var(--m-on-line); }
+#menu .press.arrow { font-size: 17px; line-height: 1; }
+#menu .press .what { overflow-wrap: anywhere; }
+#menu .press .how { font: 400 10px/1.2 var(--m-mono); letter-spacing: .04em; color: var(--m-dim); }
+#menu .row { width: 100%; min-height: 52px; padding: 8px 12px; display: flex; align-items: center;
+  justify-content: space-between; gap: 12px; text-align: left; background: var(--m-tile);
+  border: 1px solid var(--m-tile-line); cursor: pointer; }
+#menu .row .words { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+#menu .row .title { font-size: 14px; font-weight: 500; }
+#menu .row .sub { font-size: 12px; color: #9aa3ad; }
+#menu .row .go { font-size: 18px; color: var(--m-dim); }
+#menu .foot { padding: 4px 18px; border-top: 1px solid var(--m-rule); display: flex;
+  justify-content: space-between; align-items: center; flex: none; }
+#menu .bye, #menu .support { min-height: 44px; padding: 0; background: none; border: 0;
+  cursor: pointer; display: flex; align-items: center; gap: 8px; text-decoration: none; }
+#menu .bye { color: var(--m-red); }
+#menu .support { color: var(--m-soft); }
+#menu .support svg { width: 16px; height: 16px; }
+
+/* The transparency of the V and its pins: a V over stripes, as over a
+   picture, then the slider between its two ends. */
+#menu .fade { padding: 0 18px; display: flex; align-items: center; gap: 10px; }
+#menu .fade .stage { flex: none; padding: 4px; display: flex; border-radius: var(--m-r);
+  background: repeating-linear-gradient(45deg, #4a525e 0 5px, #1b2027 5px 10px); }
+#menu .fade .swatch { width: 36px; height: 36px; display: flex; align-items: center;
+  justify-content: center; background: rgba(0, 0, 0, .62); border: 1px solid #2e2e2e;
+  border-radius: var(--m-r-sm); opacity: var(--m-idle, .6); }
+#menu .fade .swatch svg { width: 18px; height: 18px; }
+#menu .fade .end { font: 400 10px/1 var(--m-mono); letter-spacing: .06em; color: var(--m-dim);
+  text-transform: uppercase; flex: none; }
+#menu .fade input { flex: 1; min-width: 60px; height: 44px; margin: 0; background: transparent;
+  -webkit-appearance: none; appearance: none; touch-action: none; cursor: pointer; }
+#menu .fade input:focus-visible { outline: 2px solid var(--m-accent); outline-offset: 2px; }
+#menu .fade input::-webkit-slider-runnable-track { height: 2px; background: #3a3f47;
+  border-radius: 1px; }
+#menu .fade input::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px;
+  margin-top: -9px; background: #fff; border: 0; border-radius: 50%; }
+#menu .fade input::-moz-range-track { height: 2px; background: #3a3f47; }
+#menu .fade input::-moz-range-thumb { width: 20px; height: 20px; background: #fff; border: 0;
+  border-radius: 50%; }
+
+/* The open windows' list. */
+#menu .back-row { position: sticky; top: 0; z-index: 1; padding: 6px 18px 4px; display: flex;
+  justify-content: space-between; align-items: center; background: var(--m-bg); }
+#menu .back { min-height: 44px; padding: 0; background: none; border: 0; color: var(--m-link);
+  cursor: pointer; }
+#menu .back-row .label { padding: 0; }
+#menu .windows { padding: 0 18px; display: flex; flex-direction: column; gap: 6px; }
+#menu .window { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 8px;
+  background: #101010; border: 1px solid #232323; border-radius: var(--m-r); }
+#menu .window.locked { opacity: .52; }
+#menu .window.locked .bring[aria-disabled="true"],
+#menu .window.locked .more[aria-disabled="true"] { background: none; color: var(--m-dim);
+  border: 1px solid #262626; cursor: default; }
+#menu .window .icon { width: 20px; height: 20px; flex: none; background: #2b3038; border-radius: 5px;
+  display: flex; align-items: center; justify-content: center; }
+#menu .window .icon svg { width: 12px; height: 12px; }
+#menu .window .words { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+#menu .window .title { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#menu .window .where { font: 400 10px/1.2 var(--m-mono); letter-spacing: .06em; color: var(--m-dim);
+  text-transform: uppercase; }
+#menu .bring { min-height: 44px; min-width: 64px; padding: 0 10px; background: #fff; color: #000;
+  border: 0; font-weight: 500; cursor: pointer; }
+#menu .bring[aria-disabled="true"] { background: none; color: var(--m-link);
+  border: 1px solid #2d4a73; cursor: default; }
+#menu .more { width: 44px; height: 44px; padding: 0; background: #141414;
+  border: 1px solid var(--m-tile-line); font-size: 16px; cursor: pointer; flex: none; }
+#menu .more[aria-expanded="true"] { border-color: var(--m-on-line); }
+#menu .places { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+#menu .place { min-height: 44px; font-size: 12px; background: #0f0f0f; border: 1px solid #242424;
+  border-radius: var(--m-r-sm);
+  cursor: pointer; }
+#menu .place[aria-current="true"] { background: var(--m-on); border-color: var(--m-on-line); }
+#menu .windows .note { padding: 4px 0; }
+#menu .note { margin: 0; padding: 10px 18px 0; font-size: 12px; color: var(--m-dim); line-height: 1.5; }
+
+/* What this device's screen shows: its own, or a copy of another. */
+#menu .now { margin: 0; padding: 0 18px 8px; color: var(--m-soft); }
+#menu .sublabel { margin: 0; padding: 10px 18px 6px; font: 400 10px/1.3 var(--m-mono);
+  letter-spacing: .08em; color: var(--m-dim); text-transform: uppercase; }
+#menu .modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#menu .sources .choice { min-height: 44px; }
+#menu .choice.switch { position: relative; padding-right: 64px; }
+#menu .switch .track { position: absolute; right: 12px; top: 50%; width: 40px; height: 22px;
+  margin-top: -11px; background: #2a2a2a; border-radius: 11px; }
+#menu .switch .knob { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px;
+  background: #fff; border-radius: 50%; }
+#menu .switch[aria-checked="true"] .track { background: var(--m-on-line); }
+#menu .switch[aria-checked="true"] .knob { left: 21px; }
+#menu .choice { min-height: 44px; padding: 6px 10px; display: flex; flex-direction: column;
+  justify-content: center; gap: 2px; text-align: left; background: var(--m-tile);
+  border: 1px solid var(--m-tile-line); cursor: pointer; min-width: 0; overflow-wrap: anywhere; }
+#menu .choice .sub { font-size: 11px; color: #9aa3ad; }
+#menu .choice[aria-pressed="true"], #menu .choice[aria-checked="true"],
+#menu .sizes .chip[aria-pressed="true"] { background: var(--m-on); border-color: var(--m-on-line); }
+#menu .sizes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#menu .screen-mode .note { padding: 8px 18px 0; }
+
+/* A wide panel, as on a phone or a tablet held sideways: the header on one
+   line and the sections in two columns. The tiles and the keys on the
+   left; the pins, the transparency, the tab shortcuts and the automatic
+   keyboard on the right, or, where the computer offers its screen and
+   windows (.with-third), under the first ones, with those on the right.
+   What is offered decides the columns, never a tap. First while typing:
+   the keys, across both columns, the cluster beside the shortcuts. A
+   narrow panel keeps one column. */
+@container menu (min-width: 520px) {
+  #menu .head { flex-direction: row; align-items: center; justify-content: space-between;
+    gap: 12px; }
+  #menu .name { flex: 0 1 auto; min-width: 0; }
+  #menu .state { flex: none; }
+  #menu .main:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "keys keys" "first second"; column-gap: 18px;
+    padding: 0 var(--m-side, 18px);
+    align-items: start; }
+  #menu .main.with-third:not([hidden]) { grid-template-rows: auto auto 1fr;
+    grid-template-areas: "keys keys" "first third" "second third"; }
+  #menu .main > .keys-section { grid-area: keys; }
+  #menu .main > .first { grid-area: first; }
+  #menu .main > .second { grid-area: second; }
+  #menu .main > .third { grid-area: third; }
+  #menu .column { min-width: 0; }
+  #menu > .body > .main :is(.grid, .label, .now, .fade, .sublabel, .note, .keypad) {
+    padding-left: 0; padding-right: 0; }
+  #menu .main > .keys-section .keypad { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #menu .chips, #menu .keys { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* A short screen, as a phone held sideways: the menu stands beside the V,
+   wider, the header and the tiles lower, so that most shows without
+   scrolling. */
+@media (max-height: 560px) {
+  #menu { right: calc(var(--m-right) + 52px + 12px); bottom: var(--m-bottom);
+    width: min(600px, calc(100% - var(--m-right) - 52px - 12px - var(--m-gap)));
+    max-height: min(85%, calc(100% - var(--m-bottom) - var(--m-gap))); }
+  #menu .head { padding: 8px 14px; }
+  #menu .label { padding: 10px 14px 5px; }
+  #menu .grid, #menu .now, #menu .fade, #menu .windows, #menu .back-row, #menu .sublabel,
+  #menu .screen-mode .note, #menu .keypad { padding-left: 14px;
+    padding-right: 14px; }
+  #menu { --m-side: 14px; }
+  #menu .press { min-height: 40px; }
+  /* With the keyboard up little height is left: the whole menu scrolls,
+     its head and foot with it, so that the keys show. */
+  body.typing #menu { overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
+  body.typing #menu .body { flex: none; overflow: visible; }
+  #menu .tile { min-height: 48px; padding: 6px 9px; gap: 3px; justify-content: center; }
+  #menu .tile .dot { display: none; }
+  #menu .foot { padding: 0 14px; }
+}
+
+/* Devanagari joins its letters into syllables, which a monospaced face and
+   spacing between the letters tear apart: Hindi's labels take the system's
+   face, unspaced (lang.js sets the page's language). */
+html:lang(hi) #menu :is(.name, .label, .how, .end, .where, .sublabel) {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: normal; }
+/* Its marks rise above the letters: the lines cut to one keep room for them. */
+html:lang(hi) #menu :is(.name, .how) { line-height: 1.6; }
+
+/* Where the browser draws them, the continuous corners of the app's icon
+   (a squircle): a smoother curve, so a larger radius for the same look. The
+   round knob, track and thumb keep their circles. */
+@supports (corner-shape: squircle) {
+  :root { --m-r-sm: 12px; --m-r: 18px; --m-r-lg: 28px; }
+  #corner, #pins button, #menu, #menu button, #menu a, #menu .fade .stage,
+  #menu .fade .swatch, #menu .window { corner-shape: squircle; }
+  #corner { border-radius: 24px; }
+  #pins button { border-radius: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #corner, #pins, #pins button, #menu, #menu .press { transition: none; }
+  #corner.pressing .bar { width: 0; transition: none; }
+  #corner.armed .bar { width: 100%; }
+}

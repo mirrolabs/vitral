@@ -1,0 +1,70 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+/* Way B: the Raspberry Pi's own desktop on a phone or a tablet
+   (docs/raspberry-pi-sender.md, vitral-display on labwc). */
+import Need from './Need.astro';
+import Steps from './Steps.astro';
+import Trouble from './Trouble.astro';
+import Cmd from './Cmd.astro';
+import Rich from './Rich.astro';
+import GuideIcon from './GuideIcon.astro';
+import { raspberry } from '../../data/raspberry';
+import { PHONE } from '../../data/raspberry/guide';
+import type { Lang } from '../../data/site';
+interface Props {
+  lang: Lang;
+}
+const t = raspberry[Astro.props.lang];
+const b = t.phone;
+---
+<section class="section pi-path" id="phone" role="tabpanel" aria-labelledby="tab-phone" data-panel="phone">
+  <div class="wrap">
+    <header class="sh">
+      <div>
+        <span class="label">{b.kicker}</span>
+        <h2 class="h2">{b.title} <span class="dim">{b.dim}</span></h2>
+      </div>
+      <p class="lead">{b.lead}</p>
+    </header>
+    <Need title={t.ui.need} items={b.need} icons={PHONE.need} />
+    <h3 class="pi-sub"><span class="label">{t.ui.steps}</span></h3>
+    <Steps id="phone-step" steps={b.steps} plan={PHONE.steps} variants={[1, 3, 1, 2, 1, 1, 2]} label={t.ui.step} copy={t.ui.copy} copied={t.ui.copied} />
+    <p class="pi-status"><GuideIcon name="info" size={14} /><span>{b.status}</span></p>
+    <h3 class="pi-sub"><span class="label">{t.ui.works}</span></h3>
+    <ul class="pi-cells four">
+      {b.works.map((w, i) => (
+        <li>
+          <span class="pi-ic"><GuideIcon name={PHONE.works[i]} size={16} /></span>
+          <strong>{w.title}</strong>
+          <span><Rich text={w.desc} /></span>
+        </li>
+      ))}
+    </ul>
+    <div class="pi-note">
+      <span class="pi-ic"><GuideIcon name="devices" size={16} /></span>
+      <div>
+        <h4>{b.monitor.title}</h4>
+        <p><Rich text={b.monitor.desc} /></p>
+        {PHONE.monitor.map((c) => <Cmd cmd={c} copy={t.ui.copy} copied={t.ui.copied} />)}
+      </div>
+    </div>
+    <h3 class="pi-sub"><span class="label">{t.ui.video}</span></h3>
+    <ul class="pi-cells">
+      {b.video.map((v, i) => (
+        <li>
+          <strong>{v.title}</strong>
+          <span><Rich text={v.desc} /></span>
+          {PHONE.video[i].map((c) => <Cmd cmd={c} copy={t.ui.copy} copied={t.ui.copied} />)}
+        </li>
+      ))}
+    </ul>
+    <div class="pi-note">
+      <span class="pi-ic"><GuideIcon name="board" size={16} /></span>
+      <div>
+        <h4>{b.other.title}</h4>
+        <p><Rich text={b.other.desc} /></p>
+      </div>
+    </div>
+    <Trouble title={t.ui.trouble} items={b.trouble} />
+  </div>
+</section>

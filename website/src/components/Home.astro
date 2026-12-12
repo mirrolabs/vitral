@@ -1,0 +1,38 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+/* The home page: the hero, what Vitral is with the guides, five short
+   sections, a word on supporting the project after the download, the
+   questions, and what Vitral offers developers and AI agents. Security is a
+   row of the features section; contact and commercial licensing are the first
+   rows of the footer. */
+import Layout from '../layouts/Layout.astro';
+import Hero from './Hero.astro';
+import Proof from './Proof.astro';
+import Intro from './Intro.astro';
+import Steps from './Steps.astro';
+import Difference from './Difference.astro';
+import Features from './Features.astro';
+import Download from './Download.astro';
+import Faq from './Faq.astro';
+import Support from './Support.astro';
+import Developers from './Developers.astro';
+import { copy } from '../data/i18n';
+import { PAGE_GROUPS } from '../data/guides';
+import { homeSchema } from '../data/schema';
+import type { Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang].meta;
+---
+<Layout lang={lang} title={t.title} description={t.description} alternates={PAGE_GROUPS[0]} schema={homeSchema(lang)} home>
+  <Hero lang={lang} />
+  <Proof lang={lang} />
+  <Intro lang={lang} />
+  <Steps lang={lang} />
+  <Difference lang={lang} />
+  <Features lang={lang} />
+  <Download lang={lang} />
+  <Support lang={lang} />
+  <Faq lang={lang} />
+  <Developers lang={lang} />
+</Layout>

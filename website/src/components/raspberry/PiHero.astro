@@ -1,0 +1,325 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+/*
+ * The guide's hero: the headline, the two ways, and a pencil drawing that
+ * draws itself: the board, then its HDMI cable, then the TV, which lights up
+ * with the computer's screen; then, over Wi-Fi, a phone showing the board's
+ * desktop. Finished at once where motion is reduced, and in print.
+ */
+import Scene from './Scene.astro';
+import GuideIcon from './GuideIcon.astro';
+import { Sketch } from '../../data/raspberry/sketch';
+import { board, boardMarks, desktop, phone, piDesktop, tv } from './draw/parts';
+import Logo from '../Logo.astro';
+import { raspberry } from '../../data/raspberry';
+import { piGuideUrl } from '../../data/raspberry/paths';
+import type { Lang } from '../../data/site';
+interface Props {
+  lang: Lang;
+}
+const t = raspberry[Astro.props.lang];
+const h = t.hero;
+
+const s = new Sketch(11);
+// The board, 0.2 to 2.6 s.
+let m = s.mark();
+const b = board(s, 166, 280, 1.5);
+s.fit(m, 0.2, 2.6);
+boardMarks(s, 166, 280, 1.5, 2.3);
+s.text(250, 266, h.scene.board, 2.4, { size: 13 });
+// The HDMI cable, to the TV.
+m = s.mark();
+s.rect(b.hdmi[0] - 6, b.hdmi[1] - 2, 12, 10, { c: 'w' });
+s.curve([[b.hdmi[0], b.hdmi[1] + 8], [b.hdmi[0] + 4, 482], [420, 488], [594, 474], [612, 380], [600, 286], [578, 246]], { dur: 1 });
+const cable = s.last(1);
+s.rect(572, 236, 12, 9, { c: 'w' });
+s.fit(m, 2.6, 3.5);
+// The TV draws, then lights up with the computer's desktop.
+m = s.mark();
+const scr = tv(s, 290, 40, 330, 196);
+s.fit(m, 3.4, 4.4);
+s.glow(scr.x, scr.y, scr.w, scr.h, 4.4);
+s.flow(cable, 4.4);
+m = s.mark();
+desktop(s, scr.x, scr.y, scr.w, scr.h);
+s.fit(m, 4.6, 5.5);
+s.text(455, 24, h.scene.tv, 4.7, { anchor: 'middle', size: 13 });
+// Wi-Fi, then the phone, showing the board's desktop.
+m = s.mark();
+const w = b.wlan;
+for (const r of [9, 16, 23]) s.curve([[w[0] - r * 0.8, w[1] - r * 0.45], [w[0] - r * 0.3, w[1] - r * 1.0], [w[0] + r * 0.45, w[1] - r * 0.85]], { c: 'd' });
+s.curve([[w[0] - 22, w[1] - 30], [140, 268], [104, 234]], { c: 'd', ghost: false });
+const air = s.last();
+s.fit(m, 5.5, 6.0);
+s.flow(air, 6.0);
+m = s.mark();
+const ps = phone(s, 28, 40, 96, 184);
+s.fit(m, 5.8, 6.8);
+s.glow(ps.x, ps.y, ps.w, ps.h, 6.8, 4);
+m = s.mark();
+piDesktop(s, ps.x, ps.y, ps.w, ps.h);
+s.fit(m, 7.0, 7.8);
+s.tap(ps.x + ps.w * 0.62, ps.y + ps.h * 0.3, 8.0, 10);
+s.text(28, 24, h.scene.phone, 7.0, { size: 13 });
+---
+<section class="hero" aria-labelledby="pi-title">
+  <div class="wrap">
+    <div class="grid">
+      <div class="head">
+        <span class="label">{h.kicker}</span>
+        <h1 id="pi-title" class="title">{h.title} <span class="dim">{h.dim}</span></h1>
+      </div>
+      <div class="rest">
+        <p class="sub">{h.sub}</p>
+        <div class="ctas pi-noprint">
+          <a class="btn btn-primary btn-lg" href="#screen" data-tab-link="screen"><GuideIcon name="tv" size={16} /> {h.ctaScreen}</a>
+          <a class="btn btn-lg btn-signal" href="#phone" data-tab-link="phone"><GuideIcon name="phone" size={16} /> {h.ctaPhone}</a>
+        </div>
+        <ul class="facts">
+          {h.facts.map((f) => <li><span class="sq" aria-hidden="true"></span>{f}</li>)}
+        </ul>
+        <div class="cover pi-printonly">
+          {[t.screen, t.phone].map((w, i) => (
+            <div class="way">
+              <span class="key num">{i ? 'B' : 'A'}</span>
+              <div><strong>{w.tab}</strong><span>{w.tabDesc}</span></div>
+            </div>
+          ))}
+          <p class="url"><Logo size={16} /><span class="num">{piGuideUrl(Astro.props.lang).replace('https://', '')}</span></p>
+        </div>
+      </div>
+      <figure class="art">
+        <Scene sketch={s} viewBox="0 0 640 500" label={h.scene.label} class="hero-ink" />
+        <button type="button" class="replay pi-noprint" data-replay hidden>
+          <GuideIcon name="refresh" size={12} /> {h.replay}
+        </button>
+      </figure>
+    </div>
+  </div>
+</section>
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    grid-template-rows: 1fr auto auto 1fr;
+  }
+  .head {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 0 var(--pad);
+  }
+  .rest {
+    grid-column: 1;
+    grid-row: 3;
+    padding: 0 var(--pad);
+  }
+  .grid::before,
+  .grid::after {
+    content: '';
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 56px;
+  }
+  .grid::after {
+    grid-row: 4;
+  }
+  .title {
+    margin-top: 22px;
+    font-size: clamp(40px, 4.6vw, 64px);
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+  .title .dim {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.5em;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--subtle);
+  }
+  .sub {
+    margin-top: 22px;
+    max-width: 40ch;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+  }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 28px;
+    list-style: none;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--subtle);
+  }
+  .facts li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sq {
+    width: 6px;
+    height: 6px;
+    background: var(--signal);
+  }
+  .art {
+    grid-column: 2;
+    grid-row: 1 / 5;
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 40px 28px 40px 12px;
+    border-left: 1px solid var(--line);
+    background:
+      radial-gradient(circle at 60% 40%, rgba(94, 162, 255, 0.08), transparent 60%),
+      linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 28px 28px,
+      linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 28px 28px;
+    background-blend-mode: normal;
+    min-height: 460px;
+  }
+  .art :global(.hero-ink) {
+    width: 100%;
+    max-width: 680px;
+    height: auto;
+  }
+  .replay {
+    position: absolute;
+    right: 16px;
+    bottom: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 30px;
+    padding: 0 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.7);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+  }
+  .replay:hover {
+    color: var(--fg-strong);
+    border-color: var(--fg-strong);
+  }
+  @media (max-width: 980px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto;
+    }
+    .grid::before,
+    .grid::after {
+      display: none;
+    }
+    .head,
+    .rest,
+    .art {
+      grid-column: 1;
+      grid-row: auto;
+    }
+    .art {
+      order: 1;
+    }
+    .rest {
+      order: 2;
+    }
+    .head {
+      padding: 44px var(--pad) 28px;
+    }
+    .art {
+      border-left: 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      min-height: 0;
+      padding: 18px 10px 50px;
+    }
+    .rest {
+      padding: 28px var(--pad) 48px;
+    }
+    .sub {
+      margin-top: 0;
+    }
+  }
+  .cover {
+    display: none;
+  }
+  @media print {
+    .cover {
+      margin-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+    .way {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .way .key {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--signal);
+      color: #000;
+      font-size: 12px;
+    }
+    .way strong {
+      display: block;
+      font-size: 16px;
+      color: var(--fg-strong);
+    }
+    .way span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .url {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 26px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto;
+    }
+    .grid::before,
+    .grid::after {
+      display: none;
+    }
+    .head,
+    .rest,
+    .art {
+      grid-column: 1;
+      grid-row: auto;
+      padding: 0 0 10px;
+    }
+    .title {
+      font-size: 34px;
+    }
+    .art {
+      border: 0;
+      min-height: 0;
+      padding: 0 0 8px;
+      background: none;
+    }
+    .art :global(.hero-ink) {
+      max-width: 150mm;
+    }
+  }
+</style>

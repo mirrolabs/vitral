@@ -1,0 +1,37 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+/* Licensing, in one line under the contact row of the footer: free under the
+   AGPL, and the email for a commercial licence, which opens with its subject
+   filled in. No prices. */
+import { developers } from '../data/i18n/developers';
+import { EMAIL, LICENSING_MAILTO, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const t = developers[Astro.props.lang].licensing;
+---
+<p class="licensing" id="licensing">
+  <span>{t.free}</span>
+  <span>{t.commercial} <a href={LICENSING_MAILTO}>{EMAIL}</a></span>
+</p>
+<style>
+  .licensing {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding: 18px var(--pad);
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+    scroll-margin-top: 72px;
+  }
+  a {
+    color: var(--fg-strong);
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+</style>

@@ -1,0 +1,6 @@
+# Every crawler may read the whole site: search engines and AI assistants alike.
+# A plain-text summary for language models: https://vitral.sh/llms.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://vitral.sh/sitemap-index.xml

@@ -1,0 +1,34 @@
+[package]
+name = "vitral-video"
+description = "Video encoding and decoding for Vitral's video layers through the platform's codecs"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords = ["video", "av1", "hevc", "h264", "vitral"]
+categories = ["multimedia::video", "multimedia::encoding"]
+publish = false
+
+[dependencies]
+rayon.workspace = true
+vitral-proto.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+vitral-win32.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gstreamer = { version = "0.25", optional = true }
+gstreamer-app = { version = "0.25", optional = true }
+gstreamer-video = { version = "0.25", optional = true }
+
+[features]
+default = ["gstreamer"]
+# The system's GStreamer, on Linux. Without it, or on other systems, no codec
+# is available and senders and receivers announce no video capability.
+gstreamer = ["dep:gstreamer", "dep:gstreamer-app", "dep:gstreamer-video"]
+
+[lints]
+workspace = true

@@ -1,0 +1,156 @@
+// SPDX-License-Identifier: CC-BY-4.0
+// The Raspberry Pi guide in Indonesian (from ./en.ts).
+import type { RaspberryCopy } from './types';
+
+const id: RaspberryCopy = {
+  meta: {
+    title: 'Raspberry Pi jadi layar kedua atau TV box untuk PC · Vitral',
+    description:
+      'Jadikan Raspberry Pi 4 atau 5 layar kedua atau TV box untuk PC lewat HDMI, atau tampilkan desktop Raspberry Pi di ponsel.',
+  },
+  nav: { skip: 'Langsung ke konten', home: 'Vitral', screen: 'Sebagai layar', phone: 'Di ponsel', language: 'Bahasa', pdf: 'PDF' },
+  hero: {
+    kicker: 'Panduan Raspberry Pi',
+    title: 'Raspberry Pi Anda, dua cara.',
+    dim: 'Layar untuk PC Anda, atau desktopnya di ponsel Anda.',
+    sub: 'Jadikan Raspberry Pi TV box yang menampilkan komputer Anda lewat HDMI, atau buka desktop Pi itu sendiri di ponsel atau tablet.',
+    ctaScreen: 'Pakai sebagai layar',
+    ctaPhone: 'Desktopnya di ponsel',
+    replay: 'Gambar ulang',
+    facts: ['Raspberry Pi 4 dan 5', 'Wi-Fi atau kabel jaringan', 'Terenkripsi, di jaringan Anda'],
+    scene: {
+      label: 'Gambar pensil sebuah komputer papan tunggal. Kabel HDMI berjalan darinya ke TV, yang menyala dengan layar komputer; lalu, lewat Wi-Fi, sebuah ponsel menampilkan desktop papan itu.',
+      board: 'Raspberry Pi',
+      tv: 'TV · layar PC Anda',
+      phone: 'Ponsel · desktop Pi',
+    },
+  },
+  ui: {
+    choose: 'Pilih yang ingin dilakukan',
+    need: 'Yang Anda perlukan',
+    steps: 'Langkah demi langkah',
+    step: 'Langkah {n}',
+    tips: 'Perlu diketahui',
+    works: 'Yang berfungsi',
+    video: 'Video',
+    trouble: 'Jika ada masalah',
+    copy: 'Salin',
+    copied: 'Tersalin',
+  },
+  screen: {
+    tab: 'Pakai Raspberry Pi sebagai layar',
+    tabDesc: 'TV box: menampilkan layar komputer Anda di TV lewat HDMI.',
+    kicker: 'A · TV box',
+    title: 'Raspberry Pi sebagai layar.',
+    dim: 'Komputer Anda, di TV.',
+    lead: 'Tersambung ke TV atau monitor lewat HDMI, papan ini menampilkan layar komputer Anda, diperluas atau dicerminkan, lewat Wi-Fi atau kabel jaringan. Komputer melihatnya sebagai satu perangkat lagi, dan tidak ada yang perlu di-build di papan.',
+    need: [
+      { title: 'Raspberry Pi 4 atau 5', desc: 'Pi 3 cukup untuk teks dan jendela; video lebih mulus di Pi 4 atau yang lebih baru.' },
+      { title: 'Adaptor dayanya', desc: 'Yang biasa dipakai papan itu.' },
+      { title: 'Kartu microSD', desc: 'Berisi Raspberry Pi OS (dengan desktop).' },
+      { title: 'Kabel HDMI dan TV', desc: 'Atau monitor: itu yang menjadi layar.' },
+      { title: 'Jaringan yang sama', desc: 'Dengan komputer Anda, lewat Wi-Fi atau kabel. Kabel memberi latensi terendah.' },
+    ],
+    steps: [
+      { title: 'Siapkan kartu microSD', desc: 'Tulis Raspberry Pi OS (dengan desktop) ke kartu dengan imager resmi, lalu pasang kartu di papan.' },
+      { title: 'Colokkan HDMI dan daya', desc: 'Sambungkan papan ke TV dengan kabel HDMI, lalu colokkan daya. Selesaikan penyiapan awal: pengguna Anda dan Wi-Fi.' },
+      { title: 'Pasang Chromium dan curl', desc: 'Di terminal pada papan. Di sistem lama, nama peramban ini `chromium-browser`.' },
+      { title: 'Mulai berbagi di komputer', desc: 'Di Vitral, di PC Anda. Vitral menampilkan alamat halaman yang disajikannya, misalnya `http://192.168.1.10:7421`. Beri komputer alamat tetap di router agar papan menemukannya setelah restart.' },
+      { title: 'Jalankan skrip di papan', desc: 'Unduh dari situs ini dan jalankan dengan alamat komputer Anda. Sejak itu papan membuka halaman tersebut setiap kali login.' },
+      { title: 'Restart', desc: 'Cegah layar mati, lalu restart (atau logout dan login lagi). Papan menunggu komputer Anda, lalu membuka halamannya dalam layar penuh.' },
+      { title: 'Pasangkan sekali', desc: 'Pertama kali, TV menampilkan kode enam digit: ketikkan di komputer. Papan mengingat pemasangan itu dan selanjutnya tersambung sendiri.' },
+    ],
+    tips: [
+      { title: 'Mouse dan keyboard', desc: 'Dicolokkan ke papan, keduanya mengendalikan komputer Anda, seperti dari perangkat lain.' },
+      { title: 'Alamat baru', desc: 'Jalankan skrip lagi dengan alamat baru. Untuk membatalkan semuanya: `bash raspberry-pi.sh --remove`.' },
+      { title: 'Selalu versi yang sama', desc: 'Papan membuka halaman yang disajikan komputer Anda, jadi keduanya selalu memakai versi Vitral yang sama.' },
+    ],
+    usb: {
+      title: 'Lewat kabel USB',
+      desc: 'Pi 4 atau 5 yang tersambung ke komputer dengan kabel dari port USB-C-nya mendapat jalur sendiri, lebih cepat dan stabil daripada Wi-Fi. Siapkan papan sekali sebagai perangkat jaringan USB, lalu beri skrip alamat di kabel lebih dulu dan alamat di jaringan sesudahnya. Halaman menampilkan “USB” selama memakai kabel.',
+    },
+    other: {
+      title: 'Papan lain',
+      desc: 'Orange Pi, Banana Pi, Rock Pi, atau papan serupa bekerja dengan cara yang sama, dengan image yang punya desktop (Debian, Ubuntu, Armbian, atau buatan produsennya), HDMI, dan Chromium. Video lancar di papan 64-bit dengan empat inti cepat, seperti Orange Pi 5; papan terkecil menampilkan teks dan jendela, tetapi videonya tidak mulus.',
+    },
+    trouble: [
+      { q: '“Chromium is not installed”', a: 'Pasang dengan `sudo apt install chromium` (`chromium-browser` di sistem lama), lalu jalankan skrip lagi. Chromium dari snap juga bisa.' },
+      { q: 'TV menjadi hitam setelah beberapa menit', a: 'Matikan pengosongan layar dengan `sudo raspi-config nonint do_blanking 1`, lalu restart.' },
+      { q: 'Setelah restart papan tidak menemukan komputer', a: 'Alamat komputer Anda berubah. Pesan alamat tetap untuknya di router, atau jalankan skrip lagi dengan alamat baru.' },
+      { q: 'Halaman tidak pernah terbuka', a: 'Papan menunggu sampai komputer menjawab, jadi tidak pernah membuka halaman galat. Pastikan Vitral sedang berbagi dan keduanya di jaringan yang sama. Untuk mulai tanpa login ulang: `~/.local/bin/vitral-screen &`.' },
+      { q: 'Video tersendat', a: 'Pi 3 cukup untuk teks dan jendela; video lebih mulus di Pi 4 atau yang lebih baru. Kabel jaringan memberi latensi terendah, dan kabel USB jalur sendiri.' },
+      { q: 'Bagaimana membatalkannya?', a: 'Jalankan `bash raspberry-pi.sh --remove`. Data pemasangan tetap di `~/.config/vitral-screen` sampai Anda menghapusnya.' },
+    ],
+  },
+  phone: {
+    tab: 'Tampilkan desktopnya di ponsel',
+    tabDesc: 'Desktop Pi sendiri di ponsel atau tablet, dengan sentuhan, mouse, dan keyboard.',
+    kicker: 'B · Desktop Pi',
+    title: 'Desktop Raspberry Pi di ponsel Anda.',
+    dim: 'Dilihat dan dikendalikan dari peramban.',
+    lead: 'Ponsel, tablet, atau komputer membuka halaman yang disajikan Pi, menampilkan layarnya, dan mengendalikannya dengan jari, mouse, dan keyboard. Vitral berjalan sebagai pengguna desktop: tanpa root, tanpa perubahan sistem.',
+    need: [
+      { title: 'Raspberry Pi 4 atau 5', desc: 'Dengan Raspberry Pi OS (dengan desktop) di labwc, bawaan sejak Oktober 2024.' },
+      { title: 'Adaptor dayanya', desc: 'Yang biasa dipakai papan itu.' },
+      { title: 'Kartu microSD', desc: 'Berisi Raspberry Pi OS (dengan desktop).' },
+      { title: 'Jaringan yang sama', desc: 'Pi dan ponsel, lewat Wi-Fi atau kabel.' },
+      { title: 'Ponsel atau tablet', desc: 'Yang punya peramban. Komputer juga bisa.' },
+    ],
+    steps: [
+      { title: 'Pastikan desktopnya labwc', desc: 'Itu bawaan sejak Oktober 2024. Image lama dengan Wayfire atau X11 bisa beralih di `sudo raspi-config`: Advanced Options, Wayland, labwc.' },
+      { title: 'Pasang perkakas build', desc: 'Pustaka yang dibutuhkan Vitral, lalu Rust. Muat Rust di terminal yang sama, atau buka terminal baru.' },
+      { title: 'Ambil kode dan build', desc: 'Ini mem-build `vitral-display` untuk prosesor Pi (`aarch64`). Butuh waktu agak lama.' },
+      { title: 'Build penerima web', desc: 'Halaman yang dibuka ponsel. Sama untuk semua prosesor: Anda juga bisa mem-build-nya di komputer lain dan menyalin `crates/vitral-web/dist` ke folder bernama `web` di samping program.' },
+      { title: 'Mulai berbagi', desc: 'Dari terminal di desktop Pi, di folder `vitral`. Log menyebutkan apa yang ditemukannya: `recording HDMI-A-1 of labwc`.' },
+      { title: 'Buka di ponsel', desc: 'Pindai kode QR yang ditampilkan terminal, atau buka `http://<alamat Pi>:7421`. Perintah ini menampilkan alamat Pi.' },
+      { title: 'Pasangkan sekali', desc: 'Pertama kali, halaman menampilkan kode pemasangan: ketikkan di terminal Pi.' },
+    ],
+    works: [
+      { title: 'Gambar', desc: 'Direkam persis seperti labwc menggambarnya, termasuk penunjuk. Hanya yang berubah yang dikirim, dan halaman menampilkannya persis.' },
+      { title: 'Penunjuk dan tombol', desc: 'Mouse menggerakkan, mengeklik, dan menggulir; tombol mengetik dengan tata letak keyboard Pi sendiri.' },
+      { title: 'Jari', desc: 'Ketukan dan usapan menjadi klik dan roda penunjuk.' },
+      { title: 'Banyak perangkat', desc: 'Semua mencerminkan monitor yang sama sekaligus.' },
+    ],
+    monitor: {
+      title: 'Monitor tersendiri untuk ponsel Anda',
+      desc: 'labwc bisa menambah monitor virtual lewat aksi yang dipasang ke tombol. Pasang di bagian `<keyboard>` pada `~/.config/labwc/rc.xml` (jika belum punya, salin dulu `/etc/xdg/labwc/rc.xml` ke sana), lalu muat ulang konfigurasi labwc. Perangkat pertama yang tersambung mendapat monitor sendiri, seukuran dirinya dan di kanan monitor lain; sisanya mencerminkan.',
+    },
+    video: [
+      { title: 'Raspberry Pi 4', desc: 'Mengenkode H.264 dengan perangkat keras (`v4l2h264enc`), hingga 1920 × 1080; di monitor yang lebih besar video dikirim tanpa kehilangan. Untuk memeriksanya:' },
+      { title: 'Raspberry Pi 5', desc: 'Tidak punya enkoder video, jadi video dikirim tanpa kehilangan. `--video software` membuat prosesor mengenkodenya, dengan separuh intinya:' },
+      { title: 'Semua tanpa kehilangan', desc: 'Gambar persis tidak butuh enkoder dan bekerja di mana saja. Untuk mengirim semua tanpa kehilangan:' },
+    ],
+    status: 'Status: build sudah diperiksa untuk aarch64 dan diuji dengan labwc di komputer biasa, tetapi belum dijalankan di Pi sungguhan.',
+    other: {
+      title: 'Papan lain',
+      desc: '`vitral-display` merekam labwc, Sway, dan Hyprland, desktop wlroots, dengan cara yang sama: papan lain dengan salah satunya bekerja serupa, setelah Vitral di-build di sana.',
+    },
+    trouble: [
+      { q: 'Dijalankan lewat SSH, desktop tidak ditemukan', a: 'Berikan sesi desktopnya: `XDG_RUNTIME_DIR=/run/user/$(id -u)` dan `WAYLAND_DISPLAY=wayland-0`. Tambahkan `XDG_CURRENT_DESKTOP=labwc` agar juga memakai tombol labwc.' },
+      { q: 'Pi saya memakai Wayfire atau X11', a: 'Beralih ke labwc di `sudo raspi-config`: Advanced Options, Wayland, labwc.' },
+      { q: 'Pi memakai dua monitor: mana yang ditampilkan?', a: 'Yang pertama di daftar labwc. Pilih yang lain dengan `--mirror --connector HDMI-A-2`.' },
+      { q: 'Ponsel hanya mencerminkan monitor Pi', a: 'Itu bawaannya: labwc tidak mengizinkan program menambah monitor. Pasang tombolnya (di atas) untuk monitor tersendiri; jika labwc tidak menambahkan apa pun, log menjelaskan alasannya.' },
+      { q: 'Video memakai banyak bandwidth', a: 'Tanpa enkoder video, video dikirim tanpa kehilangan. Di Pi 4 periksa `--list-video-encoders`; di Pi 5 coba `--video software`.' },
+      { q: 'Jendela yang dipindah terlambat mengikuti', a: 'labwc tidak memberi tahu program lain di mana jendelanya berada, jadi jendela yang dipindah dikirim ulang alih-alih disalin di perangkat.' },
+    ],
+  },
+  pdf: {
+    kicker: 'PDF',
+    title: 'Bawa panduannya.',
+    dim: 'Dicetak atau luring.',
+    lead: 'Kedua cara, semua perintah, dan solusi masalah umum, ditata untuk dicetak.',
+    download: 'Unduh PDF',
+    print: 'Simpan sebagai PDF',
+    hint: 'Di jendela cetak, pilih “Simpan sebagai PDF”.',
+    english: 'PDF bahasa Inggris',
+  },
+  footer: {
+    about: 'Vitral adalah proyek sumber terbuka.',
+    home: 'Beranda',
+    download: 'Unduh Vitral',
+    made: 'Dibuat di Kolombia',
+    crumb: 'Panduan Raspberry Pi',
+  },
+};
+
+export default id;

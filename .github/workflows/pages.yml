@@ -1,0 +1,115 @@
+name: Pages
+
+# Publishes vitral.sh on GitHub Pages: the website at the root and the browser
+# receiver under /receiver/, built by scripts/build-pages.sh from this commit,
+# with /receiver/files.sha256 and a CNAME of vitral.sh (docs/browser-link.md,
+# Publishing);
+# and under /download/ the application for Windows and Linux, built by the
+# Binaries workflow from the same commit and packed by
+# scripts/package-downloads.sh, with their SHA-256 in SHA256SUMS. The packages
+# are published with the site and never committed, only when "Publish the
+# downloads" is ticked; otherwise the Download section says they are coming.
+# Started by hand only (Actions > Pages > Run workflow); about 4 minutes, or 15
+# with the downloads, most of it the Windows build.
+on:
+  workflow_dispatch:
+    inputs:
+      downloads:
+        description: "Publish the downloads (the application for Windows and Linux)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One publication at a time; one in progress is not cut short.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  binaries:
+    name: Build the application
+    if: inputs.downloads
+    uses: ./.github/workflows/binaries.yml
+    # Its provenance attestation, and its optional signing secrets.
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    secrets:
+      WINDOWS_SIGNING_CERTIFICATE: ${{ secrets.WINDOWS_SIGNING_CERTIFICATE }}
+      WINDOWS_SIGNING_PASSWORD: ${{ secrets.WINDOWS_SIGNING_PASSWORD }}
+    with:
+      include_macos: false
+      published: true
+
+  build:
+    name: Build the site
+    needs: binaries
+    # Runs without the downloads too, when the application was not built.
+    if: ${{ !cancelled() && (needs.binaries.result == 'success' || needs.binaries.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    # The packages' provenance attestation.
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: stable
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: taiki-e/install-action@ba5e746c23a7afe3397118297613968c6e2d46e6 # v2.90.16
+        with:
+          tool: wasm-bindgen@0.2.130
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - name: Build the website and the receiver
+        run: scripts/build-pages.sh target/pages
+        env:
+          VITRAL_DOWNLOADS: ${{ inputs.downloads && '1' || '' }}
+      - name: Check the custom domain
+        run: test "$(cat target/pages/CNAME)" = vitral.sh
+      - if: inputs.downloads
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          pattern: vitral-*-x86_64
+          path: target/artifacts
+      - name: Pack the downloads
+        if: inputs.downloads
+        run: scripts/package-downloads.sh target/artifacts target/pages
+      # Anyone can check that a package was built here, from this commit:
+      #   gh attestation verify vitral-windows-x86_64.zip --repo mirrolabs/vitral
+      # (public repositories only, as in the Binaries workflow).
+      - name: Attest the packages' provenance
+        if: inputs.downloads && github.event.repository.visibility == 'public'
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            target/pages/download/vitral-windows-x86_64.zip
+            target/pages/download/vitral-linux-x86_64.tar.gz
+            target/pages/download/SHA256SUMS
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: target/pages
+
+  deploy:
+    name: Publish
+    needs: build
+    # A skipped application build would otherwise skip this job too.
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

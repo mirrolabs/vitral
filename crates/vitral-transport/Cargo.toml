@@ -1,0 +1,58 @@
+[package]
+name = "vitral-transport"
+description = "Links that carry Vitral messages: encrypted and paired over TCP, WebSocket or WebTransport, or in memory"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme = "README.md"
+keywords = ["vitral", "noise", "websocket", "webtransport", "pairing"]
+categories = ["network-programming", "cryptography", "web-programming::websocket"]
+
+[dependencies]
+# Only the algorithms of Noise_XX_25519_ChaChaPoly_BLAKE2s; the default features
+# also pull in a library that needs a C compiler, which WebAssembly builds lack.
+snow = { version = "0.10.2", default-features = false, features = ["use-curve25519", "use-chacha20poly1305", "use-blake2", "use-getrandom"] }
+spake2 = "0.4"
+# ML-KEM-768 (FIPS 203), the post-quantum half of the handshake
+# (src/kem.rs): pure Rust, so it builds for WebAssembly too. `hazmat`
+# names the encapsulation that takes its randomness, which the handshake
+# draws from getrandom like everything else.
+ml-kem = { version = "0.3.4", default-features = false, features = ["hazmat", "zeroize"] }
+zeroize = "1"
+# The audio lane's records (src/lane.rs): the cipher of the Noise session,
+# from the crate snow uses for it.
+chacha20poly1305 = { version = "0.10", default-features = false, features = ["alloc"] }
+hmac = "0.12"
+sha2 = "0.10"
+sha1 = "0.10"
+getrandom = "0.3"
+vitral-proto.workspace = true
+
+# WebTransport for browser receivers whose page comes from a website
+# (docs/browser-link.md); only senders need it, never WebAssembly.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+# Safe socket options (buffers, DSCP/TOS, Linux SO_PRIORITY) without unsafe code.
+socket2 = { version = "0.6", features = ["all"] }
+# Its TLS through aws-lc-rs, whose key exchanges include the hybrid
+# X25519MLKEM768 that browsers offer (src/web/tls.rs).
+wtransport = { version = "0.7", optional = true, default-features = false, features = ["quinn", "self-signed", "aws-lc-rs"] }
+# The round trip type QUIC's congestion control takes, which quinn leaves
+# out of what it shares; the same crate quinn uses.
+quinn-proto = { version = "0.11", optional = true, default-features = false }
+tokio = { version = "1", optional = true, features = ["rt", "sync", "time", "net"] }
+time = { version = "0.3", optional = true }
+qrcode = { version = "0.14", optional = true, default-features = false }
+
+[features]
+webtransport = ["dep:wtransport", "dep:quinn-proto", "dep:tokio", "dep:time", "dep:qrcode"]
+
+[dev-dependencies]
+# A fixed random source, for the pairing test vector of the specification.
+rand_core = "0.6"
+
+[lints]
+workspace = true

@@ -1,0 +1,180 @@
+// SPDX-License-Identifier: CC-BY-4.0
+import type { Copy } from './es';
+
+const ja: Copy = {
+  htmlLang: 'ja',
+  meta: {
+    title: 'タブレット・スマホを PC のサブモニターに — Vitral',
+    description:
+      'タブレット、スマホ、iPad、古いノートパソコンを Windows・Linux のサブモニターに。Wi-Fi でワイヤレス、または USB-C で接続。無料・オープンソース、端末へのインストール不要。',
+    imageAlt: 'Vitral：どんな画面も、もう一台のモニターに。Windows または Linux の PC のサブディスプレイとして使うタブレットやスマホ。',
+    ogLine: 'タブレットやスマホをサブモニターに。',
+    howTo: 'タブレットやスマホをサブモニターにする方法',
+  },
+  intro: {
+    title: 'Vitral とは？',
+    text: 'Vitral は、スマホやタブレット、あらゆるブラウザーを Windows または Linux の PC の追加モニターにする、無料のオープンソースソフトウェアです。Wi-Fi または USB-C で接続し、端末には何もインストールしません。文字はピクセル単位で正確に届き、動いている部分だけが映像として送られ、通信はエンドツーエンドで暗号化されます。',
+  },
+  nav: {
+    how: '使い方',
+    difference: 'ここが違う',
+    features: '機能',
+    security: 'セキュリティ',
+    faq: 'よくある質問',
+    download: 'ダウンロード',
+    code: 'ソースコード',
+    language: '言語',
+    skip: '本文へ移動',
+  },
+  hero: {
+    title: 'どんな画面も、もう一台のモニターに。',
+    sub: 'タブレットやスマホを PC のサブモニターに。インストールは不要です。',
+    ctaDownload: 'ダウンロード',
+    ctaOpen: 'このデバイスで開く',
+    scene: {
+      label: 'ノートPCのデスクトップが、ML-KEM-768 で暗号化された接続でタブレットとスマホに広がります。ウィンドウがカーソルと一緒にタブレットへ移動します。動いている間は動画で送られ、止まると再び正確な表示に戻ります。スマホは音を再生します。',
+      laptop: 'パソコン',
+      tablet: 'タブレット · 拡張',
+      phone: 'スマホ · サウンド',
+      exact: '正確',
+      video: '動画',
+      sound: 'ここで音が鳴る',
+      docTitle: '文字はピクセル単位でくっきり。',
+      pause: '一時停止',
+      play: '再生',
+    },
+  },
+  proof: {
+    label: '実測値',
+    items: [
+      { label: 'スクロール時のデータ削減' },
+      { label: 'ウィンドウ移動時のデータ削減' },
+      { label: '音の遅延' },
+    ],
+  },
+  steps: {
+    kicker: '使い方',
+    title: '3 ステップでサブモニターに。',
+    items: [
+      { title: 'インストール', desc: 'Windows または Linux の PC に Vitral を。' },
+      { title: 'スキャン', desc: 'デバイスで QR コードを。' },
+      { title: '完了', desc: '画面がひとつ増えました。' },
+    ],
+    usb: 'USB-C ケーブルでも接続でき、Wi-Fi は不要です。',
+    devicesLabel: '対応デバイス',
+    devices: ['スマホ', 'タブレット / iPad', 'ノートPC', 'Raspberry Pi'],
+  },
+  diff: {
+    kicker: 'ここが違う',
+    title: '止まればくっきり。動けばなめらか。',
+    lead: '文字は正確に。動画は動く部分だけ。',
+    demo: {
+      label: 'タイルの図：ウィンドウが動くと、通過したタイルが動画になり、止まると再び正確な表示に戻ります。',
+      hint: 'ウィンドウをドラッグするか、矢印キーを使ってください。4 分の 1 の速度で表示しています。',
+      moving: '移動中 · 動画',
+      still: '静止 · 正確',
+      videoTiles: '枚のタイルが動画',
+      pause: '一時停止',
+      play: 'アニメーション',
+    },
+    kinds: [
+      { name: '正確', desc: '文字はロスレス。静止した画面は何も送りません。' },
+      { name: '動画', desc: '動く部分だけ、GPU で。' },
+      { name: 'コピー', desc: '移動した内容はデバイス側でコピー。' },
+    ],
+  },
+  features: {
+    kicker: '機能',
+    title: 'モニターにできることは、すべて。',
+    items: [
+      { title: 'サウンド', desc: 'PC の音をデバイスで再生。' },
+      { title: 'Windows と Linux', desc: 'Windows 10 と 11、GNOME、KDE Plasma、Sway、Hyprland、Raspberry Pi OS。' },
+      { title: '複数の画面', desc: '複数のデバイスを同時に。' },
+      { title: 'タッチ', desc: 'デバイスからタップして入力。' },
+    ],
+  },
+  security: {
+    kicker: 'セキュリティ',
+    items: [
+      { title: '耐量子暗号', desc: 'ML-KEM-768 + X25519' },
+      { title: 'ローカルネットワークのみ', desc: 'アカウントもクラウドも不要' },
+      { title: 'オープンソース', desc: 'AGPL-3.0' },
+    ],
+    report: 'セキュリティの問題を見つけたら、非公開でご報告ください。',
+  },
+  download: {
+    kicker: 'ダウンロード',
+    title: 'Vitral をダウンロード。',
+    dim: '無料です。',
+    preview: 'プレビュー版',
+    soon: '近日公開',
+    windows: { name: 'Windows', detail: 'Windows 10 と 11 · x86-64', button: 'Windows 版をダウンロード' },
+    linux: { name: 'Linux', detail: 'GNOME、KDE Plasma、Sway、Hyprland · x86-64', button: 'Linux 版をダウンロード' },
+    pi: { name: 'Raspberry Pi', tag: 'ガイド', detail: 'Pi 4 と 5 · Raspberry Pi OS', button: 'ガイドを読む' },
+    open: { title: 'このデバイスで開く', desc: 'この端末を画面にしますか？ここから始めましょう。', button: '開く' },
+    install: {
+      title: 'コマンド 1 つでインストール',
+      windows: 'Windows · PowerShell で',
+      linux: 'Linux · ターミナルで',
+      note: '現在のユーザーにだけインストールし、管理者権限は不要です。SHA-256 を確認してから Vitral を開きます。',
+      script: 'スクリプトを読む',
+      copy: 'コピー',
+      copied: 'コピーしました',
+    },
+    guide: {
+      title: '手順。',
+      dim: 'Windows、.zip から。',
+      steps: [
+        'このページから Windows 版 Vitral をダウンロードします。',
+        'ファイルをフォルダーに展開します（例：ドキュメント）。.zip の中から直接プログラムを開かないでください。',
+        'vitral.exe を開きます。青い画面に「Windows によって PC が保護されました」と表示されたら、「詳細情報」をクリックし、続けて「実行」をクリックします。',
+        'Vitral で画面の共有方法を選び、スマートフォンやタブレットで QR コードを読み取ります。',
+      ],
+      whyTitle: 'Windows が警告する理由',
+      why: 'このベータ版はまだ署名されていないため、Windows が発行元を認識できません。コードは公開されており、ダウンロードはすべて検証できます。vitral.sh か GitHub からダウンロードした場合にだけ続行してください。',
+      mock: {
+        title: 'Windows によって PC が保護されました',
+        more: '詳細情報',
+        run: '実行',
+        dont: '実行しない',
+        alt: '青い Windows 画面のイラスト：まず「詳細情報」、次に「実行」。',
+      },
+    },
+    verify: {
+      title: 'ダウンロードを検証',
+      sha: 'SHA-256 を公開されたリストと比べます：',
+      attest: 'GitHub がこのコードからビルドしたことを確認します：',
+    },
+  },
+  faq: {
+    kicker: '質問',
+    title: 'よくある質問。',
+    items: [
+      { q: 'タブレットやスマホをサブモニターにできますか？', a: 'できます。Vitral はタブレット、スマホ、iPad、ノートパソコンを Windows または Linux の PC のサブモニターにします。Vitral が表示する QR コードを端末で読み取ると、拡張またはミラーリングの画面がもう一枚増えます。' },
+      { q: 'スマホやタブレットに何かインストールする必要はありますか？', a: 'ありません。Vitral を動かすのはパソコンだけです。スマホやタブレットは QR コードを読み取ると、ブラウザーでページを開きます。' },
+      { q: 'Vitral はどのパソコンで使えますか？', a: 'Vitral は Windows 10 と 11、そして GNOME、KDE Plasma、Sway、Hyprland、Raspberry Pi OS の Linux で動作します。Mac はブラウザーで画面として使えますが、自分の画面は共有できません。' },
+      { q: 'Linux でタブレットをサブモニターにできますか？', a: 'できます。GNOME、KDE Plasma、Sway、Hyprland では、Vitral がタブレットやスマホを Linux デスクトップのモニターとして追加し、ほかのモニターと同じようにウィンドウを移動できます。' },
+      { q: 'Vitral はケーブルなしの Wi-Fi で使えますか？', a: '使えます。Vitral はローカルの Wi-Fi ネットワークでワイヤレスに動作します。USB-C ケーブルは任意で、より安定した接続になり、Wi-Fi も不要です。' },
+      { q: '画面はいくつ追加できますか？', a: 'Vitral では複数の端末を同時に画面にでき、それぞれが独立したモニターになります。何台まで滑らかに動くかは、PC と Wi-Fi によります。' },
+      { q: '画面はサーバーを経由しますか？', a: 'しません。Vitral は画面をエンドツーエンドで暗号化し、ローカルネットワークまたは USB ケーブルでパソコンから端末へ直接送ります。アカウントもクラウドもありません。' },
+      { q: 'Vitral は無料ですか？', a: '無料です。Vitral は AGPL-3.0 の無料オープンソースソフトウェアです。商用ライセンスは hola@mirrolabs.com までご連絡ください。' },
+    ],
+    sources: '数値はリポジトリ内で実測したものです：',
+  },
+  support: {
+    title: 'Vitral を支援',
+    text: 'Vitral は無料のオープンソースです。役に立ったら、これからも成長できるようコーヒーを一杯おごってください。',
+    external: '外部ページを開きます',
+  },
+  contact: {
+    sub: 'コラボレーションとライセンス',
+    by: '開発',
+    donate: 'コーヒーをおごる',
+  },
+  footer: {
+    rights: 'Vitral はオープンソースプロジェクトです。',
+    made: 'コロンビア発',
+  },
+};
+
+export default ja;

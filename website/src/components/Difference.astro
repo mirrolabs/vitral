@@ -1,0 +1,95 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+/* What makes Vitral different: exact layers for what is still, video only
+   where things move, shown on a live diagram of tiles. */
+import SectionHead from './SectionHead.astro';
+import TileDiagram from './TileDiagram.astro';
+import { copy } from '../data/i18n';
+import type { Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang].diff;
+const swatches = ['exact', 'video', 'copy'] as const;
+---
+<section class="section" id="difference">
+  <div class="wrap">
+    <SectionHead index={2} label={t.kicker} title={t.title} lead={t.lead} />
+    <div class="split" data-reveal>
+      <div class="diagram">
+        <TileDiagram lang={lang} />
+      </div>
+      <ul class="kinds">
+        {t.kinds.map((k, i) => (
+          <li>
+            <span class:list={['sw', swatches[i]]} aria-hidden="true"></span>
+            <div>
+              <h3>{k.name}</h3>
+              <p>{k.desc}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+<style>
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    border-top: 1px solid var(--line);
+  }
+  .diagram {
+    padding: 12px var(--pad) 32px;
+    border-right: 1px solid var(--line);
+  }
+  .kinds {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+  }
+  .kinds li {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
+    gap: 16px;
+    align-content: center;
+    padding: 28px var(--pad);
+    border-bottom: 1px solid var(--line);
+  }
+  .kinds li:last-child {
+    border-bottom: 0;
+  }
+  .sw {
+    width: 14px;
+    height: 14px;
+    margin-top: 5px;
+  }
+  .sw.exact {
+    background: var(--fg-strong);
+  }
+  .sw.video {
+    background: var(--signal);
+    box-shadow: 0 0 10px var(--signal);
+  }
+  .sw.copy {
+    border: 2px dashed var(--fg-strong);
+  }
+  h3 {
+    font-size: 20px;
+    letter-spacing: -0.03em;
+  }
+  .kinds p {
+    margin-top: 8px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  @media (max-width: 900px) {
+    .split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .diagram {
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+  }
+</style>

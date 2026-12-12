@@ -1,0 +1,156 @@
+// SPDX-License-Identifier: CC-BY-4.0
+// The Raspberry Pi guide in Traditional Chinese (from ./en.ts).
+import type { RaspberryCopy } from './types';
+
+const zhTw: RaspberryCopy = {
+  meta: {
+    title: '把樹莓派變成電腦的第二螢幕或電視盒 · Vitral',
+    description:
+      '透過 HDMI 把樹莓派（Raspberry Pi）4 或 5 變成電腦的第二螢幕或電視盒，或在手機上顯示樹莓派桌面。逐步教學，附指令與 PDF。',
+  },
+  nav: { skip: '跳到內容', home: 'Vitral', screen: '當螢幕用', phone: '在手機上', language: '語言', pdf: 'PDF' },
+  hero: {
+    kicker: '樹莓派指南',
+    title: '你的樹莓派，兩種用法。',
+    dim: '當電腦的螢幕，或把它的桌面放到手機上。',
+    sub: '讓 Raspberry Pi 成為透過 HDMI 顯示電腦畫面的電視盒，或在手機、平板上開啟樹莓派自己的桌面。',
+    ctaScreen: '當螢幕用',
+    ctaPhone: '在手機上看它的桌面',
+    replay: '重新繪製',
+    facts: ['Raspberry Pi 4 與 5', 'Wi-Fi 或網路線', '加密，只在你的網路裡'],
+    scene: {
+      label: '一片單板電腦的鉛筆素描。一條 HDMI 線從它接到電視，電視亮起並顯示電腦的畫面；接著，手機透過 Wi-Fi 顯示這片板子的桌面。',
+      board: 'Raspberry Pi',
+      tv: '電視 · 你的電腦畫面',
+      phone: '手機 · 樹莓派的桌面',
+    },
+  },
+  ui: {
+    choose: '選擇要做的事',
+    need: '需要準備',
+    steps: '逐步操作',
+    step: '第 {n} 步',
+    tips: '小提醒',
+    works: '支援的功能',
+    video: '影片',
+    trouble: '遇到問題時',
+    copy: '複製',
+    copied: '已複製',
+  },
+  screen: {
+    tab: '把樹莓派當螢幕用',
+    tabDesc: '電視盒：透過 HDMI 在電視上顯示電腦的畫面。',
+    kicker: 'A · 電視盒',
+    title: '把樹莓派當螢幕用。',
+    dim: '你的電腦，顯示在電視上。',
+    lead: '透過 HDMI 接上電視或螢幕後，這片板子會經由 Wi-Fi 或網路線顯示電腦的畫面，可延伸也可鏡像。電腦把它當成又一台裝置，板子上不需要編譯任何東西。',
+    need: [
+      { title: 'Raspberry Pi 4 或 5', desc: 'Pi 3 可以顯示文字與視窗；影片在 Pi 4 以後的機型上更流暢。' },
+      { title: '電源供應器', desc: '板子平常用的那個。' },
+      { title: '一張 microSD 記憶卡', desc: '裝有 Raspberry Pi OS（含桌面）。' },
+      { title: 'HDMI 線與電視', desc: '或螢幕：它就是畫面。' },
+      { title: '同一個網路', desc: '與電腦在同一網路，Wi-Fi 或網路線都可以。網路線延遲最低。' },
+    ],
+    steps: [
+      { title: '準備 microSD 記憶卡', desc: '用官方燒錄工具把 Raspberry Pi OS（含桌面）寫入記憶卡，再把卡插進樹莓派。' },
+      { title: '接上 HDMI 與電源', desc: '用 HDMI 線把板子接到電視，然後接上電源。完成第一次開機設定：使用者與 Wi-Fi。' },
+      { title: '安裝 Chromium 與 curl', desc: '在板子的終端機裡執行。較舊的系統上瀏覽器叫做 `chromium-browser`。' },
+      { title: '在電腦上開始分享', desc: '在電腦上的 Vitral 裡。它會顯示所提供頁面的位址，例如 `http://192.168.1.10:7421`。在路由器裡給電腦固定位址，板子重新開機後才找得到它。' },
+      { title: '在板子上執行腳本', desc: '從本站下載腳本，並帶上電腦的位址執行。從此板子每次登入都會開啟那個頁面。' },
+      { title: '重新開機', desc: '關閉螢幕自動熄滅，然後重新開機（或登出再登入）。板子會等待電腦，再以全螢幕開啟它的頁面。' },
+      { title: '配對一次', desc: '第一次時，電視會顯示六位數字碼：在電腦上輸入。板子會記住配對，之後自動連線。' },
+    ],
+    tips: [
+      { title: '滑鼠與鍵盤', desc: '插在板子上就能控制電腦，和其他裝置一樣。' },
+      { title: '位址變了', desc: '用新位址再執行一次腳本。要全部復原：`bash raspberry-pi.sh --remove`。' },
+      { title: '版本永遠一致', desc: '板子開啟的是電腦提供的頁面，所以兩邊永遠是同一版本的 Vitral。' },
+    ],
+    usb: {
+      title: '透過 USB 線',
+      desc: 'Pi 4 或 5 用一條線從 USB-C 連接埠接到電腦，就有自己的專屬連線，比 Wi-Fi 更快更穩。先把板子設定一次為 USB 網路裝置，再給腳本先傳 USB 線上的位址，接著傳網路上的位址。使用 USB 線時，頁面會顯示「USB」。',
+    },
+    other: {
+      title: '其他開發板',
+      desc: 'Orange Pi、Banana Pi、Rock Pi 等類似開發板用法相同，只要映像檔有桌面（Debian、Ubuntu、Armbian 或廠商自己的）、有 HDMI 和 Chromium。在四個高速核心的 64 位元開發板上（例如 Orange Pi 5）影片播放流暢；最小的開發板能顯示文字與視窗，但影片不夠流暢。',
+    },
+    trouble: [
+      { q: '「Chromium is not installed」', a: '用 `sudo apt install chromium` 安裝（舊系統上是 `chromium-browser`），然後重新執行腳本。snap 版的 Chromium 也可以。' },
+      { q: '幾分鐘後電視就黑了', a: '用 `sudo raspi-config nonint do_blanking 1` 關閉螢幕熄滅，然後重新開機。' },
+      { q: '重新開機後板子找不到電腦', a: '電腦的位址變了。在路由器裡替它保留固定位址，或用新位址重新執行腳本。' },
+      { q: '頁面一直沒有開啟', a: '板子會等電腦回應，所以絕不會開啟錯誤頁面。請確認 Vitral 正在分享，且兩者在同一網路。不重新登入直接啟動：`~/.local/bin/vitral-screen &`。' },
+      { q: '影片卡頓', a: 'Pi 3 適合文字與視窗；影片在 Pi 4 以後的機型上更流暢。網路線延遲最低，USB 線則提供專屬連線。' },
+      { q: '要怎麼復原？', a: '執行 `bash raspberry-pi.sh --remove`。配對資料會保留在 `~/.config/vitral-screen`，直到你刪除它。' },
+    ],
+  },
+  phone: {
+    tab: '在手機上顯示它的桌面',
+    tabDesc: '在手機或平板上顯示樹莓派自己的桌面，可觸控、用滑鼠與鍵盤。',
+    kicker: 'B · 樹莓派桌面',
+    title: '在手機上顯示樹莓派的桌面。',
+    dim: '在瀏覽器裡看，也在瀏覽器裡操作。',
+    lead: '手機、平板或電腦開啟樹莓派提供的頁面，就能顯示它的螢幕，並用手指、滑鼠與鍵盤操作。Vitral 以桌面使用者身分執行：不需要 root，也不改動系統。',
+    need: [
+      { title: 'Raspberry Pi 4 或 5', desc: '執行 labwc 桌面的 Raspberry Pi OS（含桌面），2024 年 10 月起預設如此。' },
+      { title: '電源供應器', desc: '板子平常用的那個。' },
+      { title: '一張 microSD 記憶卡', desc: '裝有 Raspberry Pi OS（含桌面）。' },
+      { title: '同一個網路', desc: '樹莓派與手機，Wi-Fi 或網路線都可以。' },
+      { title: '手機或平板', desc: '有瀏覽器即可。電腦也行。' },
+    ],
+    steps: [
+      { title: '確認桌面是 labwc', desc: '2024 年 10 月起預設就是它。使用 Wayfire 或 X11 的舊映像檔可在 `sudo raspi-config` 裡切換：Advanced Options、Wayland、labwc。' },
+      { title: '安裝工具', desc: 'Vitral 需要的函式庫，然後是 Rust。在同一個終端機載入 Rust，或另開一個。' },
+      { title: '取得程式碼並編譯', desc: '這會為樹莓派的處理器（`aarch64`）編譯 `vitral-display`。需要一段時間。' },
+      { title: '編譯網頁接收端', desc: '也就是手機開啟的頁面。它對所有處理器都一樣：也可以在別台電腦上編譯，再把 `crates/vitral-web/dist` 複製到程式旁名為 `web` 的資料夾。' },
+      { title: '開始分享', desc: '在樹莓派桌面的終端機裡，於 `vitral` 資料夾執行。日誌會說明找到了什麼：`recording HDMI-A-1 of labwc`。' },
+      { title: '在手機上開啟', desc: '掃描終端機顯示的 QR 碼，或開啟 `http://<樹莓派的位址>:7421`。這個指令會顯示樹莓派的位址。' },
+      { title: '配對一次', desc: '第一次時，頁面會顯示配對碼：在樹莓派的終端機裡輸入。' },
+    ],
+    works: [
+      { title: '畫面', desc: '依 labwc 繪製的原樣錄製，包含指標。只傳送有變化的部分，頁面顯示得分毫不差。' },
+      { title: '指標與按鍵', desc: '滑鼠可移動、點擊與捲動；按鍵依樹莓派自己的鍵盤配置輸入。' },
+      { title: '手指', desc: '點按與滑動會變成指標的點擊與滾輪。' },
+      { title: '多台裝置', desc: '所有裝置同時鏡像同一台螢幕。' },
+    ],
+    monitor: {
+      title: '給手機一台專屬螢幕',
+      desc: 'labwc 可以透過綁定到按鍵的動作新增虛擬螢幕。在 `~/.config/labwc/rc.xml` 的 `<keyboard>` 區段綁定它們（若沒有這個檔案，先把 `/etc/xdg/labwc/rc.xml` 複製過去），然後讓 labwc 重新載入設定。第一台連線的裝置會得到一台專屬螢幕，大小與它相符，位於其他螢幕右側；其餘裝置鏡像。',
+    },
+    video: [
+      { title: 'Raspberry Pi 4', desc: '以硬體編碼 H.264（`v4l2h264enc`），最高 1920×1080；在更大的螢幕上影片無損傳送。檢查方式：' },
+      { title: 'Raspberry Pi 5', desc: '沒有影片編碼器，所以影片無損傳送。`--video software` 讓處理器用一半核心來編碼：' },
+      { title: '全部無損', desc: '精確畫面不需要編碼器，到處可用。要全部無損傳送：' },
+    ],
+    status: '狀態：已驗證可為 aarch64 編譯，並在一般電腦上以 labwc 測試過，但尚未在真正的樹莓派上執行。',
+    other: {
+      title: '其他開發板',
+      desc: '`vitral-display` 以同樣方式錄製 labwc、Sway 與 Hyprland 這些基於 wlroots 的桌面：執行其中之一的其他開發板，在上面編譯 Vitral 後同樣可用。',
+    },
+    trouble: [
+      { q: '透過 SSH 啟動時找不到桌面', a: '把桌面工作階段交給它：`XDG_RUNTIME_DIR=/run/user/$(id -u)` 與 `WAYLAND_DISPLAY=wayland-0`。再加上 `XDG_CURRENT_DESKTOP=labwc` 即可一併使用 labwc 的按鍵。' },
+      { q: '我的樹莓派用的是 Wayfire 或 X11', a: '在 `sudo raspi-config` 裡切換到 labwc：Advanced Options、Wayland、labwc。' },
+      { q: '樹莓派接了兩台螢幕：顯示哪一台？', a: 'labwc 列出的第一台。用 `--mirror --connector HDMI-A-2` 選擇另一台。' },
+      { q: '手機只能鏡像樹莓派的螢幕', a: '這是預設行為：labwc 不允許程式新增螢幕。綁定它的按鍵（見上文）即可擁有專屬螢幕；若 labwc 沒有新增，日誌會說明原因。' },
+      { q: '影片占用大量頻寬', a: '沒有影片編碼器時影片無損傳送。在 Pi 4 上檢查 `--list-video-encoders`；在 Pi 5 上試試 `--video software`。' },
+      { q: '移動視窗時跟隨有延遲', a: 'labwc 不會告訴其他程式它的視窗在哪裡，所以移動的視窗會重新傳送，而不是在裝置上複製。' },
+    ],
+  },
+  pdf: {
+    kicker: 'PDF',
+    title: '把指南帶在身邊。',
+    dim: '列印或離線閱讀。',
+    lead: '兩種用法、所有指令與常見問題的解法，排版好即可列印。',
+    download: '下載 PDF',
+    print: '另存為 PDF',
+    hint: '在列印視窗中選擇「另存為 PDF」。',
+    english: '英文版 PDF',
+  },
+  footer: {
+    about: 'Vitral 是一個開源專案。',
+    home: '首頁',
+    download: '下載 Vitral',
+    made: '哥倫比亞製造',
+    crumb: '樹莓派指南',
+  },
+};
+
+export default zhTw;

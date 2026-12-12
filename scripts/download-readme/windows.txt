@@ -1,0 +1,169 @@
+VITRAL - More screens. Only what changes travels.
+https://vitral.sh
+
+======================================================================
+ESPAÑOL
+======================================================================
+
+Cómo empezar
+
+1. Descomprime esta carpeta donde quieras (por ejemplo, en Documentos).
+   No abras los programas desde dentro del archivo .zip.
+2. Abre vitral.exe. Si aparece una pantalla azul que dice «Windows
+   protegió su PC», haz clic en «Más información» y luego en «Ejecutar de
+   todas formas» (ver abajo).
+3. Elige compartir esta pantalla: Duplicar o Extender. Para Extender, la
+   primera vez Vitral pide permiso de administrador para instalar el
+   controlador de pantalla virtual que viene en la carpeta "driver".
+4. En el celular, la tablet o la placa, escanea el código QR que muestra
+   Vitral, o abre la dirección que aparece debajo. La primera vez, escribe
+   en el computador el código de 6 dígitos que muestra el dispositivo;
+   después se conecta solo.
+
+El dispositivo no instala nada: solo usa su navegador. El computador y el
+dispositivo deben estar en la misma red (Wi-Fi o cable).
+
+Si Windows dice «Windows protegió su PC»
+
+Es normal en esta beta. Windows muestra ese aviso con los programas que
+todavía no tienen firma digital, y la de Vitral llegará más adelante. No
+significa que encontró un problema. Para abrirlo: toca «Más información»
+y luego «Ejecutar de todas formas». Solo lo pide la primera vez.
+
+Continúa solo si descargaste Vitral de vitral.sh o de GitHub. Para
+comprobar que la descarga es la original, mira «Verificar la descarga»,
+abajo.
+
+Quitar Vitral de este computador
+
+En Vitral, abre «Opciones avanzadas» y elige «Quitar Vitral de este
+equipo…». Quita el controlador de pantalla virtual, el certificado creado
+para instalarlo y las reglas de firewall de Vitral (Windows pide permiso).
+Después, borra esta carpeta.
+
+Qué hay en esta carpeta
+
+  vitral.exe            La aplicación.
+  vitral-windows.exe    Comparte la pantalla (lo abre la aplicación).
+  vitral-receiver.exe   Usa este computador como pantalla de otro (lo abre
+                        la aplicación).
+  web                   La página que abren los dispositivos.
+  driver                El controlador de pantalla virtual, para extender
+                        (Vitral Display, el controlador de Vitral).
+  LICENSING.md, LICENSES, THIRD_PARTY_LICENSES.txt
+                        Las licencias de Vitral y de lo que incluye.
+
+Verificar la descarga
+
+  El SHA-256 del archivo debe coincidir con el de
+  https://vitral.sh/download/SHA256SUMS (o con el de SHA256SUMS en la
+  versión de GitHub, si lo descargaste de allí). En PowerShell:
+    Get-FileHash vitral-windows-x86_64.zip
+  Y para comprobar que GitHub lo compiló a partir del código de Vitral
+  (con GitHub CLI):
+    gh attestation verify vitral-windows-x86_64.zip --repo mirrolabs/vitral
+  Si lo descargaste de una versión publicada en GitHub
+  (https://github.com/mirrolabs/vitral/releases), el flujo de publicación
+  de Vitral también lo firmó. Con cosign y el archivo .sigstore.json que
+  está a su lado en esa página:
+    cosign verify-blob --bundle vitral-windows-x86_64.zip.sigstore.json `
+      --certificate-identity-regexp '^https://github\.com/mirrolabs/vitral/\.github/workflows/release\.yml@refs/tags/v' `
+      --certificate-oidc-issuer https://token.actions.githubusercontent.com `
+      vitral-windows-x86_64.zip
+  Con GPG, cuando la clave de publicación de Vitral esté en
+  https://vitral.sh/vitral-release-key.asc (GnuPG o Gpg4win):
+    gpg --verify vitral-windows-x86_64.zip.asc vitral-windows-x86_64.zip
+
+Instalar con un comando
+
+  En PowerShell, en lugar de esta carpeta:
+    irm https://vitral.sh/install.ps1 | iex
+  Instala Vitral solo para tu usuario, sin administrador, en
+  %LOCALAPPDATA%\Programs\Vitral, lo añade al menú Inicio, comprueba el
+  SHA-256 y lo abre. Para actualizar, vuelve a ejecutarlo. Para
+  desinstalar:
+    & ([scriptblock]::Create((irm https://vitral.sh/install.ps1))) -Uninstall
+
+Vitral es software libre bajo la licencia AGPL-3.0 (LICENSING.md).
+Contacto: hola@mirrolabs.com
+
+======================================================================
+ENGLISH
+======================================================================
+
+Getting started
+
+1. Unzip this folder wherever you like (for example, in Documents).
+   Do not run the programs from inside the .zip file.
+2. Open vitral.exe. If a blue screen says "Windows protected your PC",
+   click "More info", then "Run anyway" (see below).
+3. Choose to share this screen: Mirror or Extend. To extend, the first
+   time Vitral asks for administrator permission to install the virtual
+   display driver in the "driver" folder.
+4. On the phone, tablet or board, scan the QR code Vitral shows, or open
+   the address below it. The first time, type on the computer the 6-digit
+   code the device shows; after that it connects by itself.
+
+The device installs nothing: it only uses its browser. The computer and
+the device must be on the same network (Wi-Fi or cable).
+
+If Windows says "Windows protected your PC"
+
+That is expected in this beta. Windows shows it for programs that do not
+carry a digital signature yet; Vitral's comes later. It does not mean
+anything was found wrong. To open it, click "More info", then "Run
+anyway". Windows asks only the first time.
+
+Continue only if you downloaded Vitral from vitral.sh or GitHub. To check
+that the download is the original one, see "Verify the download", below.
+
+Removing Vitral from this computer
+
+In Vitral, open "Advanced options" and choose "Remove Vitral from this
+computer...". It removes the virtual display driver, the certificate made
+to install it and Vitral's firewall rules (Windows asks for permission).
+Then delete this folder.
+
+What is in this folder
+
+  vitral.exe            The application.
+  vitral-windows.exe    Shares the screen (the application starts it).
+  vitral-receiver.exe   Uses this computer as a screen of another one (the
+                        application starts it).
+  web                   The page devices open.
+  driver                The virtual display driver, to extend
+                        (Vitral Display, Vitral's own driver).
+  LICENSING.md, LICENSES, THIRD_PARTY_LICENSES.txt
+                        The licenses of Vitral and of what it includes.
+
+Verify the download
+
+  The file's SHA-256 must match the one in
+  https://vitral.sh/download/SHA256SUMS (or in SHA256SUMS on the GitHub
+  release, if you downloaded it from there). In PowerShell:
+    Get-FileHash vitral-windows-x86_64.zip
+  And to check that GitHub built it from Vitral's code (with GitHub CLI):
+    gh attestation verify vitral-windows-x86_64.zip --repo mirrolabs/vitral
+  If you downloaded it from a GitHub release
+  (https://github.com/mirrolabs/vitral/releases), Vitral's release
+  workflow signed it too. With cosign and the .sigstore.json file beside
+  it on that page:
+    cosign verify-blob --bundle vitral-windows-x86_64.zip.sigstore.json `
+      --certificate-identity-regexp '^https://github\.com/mirrolabs/vitral/\.github/workflows/release\.yml@refs/tags/v' `
+      --certificate-oidc-issuer https://token.actions.githubusercontent.com `
+      vitral-windows-x86_64.zip
+  With GPG, once Vitral's release key is published at
+  https://vitral.sh/vitral-release-key.asc (GnuPG or Gpg4win):
+    gpg --verify vitral-windows-x86_64.zip.asc vitral-windows-x86_64.zip
+
+Install with one command
+
+  In PowerShell, instead of this folder:
+    irm https://vitral.sh/install.ps1 | iex
+  It installs Vitral for your user only, without administrator rights, in
+  %LOCALAPPDATA%\Programs\Vitral, adds it to the Start menu, checks the
+  SHA-256 and opens it. Run it again to update. To uninstall:
+    & ([scriptblock]::Create((irm https://vitral.sh/install.ps1))) -Uninstall
+
+Vitral is free software under the AGPL-3.0 license (LICENSING.md).
+Contact: hola@mirrolabs.com

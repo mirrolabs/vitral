@@ -1,0 +1,242 @@
+name: Binaries
+
+# Builds the application, the receiver and the demo sender for every desktop
+# platform, with the sender that shares the screen (vitral-windows on Windows,
+# vitral-display on Linux), and keeps them as downloadable artifacts. Run it
+# by hand from the Actions tab; the Release workflow (release.yml) calls it
+# for a version tag, and the Pages workflow to offer the Windows and Linux
+# packages on the website.
+#
+# Each artifact carries SHA256SUMS, the SHA-256 of every file in it, and its
+# programs get GitHub's build provenance attestation, which says they were
+# built here, by this workflow, from this commit:
+#   gh attestation verify vitral.exe --repo mirrolabs/vitral
+# Attestations need a public repository (or GitHub Enterprise Cloud), so
+# that step runs only once the repository is public.
+#
+# The Windows programs are signed only where a signing certificate is
+# configured (see "Sign the Windows programs"); otherwise that step is
+# skipped and they go unsigned. No secret is ever kept in the repository.
+#
+# Third-party actions are pinned to a full commit SHA, with the version it
+# was tagged as in a comment.
+#
+# A published build (`published`, or a tag in `ref` or the run's own ref)
+# neither restores nor saves the Rust cache: what it ships depends only on
+# the commit and the registries, not on what earlier runs left in a cache.
+# Other runs keep the cache, for speed.
+on:
+  workflow_dispatch:
+    inputs:
+      include_macos:
+        description: "Also build macos-arm64"
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      include_macos:
+        type: boolean
+        default: false
+      # What to build: a tag such as refs/tags/v0.1.0 (the Release workflow);
+      # empty for the commit the caller runs on.
+      ref:
+        type: string
+        default: ""
+      # A build that is published (the Release workflow's, and the Pages
+      # workflow's downloads): built from no Rust cache, as a tag is.
+      published:
+        type: boolean
+        default: false
+    # Only what the optional Windows signing step needs; both may be unset.
+    secrets:
+      WINDOWS_SIGNING_CERTIFICATE:
+        required: false
+      WINDOWS_SIGNING_PASSWORD:
+        required: false
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  # Vitral's display driver, which the Windows package carries.
+  driver:
+    uses: ./.github/workflows/driver.yml
+    with:
+      ref: ${{ inputs.ref }}
+
+  build:
+    name: Build (${{ matrix.name }})
+    needs: driver
+    runs-on: ${{ matrix.os }}
+    # What the provenance attestation documents it needs.
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    env:
+      # Whether a signing certificate is configured: true or false, never
+      # the secret itself, which only the signing step sees.
+      HAS_SIGNING_CERTIFICATE: ${{ secrets.WINDOWS_SIGNING_CERTIFICATE != '' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: windows-x86_64, os: windows-latest, exe: ".exe", sender: vitral-windows, target: x86_64-pc-windows-msvc }
+          - { name: linux-x86_64, os: ubuntu-latest, exe: "", sender: vitral-display, target: x86_64-unknown-linux-gnu }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        if: ${{ !inputs.published && !startsWith(inputs.ref, 'refs/tags/') && github.ref_type != 'tag' }}
+      - name: Install GStreamer
+        if: runner.os == 'Linux'
+        run: >-
+          sudo apt-get update && sudo apt-get install -y libgstreamer1.0-dev
+          libgstreamer-plugins-base1.0-dev libpipewire-0.3-dev libxkbcommon-dev clang
+          libasound2-dev
+      - name: Get the display driver
+        if: runner.os == 'Windows'
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: vitral-display-driver
+          path: built-driver
+      # vitral-windows refuses a driver other than the one it is packaged with.
+      - name: Fingerprint the display driver
+        if: runner.os == 'Windows'
+        shell: bash
+        run: echo "VITRAL_DISPLAY_DRIVER_SHA256=$(scripts/windows-driver.sh --fingerprints built-driver)" >> "$GITHUB_ENV"
+      - run: cargo build --release --locked --bin vitral --bin vitral-receiver --bin vitral-demo
+      - if: matrix.sender
+        run: cargo build --release --locked --bin ${{ matrix.sender }}
+      - name: Build the web receiver
+        if: matrix.name == 'linux-x86_64' || matrix.name == 'windows-x86_64'
+        uses: taiki-e/install-action@ba5e746c23a7afe3397118297613968c6e2d46e6 # v2.90.16
+        with:
+          tool: wasm-bindgen@0.2.130
+      - if: matrix.name == 'linux-x86_64' || matrix.name == 'windows-x86_64'
+        shell: bash
+        run: rustup target add wasm32-unknown-unknown && scripts/build-web.sh
+      - name: Collect binaries
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp target/release/vitral${{ matrix.exe }} target/release/vitral-receiver${{ matrix.exe }} target/release/vitral-demo${{ matrix.exe }} dist/
+          if [ -n "${{ matrix.sender }}" ]; then cp target/release/${{ matrix.sender }}${{ matrix.exe }} dist/; fi
+          cp README.md LICENSING.md dist/
+          # Senders started with --web serve the receiver from `web` beside them.
+          WEB=()
+          if [ -d crates/vitral-web/dist ]; then
+            cp -r crates/vitral-web/dist dist/web
+            WEB=(--also wasm32-unknown-unknown vitral-web)
+          fi
+          # The licenses: Vitral's, the fonts' the application shows, and every
+          # third-party crate's in these programs and in the web receiver.
+          cp -R LICENSES dist/LICENSES
+          cp crates/vitral-app/assets/fonts/OFL.txt dist/LICENSES/Geist-fonts-OFL-1.1.txt
+          PY="$(command -v python3 || command -v python)"
+          "$PY" scripts/third-party-licenses.py ${{ matrix.target }} vitral vitral-receiver vitral-demo ${{ matrix.sender }} \
+            "${WEB[@]}" > dist/THIRD_PARTY_LICENSES.txt
+          # Vitral's display driver, which extending needs (docs/windows.md,
+          # The display driver).
+          if [ "${{ runner.os }}" = Windows ]; then scripts/windows-driver.sh dist built-driver; fi
+      # Optional: signs the Windows programs with a code-signing certificate,
+      # where the repository's secrets hold one (Settings > Secrets and
+      # variables > Actions):
+      #   WINDOWS_SIGNING_CERTIFICATE  the certificate and its private key, a
+      #                                .pfx file in base64
+      #   WINDOWS_SIGNING_PASSWORD     the .pfx file's password
+      # Without them the step is skipped. A cloud signing service takes this
+      # step's place with its own action, under the same condition.
+      - name: Sign the Windows programs
+        if: runner.os == 'Windows' && env.HAS_SIGNING_CERTIFICATE == 'true'
+        shell: pwsh
+        env:
+          WINDOWS_SIGNING_CERTIFICATE: ${{ secrets.WINDOWS_SIGNING_CERTIFICATE }}
+          WINDOWS_SIGNING_PASSWORD: ${{ secrets.WINDOWS_SIGNING_PASSWORD }}
+        run: |
+          $signtool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin" -Recurse -Filter signtool.exe |
+            Where-Object { $_.FullName -match '\\x64\\' } | Sort-Object FullName -Descending | Select-Object -First 1
+          if (-not $signtool) { throw 'signtool.exe not found in the Windows SDK' }
+          $pfx = Join-Path $env:RUNNER_TEMP 'signing.pfx'
+          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:WINDOWS_SIGNING_CERTIFICATE))
+          try {
+            $programs = Get-ChildItem dist -Filter *.exe | ForEach-Object { $_.FullName }
+            & $signtool.FullName sign /f $pfx /p $env:WINDOWS_SIGNING_PASSWORD /fd SHA256 `
+              /tr http://timestamp.digicert.com /td SHA256 $programs
+            if ($LASTEXITCODE -ne 0) { throw "signtool failed ($LASTEXITCODE)" }
+          } finally {
+            Remove-Item -Force $pfx
+          }
+      # After signing: what is checked is what is published.
+      - name: Checksums
+        shell: bash
+        run: |
+          cd dist
+          find . -type f ! -name SHA256SUMS | sed 's|^\./||' | LC_ALL=C sort > "$RUNNER_TEMP/files"
+          tr '\n' '\0' < "$RUNNER_TEMP/files" | xargs -0 sha256sum > "$RUNNER_TEMP/SHA256SUMS"
+          mv "$RUNNER_TEMP/SHA256SUMS" SHA256SUMS
+      - name: Attest the programs' provenance
+        if: github.event.repository.visibility == 'public'
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist/vitral${{ matrix.exe }}
+            dist/vitral-receiver${{ matrix.exe }}
+            dist/vitral-demo${{ matrix.exe }}
+            dist/${{ matrix.sender }}${{ matrix.exe }}
+            dist/SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: vitral-${{ matrix.name }}
+          path: dist/
+
+  build-macos:
+    name: Build (macos-arm64)
+    # Only when asked: a run of this workflow by hand, or a caller, that ticks
+    # it (the Release and Pages workflows do not).
+    if: inputs.include_macos
+    runs-on: macos-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        if: ${{ !inputs.published && !startsWith(inputs.ref, 'refs/tags/') && github.ref_type != 'tag' }}
+      - run: cargo build --release --locked --bin vitral --bin vitral-receiver --bin vitral-demo
+      - name: Collect binaries
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp target/release/vitral target/release/vitral-receiver target/release/vitral-demo dist/
+          cp README.md LICENSING.md dist/
+          cd dist
+          find . -type f ! -name SHA256SUMS | sed 's|^\./||' | LC_ALL=C sort | tr '\n' '\0' \
+            | xargs -0 shasum -a 256 > "$RUNNER_TEMP/SHA256SUMS"
+          mv "$RUNNER_TEMP/SHA256SUMS" SHA256SUMS
+      - name: Attest the programs' provenance
+        if: github.event.repository.visibility == 'public'
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist/vitral
+            dist/vitral-receiver
+            dist/vitral-demo
+            dist/SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: vitral-macos-arm64
+          path: dist/

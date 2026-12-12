@@ -1,0 +1,71 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+/* A drawing of the blue screen Windows shows before it opens a program it
+   does not know (SmartScreen), with its two buttons marked in the order they
+   are pressed. Drawn here, with the labels of the visitor's language; not a
+   picture of Windows. */
+interface Props {
+  mock: { title: string; more: string; run: string; dont: string; alt: string };
+}
+const { mock } = Astro.props;
+const W = 540;
+const H = 330;
+const M = 28;
+// Width of a text in ems, roughly: CJK and Hangul are square, Cyrillic (in the
+// system's fonts) wider than Latin.
+const wide = /[\u1100-\u11ff\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef]/;
+const ems = (s: string) =>
+  [...s].reduce((w, c) => w + (wide.test(c) ? 1 : /[\u0400-\u04ff]/.test(c) ? 0.64 : 0.56), 0);
+const fit = (s: string, width: number, max: number) => Math.min(max, width / ems(s));
+
+const titleSize = fit(mock.title, W - 2 * M, 30);
+const moreSize = fit(mock.more, 300, 18);
+const moreW = ems(mock.more) * moreSize;
+const btnSize = Math.min(fit(mock.run, 250, 17), fit(mock.dont, 150, 17));
+const btn = (s: string) => Math.max(120, ems(s) * btnSize + 32);
+const dontW = btn(mock.dont);
+const runW = btn(mock.run);
+const btnY = H - 66;
+const dontX = W - M - dontW;
+const runX = dontX - 12 - runW;
+---
+<svg class="mock" viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="smartscreen-alt">
+  <title id="smartscreen-alt">{mock.alt}</title>
+  <rect width={W} height={H} fill="#1a5bb8" />
+  <text x={M} y={M + 36} font-size={titleSize} font-weight="600" fill="#fff">{mock.title}</text>
+  <rect x={M} y={M + 60} width={W - 2 * M - 40} height="8" fill="#fff" opacity="0.5" />
+  <rect x={M} y={M + 76} width={W - 2 * M - 140} height="8" fill="#fff" opacity="0.5" />
+  <text x={M} y={M + 124} font-size={moreSize} fill="#fff" text-decoration="underline">{mock.more}</text>
+  <rect class="mark" x={M - 8} y={M + 102} width={moreW + 16} height="32" />
+  <rect x={M - 18} y={M + 94} width="20" height="20" fill="#fff" />
+  <text class="n" x={M - 8} y={M + 109} font-size="13" text-anchor="middle">1</text>
+  <rect x={M} y={M + 158} width="140" height="7" fill="#fff" opacity="0.35" />
+  <rect x={M} y={M + 174} width="190" height="7" fill="#fff" opacity="0.35" />
+  <rect x="0" y={btnY - 22} width={W} height="1" fill="#fff" opacity="0.3" />
+  <rect x={runX} y={btnY} width={runW} height="40" fill="none" stroke="#fff" stroke-width="1.5" />
+  <text x={runX + runW / 2} y={btnY + 26} font-size={btnSize} fill="#fff" text-anchor="middle">{mock.run}</text>
+  <rect class="mark" x={runX - 7} y={btnY - 7} width={runW + 14} height="54" />
+  <rect x={runX - 17} y={btnY - 17} width="20" height="20" fill="#fff" />
+  <text class="n" x={runX - 7} y={btnY - 2} font-size="13" text-anchor="middle">2</text>
+  <rect x={dontX} y={btnY} width={dontW} height="40" fill="#fff" opacity="0.16" />
+  <text x={dontX + dontW / 2} y={btnY + 26} font-size={btnSize} fill="#fff" opacity="0.8" text-anchor="middle">{mock.dont}</text>
+</svg>
+<style>
+  .mock {
+    display: block;
+    width: 100%;
+    height: auto;
+    font-family: inherit;
+  }
+  .mark {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2;
+    stroke-dasharray: 5 4;
+  }
+  .n {
+    fill: #000;
+    font-family: var(--mono);
+    font-weight: 600;
+  }
+</style>

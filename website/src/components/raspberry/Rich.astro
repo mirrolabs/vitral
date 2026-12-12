@@ -1,0 +1,9 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+/* Guide text with `backticks` around code, shown as code. */
+interface Props {
+  text: string;
+}
+const parts = Astro.props.text.split('`');
+---
+{parts.map((p, i) => (i % 2 ? <code>{p}</code> : p))}

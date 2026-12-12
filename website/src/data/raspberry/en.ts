@@ -1,0 +1,156 @@
+// SPDX-License-Identifier: CC-BY-4.0
+// The Raspberry Pi guide in English: the reference text for every language.
+import type { RaspberryCopy } from './types';
+
+const en: RaspberryCopy = {
+  meta: {
+    title: 'Raspberry Pi as a second screen or TV box for your PC',
+    description:
+      'Turn a Raspberry Pi 4 or 5 into a second screen or TV box for your PC over HDMI, or show the Raspberry Pi desktop on your phone.',
+  },
+  nav: { skip: 'Skip to content', home: 'Vitral', screen: 'As a screen', phone: 'On your phone', language: 'Language', pdf: 'PDF' },
+  hero: {
+    kicker: 'Raspberry Pi guide',
+    title: 'Your Raspberry Pi, two ways.',
+    dim: 'A screen for your PC, or its desktop on your phone.',
+    sub: 'Make a Raspberry Pi a TV box that shows your computer over HDMI, or open the Pi’s own desktop on a phone or tablet.',
+    ctaScreen: 'Use it as a screen',
+    ctaPhone: 'Its desktop on your phone',
+    replay: 'Draw again',
+    facts: ['Raspberry Pi 4 and 5', 'Wi-Fi or network cable', 'Encrypted, on your network'],
+    scene: {
+      label: 'Pencil drawing of a single-board computer. An HDMI cable runs from it to a TV, which lights up with the computer’s screen; then, over Wi-Fi, a phone shows the board’s desktop.',
+      board: 'Raspberry Pi',
+      tv: 'TV · your PC’s screen',
+      phone: 'Phone · the Pi’s desktop',
+    },
+  },
+  ui: {
+    choose: 'Choose what to do',
+    need: 'What you need',
+    steps: 'Step by step',
+    step: 'Step {n}',
+    tips: 'Good to know',
+    works: 'What works',
+    video: 'Video',
+    trouble: 'If something goes wrong',
+    copy: 'Copy',
+    copied: 'Copied',
+  },
+  screen: {
+    tab: 'Use a Raspberry Pi as a screen',
+    tabDesc: 'A TV box: it shows your computer’s screen on a TV over HDMI.',
+    kicker: 'A · TV box',
+    title: 'A Raspberry Pi as a screen.',
+    dim: 'Your computer, on the TV.',
+    lead: 'Connected to a TV or a monitor over HDMI, the board shows your computer’s screen, extended or mirrored, over Wi-Fi or a network cable. Your computer sees it as one more device, and nothing on the board needs to be built.',
+    need: [
+      { title: 'Raspberry Pi 4 or 5', desc: 'A Pi 3 works for text and windows; videos are smoother on a Pi 4 or later.' },
+      { title: 'Its power supply', desc: 'The board’s usual one.' },
+      { title: 'A microSD card', desc: 'With Raspberry Pi OS (with desktop).' },
+      { title: 'An HDMI cable and a TV', desc: 'Or a monitor: it becomes the screen.' },
+      { title: 'The same network', desc: 'As your computer, over Wi-Fi or a cable. A cable gives the lowest latency.' },
+    ],
+    steps: [
+      { title: 'Prepare the microSD card', desc: 'Write Raspberry Pi OS (with desktop) to the card with the official imager, and put the card in the board.' },
+      { title: 'Plug in HDMI and power', desc: 'Connect the board to the TV with the HDMI cable, then plug in the power. Finish the first start: your user and the Wi-Fi.' },
+      { title: 'Install Chromium and curl', desc: 'In a terminal on the board. On older systems the browser is called `chromium-browser`.' },
+      { title: 'Start sharing on your computer', desc: 'In Vitral, on your PC. It shows the address of the page it serves, such as `http://192.168.1.10:7421`. Give your computer a fixed address in the router, so the board finds it after a restart.' },
+      { title: 'Run the script on the board', desc: 'Download it from this site and run it with your computer’s address. From then on the board opens that page at every login.' },
+      { title: 'Restart', desc: 'Keep the screen from blanking, then reboot (or log out and in). The board waits for your computer, then opens its page full screen.' },
+      { title: 'Pair once', desc: 'The first time, the TV shows a six-digit code: type it on your computer. The board remembers the pairing and later connects by itself.' },
+    ],
+    tips: [
+      { title: 'Mouse and keyboard', desc: 'Plugged into the board, they control your computer, as from any other device.' },
+      { title: 'A new address', desc: 'Run the script again with the new address. To undo everything: `bash raspberry-pi.sh --remove`.' },
+      { title: 'Always the same version', desc: 'The board opens the page your computer serves, so both always run the same version of Vitral.' },
+    ],
+    usb: {
+      title: 'Over a USB cable',
+      desc: 'A Pi 4 or 5 linked to your computer by a cable from its USB-C port gets a link of its own, faster and steadier than Wi-Fi. Set the board up once as a USB network device, then give the script the address on the cable first and the one on the network after it. The page shows “USB” while it uses the cable.',
+    },
+    other: {
+      title: 'Other boards',
+      desc: 'An Orange Pi, Banana Pi, Rock Pi or similar board works the same way, with an image that has a desktop (Debian, Ubuntu, Armbian or the maker’s own), HDMI and Chromium. Video plays smoothly on 64-bit boards with four fast cores, such as an Orange Pi 5; the smallest boards show text and windows, but not smooth video.',
+    },
+    trouble: [
+      { q: '“Chromium is not installed”', a: 'Install it with `sudo apt install chromium` (`chromium-browser` on older systems), then run the script again. Chromium from a snap works too.' },
+      { q: 'The TV goes black after a few minutes', a: 'Turn screen blanking off with `sudo raspi-config nonint do_blanking 1`, then reboot.' },
+      { q: 'After a restart the board no longer finds my computer', a: 'Your computer’s address changed. Reserve a fixed address for it in the router, or run the script again with the new one.' },
+      { q: 'The page never opens', a: 'The board waits until your computer answers, so it never opens on an error page. Check that Vitral is sharing and that both are on the same network. To start without logging in again: `~/.local/bin/vitral-screen &`.' },
+      { q: 'Videos stutter', a: 'A Pi 3 is fine for text and windows; videos are smoother on a Pi 4 or later. A network cable gives the lowest latency, and a USB cable a link of its own.' },
+      { q: 'How do I undo it?', a: 'Run `bash raspberry-pi.sh --remove`. The pairing stays in `~/.config/vitral-screen` until you delete it.' },
+    ],
+  },
+  phone: {
+    tab: 'Show its desktop on your phone',
+    tabDesc: 'The Pi’s own desktop on a phone or tablet, with touch, mouse and keys.',
+    kicker: 'B · Pi desktop',
+    title: 'The Raspberry Pi’s desktop on your phone.',
+    dim: 'Seen and driven from the browser.',
+    lead: 'A phone, a tablet or a computer opens the page the Pi serves, shows the Pi’s screen and drives it with fingers, mouse and keyboard. Vitral runs as the desktop’s user: no root, no change to the system.',
+    need: [
+      { title: 'Raspberry Pi 4 or 5', desc: 'With Raspberry Pi OS (with desktop) on labwc, the default since October 2024.' },
+      { title: 'Its power supply', desc: 'The board’s usual one.' },
+      { title: 'A microSD card', desc: 'With Raspberry Pi OS (with desktop).' },
+      { title: 'The same network', desc: 'The Pi and the phone, over Wi-Fi or a cable.' },
+      { title: 'A phone or a tablet', desc: 'With a browser. A computer works too.' },
+    ],
+    steps: [
+      { title: 'Check the desktop is labwc', desc: 'It is the default since October 2024. An older image on Wayfire or X11 can switch in `sudo raspi-config`: Advanced Options, Wayland, labwc.' },
+      { title: 'Install the build tools', desc: 'The libraries Vitral needs, then Rust. Load Rust in the same terminal, or open a new one.' },
+      { title: 'Get the code and build it', desc: 'This builds `vitral-display` for the Pi’s processor (`aarch64`). It takes a while.' },
+      { title: 'Build the web receiver', desc: 'The page the phone opens. It is the same for every processor: you can also build it on another computer and copy `crates/vitral-web/dist` to a folder named `web` beside the program.' },
+      { title: 'Start sharing', desc: 'From a terminal on the Pi’s desktop, in the `vitral` folder. The log says what it found: `recording HDMI-A-1 of labwc`.' },
+      { title: 'Open it on your phone', desc: 'Scan the QR code the terminal shows, or open `http://<the Pi’s address>:7421`. This command prints the Pi’s address.' },
+      { title: 'Pair once', desc: 'The first time, the page shows a pairing code: type it in the Pi’s terminal.' },
+    ],
+    works: [
+      { title: 'Picture', desc: 'Recorded as labwc draws it, pointer included. Only what changed is sent, and the page shows it exactly.' },
+      { title: 'Pointer and keys', desc: 'The mouse moves, clicks and scrolls; keys type with the Pi’s own keyboard layout.' },
+      { title: 'Fingers', desc: 'Taps and swipes become the pointer’s clicks and wheel.' },
+      { title: 'Several devices', desc: 'Every device mirrors the same monitor at once.' },
+    ],
+    monitor: {
+      title: 'A monitor of its own for your phone',
+      desc: 'labwc can add a virtual monitor through actions bound to keys. Bind them in the `<keyboard>` section of `~/.config/labwc/rc.xml` (copy `/etc/xdg/labwc/rc.xml` there first if you have none), then reconfigure labwc. The first device that connects gets a monitor of its own, sized to it and placed right of the others; the rest mirror.',
+    },
+    video: [
+      { title: 'Raspberry Pi 4', desc: 'Encodes H.264 in hardware (`v4l2h264enc`), up to 1920 by 1080; on a larger monitor videos go losslessly. To check it:' },
+      { title: 'Raspberry Pi 5', desc: 'It has no video encoder, so videos go losslessly. `--video software` has the processor encode them, with half of its cores:' },
+      { title: 'Everything lossless', desc: 'Exact pictures need no encoder and work everywhere. To send everything losslessly:' },
+    ],
+    status: 'Status: the build is checked for aarch64 and tested on labwc on a regular computer, but it has not yet been run on a real Pi.',
+    other: {
+      title: 'Other boards',
+      desc: '`vitral-display` records labwc, Sway and Hyprland, the wlroots desktops, the same way: another board with one of them works alike, once Vitral is built on it.',
+    },
+    trouble: [
+      { q: 'Started over SSH, it does not find the desktop', a: 'Give it the desktop’s session: `XDG_RUNTIME_DIR=/run/user/$(id -u)` and `WAYLAND_DISPLAY=wayland-0`. Add `XDG_CURRENT_DESKTOP=labwc` to use labwc’s keys too.' },
+      { q: 'My Pi runs Wayfire or X11', a: 'Switch to labwc in `sudo raspi-config`: Advanced Options, Wayland, labwc.' },
+      { q: 'The Pi drives two monitors: which one is shown?', a: 'The first labwc lists. Choose another with `--mirror --connector HDMI-A-2`.' },
+      { q: 'The phone only mirrors the Pi’s monitor', a: 'That is the default: labwc gives programs no way to add a monitor. Bind its keys (above) for a monitor of its own; if labwc adds nothing, the log says why.' },
+      { q: 'Videos use a lot of bandwidth', a: 'Without a video encoder they go losslessly. On a Pi 4, check `--list-video-encoders`; on a Pi 5, try `--video software`.' },
+      { q: 'A moved window takes a moment to follow', a: 'labwc does not tell other programs where its windows are, so a moved window is sent again instead of being copied on the device.' },
+    ],
+  },
+  pdf: {
+    kicker: 'PDF',
+    title: 'Take the guide with you.',
+    dim: 'Printed or offline.',
+    lead: 'Both ways, every command and the fixes for common problems, laid out to print.',
+    download: 'Download the PDF',
+    print: 'Save as PDF',
+    hint: 'In the print window, choose “Save as PDF”.',
+    english: 'PDF in English',
+  },
+  footer: {
+    about: 'Vitral is an open-source project.',
+    home: 'Home',
+    download: 'Download Vitral',
+    made: 'Made in Colombia',
+    crumb: 'Raspberry Pi guide',
+  },
+};
+
+export default en;

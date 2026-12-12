@@ -1,0 +1,137 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+import '../styles/global.css';
+import '../styles/languages.css';
+import Csp from '../components/Csp.astro';
+import Fonts from '../components/Fonts.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import LangDetect from '../components/LangDetect.astro';
+import { copy } from '../data/i18n';
+import { ogImageUrl } from '../data/schema';
+import {
+  SITE_URL, LANGS, HREFLANG, OG_LOCALE, DEFAULT_LANG, X_DEFAULT_LANG, SEARCH_VERIFICATION, type Lang,
+} from '../data/site';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** This page in every language, as absolute URLs: its canonical and alternates. */
+  alternates: Record<Lang, string>;
+  /** The page's structured data (src/data/schema.ts). */
+  schema: Record<string, unknown>;
+  /** True on a home page, whose header links point at its own sections. */
+  home?: boolean;
+}
+const { lang, title, description, alternates, schema, home = false } = Astro.props;
+const t = copy[lang];
+const canonical = alternates[lang];
+const ogImage = ogImageUrl(lang);
+/* The search engines' verification codes that are set (src/data/site.ts). */
+const verification = Object.entries(SEARCH_VERIFICATION).filter(([, code]) => code !== '');
+const paths = Object.fromEntries(LANGS.map((l) => [l, alternates[l].slice(SITE_URL.length)])) as Record<Lang, string>;
+---
+<!doctype html>
+<html lang={t.htmlLang} dir="ltr" style="background:#000;color-scheme:dark">
+  <head>
+    <meta charset="utf-8" />
+    <Csp />
+    {home && lang === DEFAULT_LANG && <LangDetect />}
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#000000" />
+    <style is:inline>html,body{background:#000;color:#fff;margin:0}</style>
+    <Fonts />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    {verification.map(([name, code]) => <meta name={name} content={code} />)}
+    <link rel="canonical" href={canonical} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={HREFLANG[l]} href={alternates[l]} />)}
+    <link rel="alternate" hreflang="x-default" href={alternates[X_DEFAULT_LANG]} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" sizes="512x512" href="/brand/vitral-mark-512.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Vitral" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.meta.imageAlt} />
+    <meta property="og:locale" content={OG_LOCALE[lang]} />
+    {LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={OG_LOCALE[l]} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={t.meta.imageAlt} />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.nav.skip}</a>
+    <Nav lang={lang} paths={paths} home={home} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} paths={paths} home={home} />
+    <script>
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduced && 'IntersectionObserver' in window) {
+        const revealEls = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
+        const vh = window.innerHeight || 900;
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.add('is-revealed');
+              io.unobserve(entry.target);
+            }
+          },
+          { rootMargin: '0px 0px -6% 0px', threshold: 0.05 },
+        );
+        for (const el of revealEls) {
+          if (el.getBoundingClientRect().top > vh * 0.96) {
+            el.classList.add('will-reveal');
+            io.observe(el);
+          }
+        }
+
+        const counters = [...document.querySelectorAll<HTMLElement>('[data-count-to]')];
+        if (counters.length > 0) {
+          const lang = document.documentElement.lang || 'es';
+          const fmt = new Intl.NumberFormat(lang);
+          const pctFmt = new Intl.NumberFormat(lang, { style: 'percent' });
+          const cio = new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                const el = entry.target as HTMLElement;
+                cio.unobserve(el);
+                const target = Number(el.dataset.countTo ?? 0);
+                const kind = el.dataset.countKind ?? 'num';
+                const suffix = el.dataset.countSuffix ?? '';
+                const start = performance.now();
+                const duration = 760;
+                const tick = (now: number) => {
+                  const p = Math.min(1, (now - start) / duration);
+                  const eased = 1 - Math.pow(1 - p, 3);
+                  const cur = Math.round(target * eased);
+                  el.textContent =
+                    kind === 'percent' ? pctFmt.format(cur / 100) : `${fmt.format(cur)}${suffix}`;
+                  if (p < 1) requestAnimationFrame(tick);
+                };
+                requestAnimationFrame(tick);
+              }
+            },
+            { threshold: 0.35 },
+          );
+          for (const c of counters) cio.observe(c);
+        }
+      }
+    </script>
+  </body>
+</html>

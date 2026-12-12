@@ -1,0 +1,59 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+/* Way A: a Raspberry Pi as a screen, a TV box for the computer
+   (docs/raspberry-pi.md, scripts/raspberry-pi.sh). */
+import Need from './Need.astro';
+import Steps from './Steps.astro';
+import Trouble from './Trouble.astro';
+import Cmd from './Cmd.astro';
+import Rich from './Rich.astro';
+import GuideIcon from './GuideIcon.astro';
+import { raspberry } from '../../data/raspberry';
+import { SCREEN } from '../../data/raspberry/guide';
+import type { Lang } from '../../data/site';
+interface Props {
+  lang: Lang;
+}
+const t = raspberry[Astro.props.lang];
+const a = t.screen;
+---
+<section class="section pi-path" id="screen" role="tabpanel" aria-labelledby="tab-screen" data-panel="screen">
+  <div class="wrap">
+    <header class="sh">
+      <div>
+        <span class="label">{a.kicker}</span>
+        <h2 class="h2">{a.title} <span class="dim">{a.dim}</span></h2>
+      </div>
+      <p class="lead">{a.lead}</p>
+    </header>
+    <Need title={t.ui.need} items={a.need} icons={SCREEN.need} />
+    <h3 class="pi-sub"><span class="label">{t.ui.steps}</span></h3>
+    <Steps id="screen-step" steps={a.steps} plan={SCREEN.steps} variants={[1, 1, 1, 1, 2, 1, 1]} label={t.ui.step} copy={t.ui.copy} copied={t.ui.copied} />
+    <h3 class="pi-sub"><span class="label">{t.ui.tips}</span></h3>
+    <ul class="pi-cells">
+      {a.tips.map((tip, i) => (
+        <li>
+          <span class="pi-ic"><GuideIcon name={SCREEN.tips[i]} size={16} /></span>
+          <strong>{tip.title}</strong>
+          <span><Rich text={tip.desc} /></span>
+        </li>
+      ))}
+    </ul>
+    <div class="pi-note">
+      <span class="pi-ic"><GuideIcon name="usb" size={16} /></span>
+      <div>
+        <h4>{a.usb.title}</h4>
+        <p><Rich text={a.usb.desc} /></p>
+        {SCREEN.usb.map((c) => <Cmd cmd={c} copy={t.ui.copy} copied={t.ui.copied} />)}
+      </div>
+    </div>
+    <div class="pi-note">
+      <span class="pi-ic"><GuideIcon name="board" size={16} /></span>
+      <div>
+        <h4>{a.other.title}</h4>
+        <p><Rich text={a.other.desc} /></p>
+      </div>
+    </div>
+    <Trouble title={t.ui.trouble} items={a.trouble} />
+  </div>
+</section>

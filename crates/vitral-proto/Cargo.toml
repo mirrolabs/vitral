@@ -1,0 +1,16 @@
+[package]
+name = "vitral-proto"
+description = "Message types and wire format of the Vitral layer-based display protocol"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme = "README.md"
+keywords = ["vitral", "protocol", "remote-display", "wire-format"]
+categories = ["network-programming", "encoding", "parser-implementations"]
+
+[lints]
+workspace = true

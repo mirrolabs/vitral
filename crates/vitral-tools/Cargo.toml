@@ -1,0 +1,30 @@
+[package]
+name = "vitral-tools"
+description = "Synthetic desktop scenes, benchmarks and a demo sender for Vitral"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords = ["benchmark", "remote-display", "vitral"]
+categories = ["development-tools::profiling", "development-tools::testing"]
+publish = false
+
+[dependencies]
+vitral-proto.workspace = true
+vitral-codec.workspace = true
+vitral-engine.workspace = true
+vitral-receiver-core.workspace = true
+vitral-transport = { workspace = true, features = ["webtransport"] }
+vitral-video.workspace = true
+vitral-audio.workspace = true
+vitral-sender = { workspace = true, features = ["audio"] }
+clap = { version = "4.5", features = ["derive"] }
+# For the synthetic pictures the codec's dictionary is made from.
+ab_glyph = "0.2"
+zstd = { version = "0.13", default-features = false, features = ["zdict_builder"] }
+
+[lints]
+workspace = true

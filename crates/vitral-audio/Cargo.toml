@@ -1,0 +1,42 @@
+[package]
+name = "vitral-audio"
+description = "Records the computer's sound and encodes it as Opus for Vitral's audio stream"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords = ["audio", "opus", "loopback", "vitral"]
+categories = ["multimedia::audio", "multimedia::encoding"]
+publish = false
+
+[dependencies]
+vitral-proto.workspace = true
+# Safe bindings (MIT or Apache-2.0) to libopus (BSD-3-Clause), which
+# opusic-sys (BSD-3-Clause) builds from its own copy of the sources.
+opus = "0.4"
+
+[dev-dependencies]
+# The receivers' buffer, to play what the hub sends as they do.
+vitral-receiver-core.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gstreamer = { version = "0.25", optional = true }
+gstreamer-app = { version = "0.25", optional = true }
+
+# WASAPI's loopback, through a safe crate (MIT), plus MMCSS Pro Audio and
+# high-resolution timers from `vitral-win32`.
+[target.'cfg(windows)'.dependencies]
+vitral-win32.workspace = true
+wasapi = "0.27"
+
+[features]
+default = ["gstreamer"]
+# The system's GStreamer records the sound on Linux. Without it, or on other
+# systems but Windows, nothing is recorded and senders send no audio.
+gstreamer = ["dep:gstreamer", "dep:gstreamer-app"]
+
+[lints]
+workspace = true

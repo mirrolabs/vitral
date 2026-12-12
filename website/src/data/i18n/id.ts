@@ -1,0 +1,180 @@
+// SPDX-License-Identifier: CC-BY-4.0
+import type { Copy } from './es';
+
+const id: Copy = {
+  htmlLang: 'id',
+  meta: {
+    title: 'Tablet atau HP jadi monitor kedua untuk PC — Vitral',
+    description:
+      'Jadikan tablet, HP, iPad, atau laptop monitor kedua untuk Windows atau Linux lewat Wi-Fi atau USB-C. Gratis, open source, tanpa instalasi di perangkat.',
+    imageAlt: 'Vitral: layar apa pun jadi monitor tambahan. Tablet atau HP sebagai layar kedua PC Windows atau Linux.',
+    ogLine: 'Tablet atau HP Anda jadi monitor kedua.',
+    howTo: 'Cara menjadikan tablet atau HP monitor kedua',
+  },
+  intro: {
+    title: 'Apa itu Vitral?',
+    text: 'Vitral adalah perangkat lunak gratis dan open source yang menjadikan ponsel, tablet, atau browser apa pun monitor tambahan untuk PC Windows atau Linux, lewat Wi-Fi atau USB-C, tanpa memasang apa pun di perangkat. Teks tiba piksel demi piksel, hanya bagian yang bergerak yang dikirim sebagai video, dan koneksinya terenkripsi end-to-end.',
+  },
+  nav: {
+    how: 'Cara kerja',
+    difference: 'Apa bedanya',
+    features: 'Fitur',
+    security: 'Keamanan',
+    faq: 'Pertanyaan',
+    download: 'Unduh',
+    code: 'Kode',
+    language: 'Bahasa',
+    skip: 'Langsung ke konten',
+  },
+  hero: {
+    title: 'Layar apa pun jadi monitor tambahan.',
+    sub: 'Jadikan tablet atau HP monitor kedua untuk PC Anda, tanpa instalasi.',
+    ctaDownload: 'Unduh',
+    ctaOpen: 'Buka di perangkat ini',
+    scene: {
+      label: 'Sebuah laptop yang desktopnya meluas ke tablet dan ponsel lewat koneksi terenkripsi ML-KEM-768. Sebuah jendela meluncur bersama kursor ke tablet: saat bergerak dikirim sebagai video, dan saat diam kembali presisi. Ponsel memutar suaranya.',
+      laptop: 'Komputer',
+      tablet: 'Tablet · diperluas',
+      phone: 'Ponsel · suara',
+      exact: 'presisi',
+      video: 'video',
+      sound: 'Suara di sini',
+      docTitle: 'Teks tajam, piksel demi piksel.',
+      pause: 'Jeda',
+      play: 'Putar',
+    },
+  },
+  proof: {
+    label: 'Terukur',
+    items: [
+      { label: 'lebih sedikit data saat menggulir' },
+      { label: 'lebih sedikit data saat memindah jendela' },
+      { label: 'jeda suara' },
+    ],
+  },
+  steps: {
+    kicker: 'Cara kerja',
+    title: 'Layar kedua dalam tiga langkah.',
+    items: [
+      { title: 'Pasang', desc: 'Vitral, di PC Windows atau Linux Anda.' },
+      { title: 'Pindai', desc: 'Kode QR, dengan perangkatnya.' },
+      { title: 'Selesai', desc: 'Satu layar lagi siap dipakai.' },
+    ],
+    usb: 'Bisa juga lewat kabel USB-C, tanpa Wi-Fi.',
+    devicesLabel: 'Perangkat yang didukung',
+    devices: ['Ponsel', 'Tablet / iPad', 'Laptop', 'Raspberry Pi'],
+  },
+  diff: {
+    kicker: 'Apa bedanya',
+    title: 'Tajam saat diam. Mulus saat bergerak.',
+    lead: 'Teks presisi; video hanya di bagian yang bergerak.',
+    demo: {
+      label: 'Diagram ubin: sebuah jendela bergerak; ubin yang dilewatinya berubah jadi video dan, begitu berhenti, kembali presisi.',
+      hint: 'Seret jendelanya atau gunakan tombol panah. Ditampilkan seperempat kecepatan.',
+      moving: 'Bergerak · video',
+      still: 'Diam · presisi',
+      videoTiles: 'ubin sebagai video',
+      pause: 'Jeda',
+      play: 'Animasikan',
+    },
+    kinds: [
+      { name: 'Presisi', desc: 'Teks tanpa kehilangan; layar diam tidak mengirim apa pun.' },
+      { name: 'Video', desc: 'Hanya di bagian yang bergerak, dengan GPU.' },
+      { name: 'Salin', desc: 'Konten yang dipindah disalin di perangkat.' },
+    ],
+  },
+  features: {
+    kicker: 'Fitur',
+    title: 'Semua yang bisa dilakukan monitor.',
+    items: [
+      { title: 'Suara', desc: 'Audio PC diputar di perangkat.' },
+      { title: 'Windows dan Linux', desc: 'Windows 10 dan 11, GNOME, KDE Plasma, Sway, Hyprland, dan Raspberry Pi OS.' },
+      { title: 'Banyak layar', desc: 'Beberapa perangkat sekaligus.' },
+      { title: 'Sentuh', desc: 'Ketuk dan ketik dari perangkat.' },
+    ],
+  },
+  security: {
+    kicker: 'Keamanan',
+    items: [
+      { title: 'Pascakuantum', desc: 'ML-KEM-768 + X25519' },
+      { title: 'Hanya jaringan lokal', desc: 'Tanpa akun, tanpa cloud' },
+      { title: 'Sumber terbuka', desc: 'AGPL-3.0' },
+    ],
+    report: 'Menemukan masalah keamanan? Laporkan secara pribadi.',
+  },
+  download: {
+    kicker: 'Unduh',
+    title: 'Unduh Vitral.',
+    dim: 'Gratis.',
+    preview: 'Pratinjau',
+    soon: 'Segera hadir',
+    windows: { name: 'Windows', detail: 'Windows 10 dan 11 · x86-64', button: 'Unduh untuk Windows' },
+    linux: { name: 'Linux', detail: 'GNOME, KDE Plasma, Sway, Hyprland · x86-64', button: 'Unduh untuk Linux' },
+    pi: { name: 'Raspberry Pi', tag: 'Panduan', detail: 'Pi 4 dan 5 · Raspberry Pi OS', button: 'Baca panduan' },
+    open: { title: 'Buka di perangkat ini', desc: 'Ini akan jadi layarnya? Mulai di sini.', button: 'Buka' },
+    install: {
+      title: 'Pasang dengan satu perintah',
+      windows: 'Windows · di PowerShell',
+      linux: 'Linux · di terminal',
+      note: 'Hanya untuk pengguna Anda, tanpa administrator. Memeriksa SHA-256, lalu membuka Vitral.',
+      script: 'Baca skripnya',
+      copy: 'Salin',
+      copied: 'Tersalin',
+    },
+    guide: {
+      title: 'Langkah demi langkah.',
+      dim: 'Windows, dari .zip.',
+      steps: [
+        'Unduh Vitral untuk Windows dari halaman ini.',
+        'Ekstrak berkas ke sebuah folder, misalnya Dokumen. Jangan membuka program dari dalam .zip.',
+        'Buka vitral.exe. Jika layar biru bertuliskan “Windows melindungi PC Anda”, klik “Info selengkapnya”, lalu “Tetap jalankan”.',
+        'Di Vitral, pilih cara berbagi layar, lalu pindai kode QR dengan ponsel atau tablet.',
+      ],
+      whyTitle: 'Mengapa Windows memperingatkan?',
+      why: 'Beta ini belum ditandatangani, jadi Windows tidak mengenali penerbitnya. Kodenya terbuka dan setiap unduhan dapat diverifikasi. Lanjutkan hanya jika Anda mengunduh Vitral dari vitral.sh atau GitHub.',
+      mock: {
+        title: 'Windows melindungi PC Anda',
+        more: 'Info selengkapnya',
+        run: 'Tetap jalankan',
+        dont: 'Jangan jalankan',
+        alt: 'Ilustrasi layar biru Windows: pertama “Info selengkapnya”, lalu “Tetap jalankan”.',
+      },
+    },
+    verify: {
+      title: 'Verifikasi unduhan Anda',
+      sha: 'Bandingkan SHA-256-nya dengan daftar yang diterbitkan:',
+      attest: 'Pastikan GitHub membangunnya dari kode ini:',
+    },
+  },
+  faq: {
+    kicker: 'Pertanyaan',
+    title: 'Pertanyaan umum.',
+    items: [
+      { q: 'Bisakah tablet atau HP saya jadi monitor kedua?', a: 'Bisa. Vitral menjadikan tablet, HP, iPad, atau laptop monitor kedua untuk PC Windows atau Linux: perangkat memindai kode QR yang ditampilkan Vitral dan menjadi satu layar lagi, diperluas (extend) atau dicerminkan (mirror).' },
+      { q: 'Apakah saya perlu memasang sesuatu di HP atau tablet?', a: 'Tidak. Hanya komputer yang menjalankan Vitral; HP atau tablet membuka halaman di browsernya saat memindai kode QR.' },
+      { q: 'Vitral bisa dipakai di komputer apa saja?', a: 'Vitral berjalan di Windows 10 dan 11, serta Linux dengan GNOME, KDE Plasma, Sway, Hyprland, atau Raspberry Pi OS. Mac bisa menjadi layar, di browsernya, tetapi tidak bisa membagikan layarnya sendiri.' },
+      { q: 'Bisakah tablet jadi monitor kedua di Linux?', a: 'Bisa. Di GNOME, KDE Plasma, Sway, dan Hyprland, Vitral menambahkan tablet atau HP sebagai satu monitor lagi di desktop Linux, dan jendela bisa dipindah ke sana seperti ke monitor mana pun.' },
+      { q: 'Apakah Vitral berfungsi lewat Wi-Fi, tanpa kabel?', a: 'Ya. Vitral berfungsi lewat jaringan Wi-Fi lokal, tanpa kabel. Kabel USB-C bersifat opsional: koneksinya lebih stabil dan tidak perlu Wi-Fi.' },
+      { q: 'Berapa banyak layar yang bisa ditambahkan?', a: 'Dengan Vitral beberapa perangkat bisa menjadi layar sekaligus, masing-masing monitor sendiri. Berapa yang tetap lancar tergantung pada komputer dan Wi-Fi.' },
+      { q: 'Apakah layar saya melewati server?', a: 'Tidak. Vitral mengirim layar terenkripsi end-to-end, langsung dari komputer ke perangkat lewat jaringan lokal atau kabel USB, tanpa akun dan tanpa cloud.' },
+      { q: 'Apakah Vitral gratis?', a: 'Ya. Vitral gratis dan open source dengan lisensi AGPL-3.0. Untuk lisensi komersial, kirim email ke hola@mirrolabs.com.' },
+    ],
+    sources: 'Angka-angkanya, diukur di repositori:',
+  },
+  support: {
+    title: 'Dukung Vitral',
+    text: 'Vitral gratis dan open source. Kalau bermanfaat bagi Anda, traktir kami kopi agar Vitral terus berkembang.',
+    external: 'Membuka halaman eksternal',
+  },
+  contact: {
+    sub: 'Kolaborasi dan lisensi',
+    by: 'Sebuah proyek dari',
+    donate: 'Traktir saya kopi',
+  },
+  footer: {
+    rights: 'Vitral adalah proyek sumber terbuka.',
+    made: 'Dibuat di Kolombia',
+  },
+};
+
+export default id;

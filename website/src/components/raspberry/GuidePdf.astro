@@ -1,0 +1,143 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+/* The guide as a PDF: a file to download where one is published
+   (guide.ts, PDF_LANGS), and in every language the page printed to PDF. */
+import GuideIcon from './GuideIcon.astro';
+import { raspberry } from '../../data/raspberry';
+import { PDF_LANGS, pdfPath } from '../../data/raspberry/guide';
+import type { Lang } from '../../data/site';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const p = raspberry[lang].pdf;
+const hasPdf = PDF_LANGS.includes(lang);
+---
+<section class="section pi-noprint" id="pdf">
+  <div class="wrap">
+    <div class="box">
+      <div class="doc" aria-hidden="true">
+        <span class="sheet s2"></span>
+        <span class="sheet s1"><i></i><i></i><i></i><i></i><b>PDF</b></span>
+      </div>
+      <div class="txt">
+        <span class="label">{p.kicker}</span>
+        <h2 class="h2">{p.title} <span class="dim">{p.dim}</span></h2>
+        <p class="lead">{p.lead}</p>
+        <div class="acts">
+          {hasPdf && (
+            <a class="btn btn-primary btn-lg" href={pdfPath(lang)} download><GuideIcon name="download" size={16} /> {p.download}</a>
+          )}
+          <button type="button" class:list={['btn', 'btn-lg', hasPdf ? 'btn-ghost' : 'btn-primary']} data-print>
+            <GuideIcon name="print" size={16} /> {p.print}
+          </button>
+          {!hasPdf && (
+            <a class="btn btn-lg btn-ghost" href={pdfPath('en')} download hreflang="en"><GuideIcon name="download" size={16} /> {p.english}</a>
+          )}
+        </div>
+        <p class="hint">{p.hint}</p>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .box {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+    padding: 64px var(--pad);
+    background: radial-gradient(circle at 12% 50%, rgba(94, 162, 255, 0.1), transparent 45%);
+  }
+  .doc {
+    position: relative;
+    width: 150px;
+    height: 196px;
+    margin: 0 auto;
+  }
+  .sheet {
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid var(--signal);
+    border-radius: 6px;
+    background: #050608;
+  }
+  .s2 {
+    transform: translate(14px, -12px) rotate(4deg);
+    opacity: 0.45;
+  }
+  .s1 {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 26px 20px;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .box:hover .s1 {
+    transform: translateY(-6px) rotate(-2deg);
+  }
+  .s1 i {
+    display: block;
+    height: 2px;
+    background: var(--line-strong);
+  }
+  .s1 i:nth-child(1) {
+    width: 70%;
+    height: 6px;
+    background: #fff;
+  }
+  .s1 i:nth-child(3) {
+    width: 80%;
+  }
+  .s1 i:nth-child(4) {
+    width: 55%;
+  }
+  .s1 b {
+    margin-top: auto;
+    align-self: flex-start;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--signal);
+    color: #000;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+  .txt {
+    min-width: 0;
+  }
+  .lead {
+    margin-top: 16px;
+  }
+  .acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  button.btn {
+    background: transparent;
+    cursor: pointer;
+  }
+  button.btn-primary {
+    background: var(--fg-strong);
+  }
+  .hint {
+    margin-top: 14px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--subtle);
+  }
+  @media (max-width: 760px) {
+    .box {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+      padding: 48px var(--pad);
+    }
+    .doc {
+      width: 110px;
+      height: 144px;
+      margin: 0;
+    }
+  }
+</style>

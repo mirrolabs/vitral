@@ -1,0 +1,97 @@
+# The ids of the input and textarea fields (not the dropdown's, nor the
+# upload's) are also URL query parameters, so a link can fill them in:
+#   /issues/new?template=bug_report.yml&<id>=<URL-encoded text>
+# for example &version=0.1.0&report-file=vitral-report-….txt. The
+# application's «Report a problem» may open such a link (ISSUES_URL in
+# crates/vitral-app/src/report.rs): keep the ids stable.
+name: Bug report
+description: Something does not work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a problem. For a **security vulnerability**, do not open an
+        issue: report it privately from the **Security** tab (see SECURITY.md).
+
+        In the application, **Report a problem** writes a file named
+        `vitral-report-….txt` and shows it in the file manager: attach that file below.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: doing
+    attributes:
+      label: What you were doing
+      description: The steps that led to it, as far as you remember them.
+      placeholder: |
+        1. Started sharing, extending the desktop.
+        2. Scanned the QR code with the tablet.
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: computer
+    attributes:
+      label: Computer
+      description: Its operating system and version, and for Linux its desktop.
+      placeholder: Windows 11 24H2, or Ubuntu 24.04 with GNOME 46
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      description: The device that showed the screen, and its browser; or "Vitral receiver" and its system.
+      placeholder: iPad (10th generation), iPadOS 18, Safari
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: How the device was connected
+      options:
+        - Wi-Fi or another network
+        - USB cable
+        - Both, or not sure
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Vitral version
+      description: At the bottom of the application's home screen, or in the first lines of the problem report.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: report-file
+    attributes:
+      label: Problem report
+      description: >-
+        The name of the file that **Report a problem** wrote
+        (`vitral-report-YYYYMMDD-HHMMSS.txt`); attach that file in the next field. If you
+        have none (the application does not start, or you use the command-line
+        programs), say why, and paste the end of their output under *Anything else*.
+      placeholder: vitral-report-20261208-101500.txt
+    validations:
+      required: true
+  - type: upload
+    id: report
+    attributes:
+      label: Attach the problem report
+      description: >-
+        Drag the file here. Addresses, keys, pairing codes and your user and computer
+        names are replaced in it; it is plain text, so read it before attaching it.
+    validations:
+      required: false
+      accept: ".txt,.log,.zip"
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: Screenshots, a video, or what you already tried.

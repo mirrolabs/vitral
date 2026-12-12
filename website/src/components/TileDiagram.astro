@@ -1,0 +1,331 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+/*
+ * The screen as tiles. A window moves across it: the tiles it sweeps over,
+ * and those around them, go as video (blue) while it moves; once it is still
+ * they turn exact again (a white flash), as senders do with 32-pixel tiles
+ * 150 ms after what moved settles. The window can be dragged, or moved with
+ * the arrow keys; otherwise it moves by itself, unless motion is reduced.
+ */
+import { copy } from '../data/i18n';
+import type { Lang } from '../data/site';
+interface Props { lang: Lang }
+const d = copy[Astro.props.lang].diff.demo;
+---
+<div class="td" data-tiles>
+  <div class="td-bar">
+    <span class="state num" aria-live="polite"><i class="sw" data-sw></i><span data-state-text data-moving={d.moving} data-still={d.still}>{d.still}</span></span>
+    <span class="count num"><span data-count>0</span> {d.videoTiles}</span>
+    <button type="button" class="pause" data-pause data-play-label={d.play} data-pause-label={d.pause} aria-pressed="false">{d.pause}</button>
+  </div>
+  <canvas tabindex="0" role="img" aria-label={d.label} aria-describedby="td-hint"></canvas>
+  <p class="hint" id="td-hint">{d.hint}</p>
+</div>
+
+<script>
+  // Shown four times slower than a sender's 150 ms, so the change can be seen.
+  const SETTLE = 600;
+  const FLASH = 420;
+  const WIN = { w: 9, h: 6 };
+  // The window's size in tiles, for the grid it is on.
+  const fit = (cols: number, rows: number) => {
+    WIN.w = Math.max(5, Math.round(cols * 0.36));
+    WIN.h = Math.max(4, Math.round(rows * 0.42));
+  };
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-tiles]')) {
+    const canvas = root.querySelector('canvas')!;
+    const ctx = canvas.getContext('2d')!;
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const stateText = root.querySelector<HTMLElement>('[data-state-text]')!;
+    const sw = root.querySelector<HTMLElement>('[data-sw]')!;
+    const button = root.querySelector<HTMLButtonElement>('[data-pause]')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let auto = !reduce;
+    let cols = 24;
+    let rows = 13;
+    let tile = 20;
+    let touched = new Float64Array(0);
+    let exactAt = new Float64Array(0);
+    let wasVideo = new Uint8Array(0);
+    let lastMove = -1e9;
+    let noise = new Float32Array(0);
+    let pos = { x: 3, y: 3 };
+    let prev = { ...pos };
+    let dragging: { dx: number; dy: number } | null = null;
+    let lastHand = -1e9;
+    let visible = true;
+    let shownState = '';
+
+    const resize = () => {
+      const r = canvas.getBoundingClientRect();
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = Math.round(r.width * dpr);
+      canvas.height = Math.round(r.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cols = Math.max(12, Math.min(28, Math.round(r.width / 34)));
+      tile = r.width / cols;
+      rows = Math.max(8, Math.floor(r.height / tile));
+      fit(cols, rows);
+      touched = new Float64Array(cols * rows).fill(-1e9);
+      exactAt = new Float64Array(cols * rows).fill(-1e9);
+      wasVideo = new Uint8Array(cols * rows);
+      noise = new Float32Array(cols * rows).map(() => Math.random());
+      pos.x = Math.min(pos.x, cols - WIN.w);
+      pos.y = Math.min(pos.y, rows - WIN.h);
+      prev = { ...pos };
+    };
+
+    const clampPos = () => {
+      pos.x = Math.max(0, Math.min(cols - WIN.w, pos.x));
+      pos.y = Math.max(0, Math.min(rows - WIN.h, pos.y));
+    };
+
+    // Moves of the window touch the tiles of where it was and where it is,
+    // and those around them.
+    const touch = (now: number) => {
+      const x0 = Math.floor(Math.min(prev.x, pos.x)) - 1;
+      const y0 = Math.floor(Math.min(prev.y, pos.y)) - 1;
+      const x1 = Math.ceil(Math.max(prev.x, pos.x)) + WIN.w + 1;
+      const y1 = Math.ceil(Math.max(prev.y, pos.y)) + WIN.h + 1;
+      for (let y = Math.max(0, y0); y < Math.min(rows, y1); y++)
+        for (let x = Math.max(0, x0); x < Math.min(cols, x1); x++) touched[y * cols + x] = now;
+      prev = { ...pos };
+    };
+
+    const inWin = (x: number, y: number) => x >= pos.x - 0.999 && x < pos.x + WIN.w && y >= pos.y - 0.999 && y < pos.y + WIN.h;
+
+    const draw = (now: number) => {
+      const w = cols * tile;
+      const h = rows * tile;
+      ctx.clearRect(0, 0, w, h);
+      const g = Math.max(1, tile * 0.06);
+      let video = 0;
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          const i = y * cols + x;
+          const age = now - touched[i];
+          const isVideo = age < SETTLE;
+          if (wasVideo[i] && !isVideo) exactAt[i] = now;
+          wasVideo[i] = isVideo ? 1 : 0;
+          ctx.fillStyle = `rgba(255,255,255,${0.04 + noise[i] * 0.03})`;
+          ctx.fillRect(x * tile + g, y * tile + g, tile - 2 * g, tile - 2 * g);
+          if (isVideo) {
+            video++;
+            ctx.fillStyle = 'rgba(94,162,255,0.34)';
+            ctx.fillRect(x * tile + g, y * tile + g, tile - 2 * g, tile - 2 * g);
+          }
+          const flash = now - exactAt[i];
+          if (flash >= 0 && flash < FLASH) {
+            ctx.fillStyle = `rgba(255,255,255,${0.5 * (1 - flash / FLASH)})`;
+            ctx.fillRect(x * tile + g, y * tile + g, tile - 2 * g, tile - 2 * g);
+          }
+        }
+      }
+      // The window: a title bar and lines of text, drawn over the tiles.
+      const wx = pos.x * tile;
+      const wy = pos.y * tile;
+      const ww = WIN.w * tile;
+      const wh = WIN.h * tile;
+      ctx.fillStyle = '#0d0d0d';
+      ctx.fillRect(wx, wy, ww, wh);
+      ctx.fillStyle = 'rgba(255,255,255,0.16)';
+      ctx.fillRect(wx, wy, ww, tile * 0.7);
+      const moving = video > 0 && now - lastMove < SETTLE;
+      for (let l = 0; l < Math.floor((wh - tile) / (tile * 0.42)); l++) {
+        const lw = (0.45 + 0.45 * ((l * 37) % 10) / 10) * (ww - tile);
+        ctx.fillStyle = moving ? 'rgba(207,226,255,0.55)' : 'rgba(255,255,255,0.9)';
+        ctx.fillRect(wx + tile * 0.5, wy + tile * 1.1 + l * tile * 0.42, lw, Math.max(1.5, tile * 0.1));
+      }
+      ctx.strokeStyle = moving ? '#5ea2ff' : 'rgba(255,255,255,0.7)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(wx + 0.5, wy + 0.5, ww - 1, wh - 1);
+      // Video tiles over the window too.
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          const i = y * cols + x;
+          const age = now - touched[i];
+          if (age < SETTLE && inWin(x, y)) {
+            ctx.fillStyle = 'rgba(94,162,255,0.28)';
+            ctx.fillRect(x * tile, y * tile, tile, tile);
+          }
+          if (age < SETTLE) {
+            ctx.strokeStyle = 'rgba(94,162,255,0.8)';
+            ctx.strokeRect(x * tile + g + 0.5, y * tile + g + 0.5, tile - 2 * g - 1, tile - 2 * g - 1);
+          }
+        }
+      }
+      count.textContent = String(video);
+      const state = video > 0 ? 'moving' : 'still';
+      if (state !== shownState) {
+        shownState = state;
+        stateText.textContent = (state === 'moving' ? stateText.dataset.moving : stateText.dataset.still) ?? '';
+        sw.classList.toggle('on', state === 'moving');
+      }
+    };
+
+    let t0 = performance.now();
+    const autoMove = (now: number) => {
+      // Moves for 1.8 s, then rests for 1.6 s, along a slow figure of eight.
+      const t = (now - t0) / 1000;
+      const cycle = t % 3.4;
+      if (cycle > 1.8) return false;
+      const k = Math.floor(t / 3.4) * 1.8 + cycle;
+      pos.x = (cols - WIN.w) * (0.5 + 0.45 * Math.sin(k * 0.9));
+      pos.y = (rows - WIN.h) * (0.5 + 0.45 * Math.sin(k * 1.7 + 1));
+      return true;
+    };
+
+    const frame = (now: number) => {
+      if (visible) {
+        const handIdle = now - lastHand > 3000;
+        let moved = false;
+        if (auto && handIdle && !dragging) moved = autoMove(now);
+        if (moved || pos.x !== prev.x || pos.y !== prev.y) {
+          lastMove = now;
+          touch(now);
+        }
+        draw(now);
+      }
+      requestAnimationFrame(frame);
+    };
+
+    const toTiles = (e: PointerEvent) => {
+      const r = canvas.getBoundingClientRect();
+      return { x: (e.clientX - r.left) / tile, y: (e.clientY - r.top) / tile };
+    };
+    canvas.addEventListener('pointerdown', (e) => {
+      const p = toTiles(e);
+      if (!inWin(Math.floor(p.x), Math.floor(p.y))) return;
+      dragging = { dx: p.x - pos.x, dy: p.y - pos.y };
+      canvas.setPointerCapture(e.pointerId);
+      lastHand = performance.now();
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const p = toTiles(e);
+      pos.x = p.x - dragging.dx;
+      pos.y = p.y - dragging.dy;
+      clampPos();
+      lastHand = performance.now();
+    });
+    const drop = () => {
+      dragging = null;
+      lastHand = performance.now();
+    };
+    canvas.addEventListener('pointerup', drop);
+    canvas.addEventListener('pointercancel', drop);
+    canvas.addEventListener('keydown', (e) => {
+      const step = e.shiftKey ? 3 : 1;
+      const m: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+      if (!m[e.key]) return;
+      e.preventDefault();
+      pos.x += m[e.key][0];
+      pos.y += m[e.key][1];
+      clampPos();
+      lastHand = performance.now();
+    });
+    button.addEventListener('click', () => {
+      auto = !auto;
+      t0 = performance.now();
+      button.setAttribute('aria-pressed', String(!auto));
+      button.textContent = (auto ? button.dataset.pauseLabel : button.dataset.playLabel) ?? '';
+    });
+    if (!auto) {
+      button.setAttribute('aria-pressed', 'true');
+      button.textContent = button.dataset.playLabel ?? '';
+    }
+    new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(canvas);
+    new ResizeObserver(() => {
+      resize();
+      draw(performance.now());
+    }).observe(canvas);
+    resize();
+    requestAnimationFrame(frame);
+  }
+</script>
+
+<style>
+  .td {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .td-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 20px;
+    padding: 14px 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  [data-count] {
+    display: inline-block;
+    min-width: 3ch;
+  }
+  .count {
+    grid-column: 1;
+    white-space: nowrap;
+  }
+  .state {
+    grid-column: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--fg-strong);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .sw {
+    width: 10px;
+    height: 10px;
+    background: var(--fg-strong);
+  }
+  .sw.on {
+    background: var(--signal);
+    box-shadow: 0 0 8px var(--signal);
+  }
+  .pause {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    min-height: 32px;
+    padding: 0 12px;
+    background: none;
+    border: 1px solid var(--line-strong);
+    color: var(--muted);
+    font: inherit;
+    font-family: var(--mono);
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .pause:hover {
+    color: var(--fg-strong);
+    border-color: var(--fg-strong);
+  }
+  canvas {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--line-strong);
+    background: #030303;
+    touch-action: none;
+    cursor: grab;
+  }
+  canvas:active {
+    cursor: grabbing;
+  }
+  canvas:focus-visible {
+    outline: 1px solid var(--signal);
+    outline-offset: 3px;
+  }
+  .hint {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--subtle);
+  }
+  @media (max-width: 600px) {
+    canvas {
+      aspect-ratio: 4 / 3.4;
+    }
+  }
+</style>

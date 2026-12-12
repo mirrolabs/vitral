@@ -1,0 +1,180 @@
+// SPDX-License-Identifier: CC-BY-4.0
+import type { Copy } from './es';
+
+const ko: Copy = {
+  htmlLang: 'ko',
+  meta: {
+    title: '태블릿·핸드폰을 PC 보조모니터로 — Vitral',
+    description:
+      '태블릿, 핸드폰, 아이패드, 노트북을 Windows·Linux PC의 보조모니터로. Wi-Fi 무선 또는 USB-C 연결. 무료 오픈소스, 기기에 설치할 것 없음.',
+    imageAlt: 'Vitral: 어떤 화면이든 모니터 한 대 더. Windows 또는 Linux PC의 듀얼모니터로 쓰는 태블릿이나 핸드폰.',
+    ogLine: '태블릿과 핸드폰을 보조모니터로.',
+    howTo: '태블릿이나 핸드폰을 보조모니터로 쓰는 방법',
+  },
+  intro: {
+    title: 'Vitral이란?',
+    text: 'Vitral은 핸드폰, 태블릿 또는 어떤 브라우저든 Windows나 Linux PC의 추가 모니터로 만들어 주는 무료 오픈소스 소프트웨어입니다. Wi-Fi나 USB-C로 연결하며, 기기에는 아무것도 설치하지 않습니다. 글자는 픽셀 단위로 정확하게 전달되고, 움직이는 부분만 영상으로 전송되며, 연결은 종단 간 암호화됩니다.',
+  },
+  nav: {
+    how: '작동 방식',
+    difference: '무엇이 다른가',
+    features: '기능',
+    security: '보안',
+    faq: '자주 묻는 질문',
+    download: '다운로드',
+    code: '소스 코드',
+    language: '언어',
+    skip: '본문으로 건너뛰기',
+  },
+  hero: {
+    title: '어떤 화면이든 모니터 한 대 더.',
+    sub: '태블릿이나 핸드폰을 PC 보조모니터로. 설치할 필요가 없습니다.',
+    ctaDownload: '다운로드',
+    ctaOpen: '이 기기에서 열기',
+    scene: {
+      label: '노트북의 바탕화면이 ML-KEM-768로 암호화된 연결을 통해 태블릿과 휴대폰으로 확장됩니다. 창이 커서와 함께 태블릿으로 미끄러지듯 이동합니다. 움직이는 동안에는 영상으로, 멈추면 다시 정확한 화면으로 전송됩니다. 휴대폰은 소리를 재생합니다.',
+      laptop: '컴퓨터',
+      tablet: '태블릿 · 확장',
+      phone: '휴대폰 · 소리',
+      exact: '정확',
+      video: '영상',
+      sound: '여기서 소리',
+      docTitle: '픽셀 단위로 선명한 글자.',
+      pause: '일시정지',
+      play: '재생',
+    },
+  },
+  proof: {
+    label: '실측',
+    items: [
+      { label: '스크롤 시 데이터 절감' },
+      { label: '창 이동 시 데이터 절감' },
+      { label: '소리 지연' },
+    ],
+  },
+  steps: {
+    kicker: '작동 방식',
+    title: '세 단계로 듀얼모니터 완성.',
+    items: [
+      { title: '설치', desc: 'Windows나 Linux PC에 Vitral을.' },
+      { title: '스캔', desc: '기기로 QR 코드를.' },
+      { title: '완료', desc: '화면이 하나 늘었습니다.' },
+    ],
+    usb: 'USB-C 케이블로도 연결됩니다. Wi-Fi가 필요 없습니다.',
+    devicesLabel: '지원 기기',
+    devices: ['휴대폰', '태블릿 / iPad', '노트북', 'Raspberry Pi'],
+  },
+  diff: {
+    kicker: '무엇이 다른가',
+    title: '멈추면 선명하게. 움직이면 부드럽게.',
+    lead: '글자는 정확하게, 영상은 움직이는 곳에만.',
+    demo: {
+      label: '타일 다이어그램: 창이 움직이면 지나가는 타일이 영상이 되고, 멈추면 다시 정확한 화면이 됩니다.',
+      hint: '창을 드래그하거나 화살표 키를 사용하세요. 4분의 1 속도로 보여 줍니다.',
+      moving: '이동 중 · 영상',
+      still: '정지 · 정확',
+      videoTiles: '개 타일이 영상',
+      pause: '일시정지',
+      play: '애니메이션',
+    },
+    kinds: [
+      { name: '정확', desc: '무손실 글자. 멈춘 화면은 아무것도 보내지 않습니다.' },
+      { name: '영상', desc: '움직이는 곳에만, GPU로.' },
+      { name: '복사', desc: '옮겨진 내용은 기기에서 복사합니다.' },
+    ],
+  },
+  features: {
+    kicker: '기능',
+    title: '모니터가 하는 모든 것.',
+    items: [
+      { title: '소리', desc: 'PC의 소리를 기기에서 재생합니다.' },
+      { title: 'Windows와 Linux', desc: 'Windows 10과 11, GNOME, KDE Plasma, Sway, Hyprland, Raspberry Pi OS.' },
+      { title: '여러 화면', desc: '여러 기기를 동시에.' },
+      { title: '터치', desc: '기기에서 탭하고 입력하세요.' },
+    ],
+  },
+  security: {
+    kicker: '보안',
+    items: [
+      { title: '양자 내성 암호', desc: 'ML-KEM-768 + X25519' },
+      { title: '로컬 네트워크 전용', desc: '계정도 클라우드도 없음' },
+      { title: '오픈 소스', desc: 'AGPL-3.0' },
+    ],
+    report: '보안 문제를 발견하셨나요? 비공개로 알려 주세요.',
+  },
+  download: {
+    kicker: '다운로드',
+    title: 'Vitral 다운로드.',
+    dim: '무료입니다.',
+    preview: '미리 보기',
+    soon: '곧 출시',
+    windows: { name: 'Windows', detail: 'Windows 10과 11 · x86-64', button: 'Windows용 다운로드' },
+    linux: { name: 'Linux', detail: 'GNOME, KDE Plasma, Sway, Hyprland · x86-64', button: 'Linux용 다운로드' },
+    pi: { name: 'Raspberry Pi', tag: '가이드', detail: 'Pi 4와 5 · Raspberry Pi OS', button: '가이드 보기' },
+    open: { title: '이 기기에서 열기', desc: '이 기기를 화면으로 쓰시나요? 여기서 시작하세요.', button: '열기' },
+    install: {
+      title: '명령 하나로 설치',
+      windows: 'Windows · PowerShell에서',
+      linux: 'Linux · 터미널에서',
+      note: '현재 사용자에게만 설치하며 관리자 권한이 필요 없습니다. SHA-256을 확인한 뒤 Vitral을 엽니다.',
+      script: '스크립트 읽기',
+      copy: '복사',
+      copied: '복사됨',
+    },
+    guide: {
+      title: '단계별 안내.',
+      dim: 'Windows, .zip으로.',
+      steps: [
+        '이 페이지에서 Windows용 Vitral을 다운로드합니다.',
+        '파일을 폴더에 압축 해제합니다(예: 문서). .zip 안에서 바로 프로그램을 열지 마세요.',
+        'vitral.exe를 엽니다. 파란 화면에 “Windows의 PC 보호”가 표시되면 “추가 정보”를 누른 다음 “실행”을 누릅니다.',
+        'Vitral에서 화면 공유 방식을 고르고 휴대폰이나 태블릿으로 QR 코드를 스캔합니다.',
+      ],
+      whyTitle: 'Windows가 경고하는 이유',
+      why: '이 베타는 아직 서명되지 않아 Windows가 게시자를 알지 못합니다. 코드는 공개되어 있고 모든 다운로드는 검증할 수 있습니다. vitral.sh나 GitHub에서 받은 경우에만 계속하세요.',
+      mock: {
+        title: 'Windows의 PC 보호',
+        more: '추가 정보',
+        run: '실행',
+        dont: '실행 안 함',
+        alt: '파란 Windows 화면 그림: 먼저 “추가 정보”, 그다음 “실행”.',
+      },
+    },
+    verify: {
+      title: '다운로드 검증',
+      sha: 'SHA-256을 공개된 목록과 비교하세요:',
+      attest: 'GitHub가 이 코드로 빌드했는지 확인하세요:',
+    },
+  },
+  faq: {
+    kicker: '질문',
+    title: '자주 묻는 질문.',
+    items: [
+      { q: '태블릿이나 핸드폰을 보조모니터로 쓸 수 있나요?', a: '네. Vitral은 태블릿, 핸드폰, 아이패드, 노트북을 Windows나 Linux PC의 보조모니터로 만듭니다. 기기로 Vitral이 보여 주는 QR 코드를 스캔하면 확장 또는 미러링 화면이 하나 더 생깁니다.' },
+      { q: '핸드폰이나 태블릿에 무엇을 설치해야 하나요?', a: '아니요. Vitral은 컴퓨터에서만 실행됩니다. 핸드폰이나 태블릿은 QR 코드를 스캔하면 브라우저에서 페이지를 엽니다.' },
+      { q: 'Vitral은 어떤 컴퓨터에서 작동하나요?', a: 'Vitral은 Windows 10과 11, 그리고 GNOME, KDE Plasma, Sway, Hyprland 또는 Raspberry Pi OS를 쓰는 Linux에서 작동합니다. Mac은 브라우저에서 화면이 될 수 있지만 자신의 화면을 공유할 수는 없습니다.' },
+      { q: 'Linux에서 태블릿을 보조모니터로 쓸 수 있나요?', a: '네. GNOME, KDE Plasma, Sway, Hyprland에서 Vitral은 태블릿이나 핸드폰을 Linux 데스크톱의 모니터로 하나 더 추가하며, 창을 다른 모니터처럼 옮길 수 있습니다.' },
+      { q: 'Vitral은 선 없이 Wi-Fi로 작동하나요?', a: '네. Vitral은 로컬 Wi-Fi 네트워크에서 선 없이 작동합니다. USB-C 케이블은 선택 사항으로, 더 안정적으로 연결되고 Wi-Fi가 필요 없습니다.' },
+      { q: '화면을 몇 개까지 추가할 수 있나요?', a: 'Vitral에서는 여러 기기를 동시에 화면으로 쓸 수 있으며, 각각 독립된 모니터가 됩니다. 몇 대까지 부드럽게 동작하는지는 컴퓨터와 Wi-Fi에 따라 다릅니다.' },
+      { q: '제 화면이 서버를 거치나요?', a: '아니요. Vitral은 화면을 종단 간 암호화하여 로컬 네트워크나 USB 케이블로 컴퓨터에서 기기로 직접 보냅니다. 계정도 클라우드도 없습니다.' },
+      { q: 'Vitral은 무료인가요?', a: '네. Vitral은 AGPL-3.0 라이선스의 무료 오픈소스 소프트웨어입니다. 상용 라이선스는 hola@mirrolabs.com으로 문의하세요.' },
+    ],
+    sources: '이 수치는 저장소에서 측정했습니다:',
+  },
+  support: {
+    title: 'Vitral 후원하기',
+    text: 'Vitral은 무료 오픈소스입니다. 도움이 되었다면 계속 성장할 수 있도록 커피 한 잔 사 주세요.',
+    external: '외부 페이지가 열립니다',
+  },
+  contact: {
+    sub: '협업 및 라이선스',
+    by: '만든 곳',
+    donate: '커피 한 잔 사 주기',
+  },
+  footer: {
+    rights: 'Vitral은 오픈 소스 프로젝트입니다.',
+    made: '콜롬비아에서 제작',
+  },
+};
+
+export default ko;

@@ -1,0 +1,163 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+import Logo from './Logo.astro';
+import Contact from './Contact.astro';
+import Licensing from './Licensing.astro';
+import { copy } from '../data/i18n';
+import { developers } from '../data/i18n/developers';
+import { guides } from '../data/i18n/guides';
+import { GUIDES, guidePath } from '../data/guides';
+import { LANGS, LANG_NAMES, HREFLANG, pathFor, MIRROLABS_URL, LINKEDIN_URL, FOUNDER, type Lang } from '../data/site';
+interface Props {
+  lang: Lang;
+  /** This page in every language, for the language list. */
+  paths: Record<Lang, string>;
+  /** True on a home page; elsewhere the section links lead to the home page's. */
+  home: boolean;
+}
+const { lang, paths, home } = Astro.props;
+const t = copy[lang];
+const g = guides[lang];
+const at = home ? '' : pathFor(lang);
+const year = new Date().getFullYear();
+const nav = [
+  [`${at}#how`, t.nav.how],
+  [`${at}#difference`, t.nav.difference],
+  [`${at}#features`, t.nav.features],
+  [`${at}#security`, t.nav.security],
+  [`${at}#download`, t.nav.download],
+  [`${at}#faq`, t.nav.faq],
+  [`${at}#developers`, developers[lang].dev.kicker],
+];
+---
+<footer class="footer">
+  <div class="wrap">
+    <Contact lang={lang} />
+    <Licensing lang={lang} />
+    <div class="cols">
+      <div class="col brand">
+        <Logo size={22} />
+        <p>{t.footer.rights}</p>
+        <a href={LINKEDIN_URL} target="_blank" rel="noopener">{FOUNDER} · LinkedIn</a>
+      </div>
+      <div class="col">
+        <span class="h">Vitral</span>
+        {nav.map(([href, label]) => <a href={href}>{label}</a>)}
+      </div>
+      <nav class="col" aria-label={g.kicker}>
+        <span class="h">{g.kicker}</span>
+        {GUIDES.map((id) => <a href={guidePath(lang, id)}>{g[id].h1}</a>)}
+      </nav>
+      <div class="col langs">
+        <span class="h">{t.nav.language}</span>
+        <div class="lang-list">
+          {LANGS.map((l) => <a href={paths[l]} hreflang={HREFLANG[l]} lang={HREFLANG[l]} data-lang={l} aria-current={l === lang ? 'true' : undefined}>{LANG_NAMES[l]}</a>)}
+        </div>
+      </div>
+    </div>
+    <div class="base">
+      <span>© {year} <a href={MIRROLABS_URL} target="_blank" rel="noopener">Mirrolabs</a></span>
+      <span>{t.footer.made}</span>
+    </div>
+  </div>
+</footer>
+<style>
+  .footer {
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: 3fr 2fr 3fr 4fr;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 48px var(--pad);
+    border-right: 1px solid var(--line);
+    min-width: 0;
+  }
+  .col:last-child {
+    border-right: 0;
+  }
+  .col a {
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  .col a:hover,
+  .col a[aria-current] {
+    color: var(--fg-strong);
+  }
+  .h {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--subtle);
+    margin-bottom: 6px;
+  }
+  /* Eighteen languages, each named in itself, in as many columns as fit. */
+  .lang-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+    gap: 10px 16px;
+  }
+  .lang-list a {
+    font-family: var(--sans);
+  }
+  .brand p {
+    color: var(--muted);
+    margin-top: 12px;
+    max-width: 28ch;
+  }
+  .brand a {
+    margin-top: 2px;
+  }
+  .base {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 20px var(--pad) calc(20px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--subtle);
+  }
+  .base a:hover {
+    color: var(--fg-strong);
+  }
+  @media (max-width: 860px) {
+    .cols {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .langs {
+      grid-column: 1 / -1;
+      border-right: 0;
+      border-top: 1px solid var(--line);
+    }
+    .brand {
+      grid-column: 1 / -1;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+  }
+  @media (max-width: 640px) {
+    .cols {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .col {
+      border-right: 0;
+    }
+    .col + .col {
+      border-top: 1px solid var(--line);
+    }
+  }
+  @media (max-width: 520px) {
+    .col {
+      padding-top: 32px;
+      padding-bottom: 32px;
+    }
+  }
+</style>

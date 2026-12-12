@@ -1,0 +1,100 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+/* The hero: one headline, one line, two actions, and the live scene. */
+import HeroScene from './HeroScene.astro';
+import PixelIcon from './PixelIcon.astro';
+import { copy } from '../data/i18n';
+import { RECEIVER_PATH, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const h = copy[lang].hero;
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-title" class="hero-title">{h.title}</h1>
+        <p class="hero-sub">{h.sub}</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary btn-lg" href="#download">
+            <PixelIcon name="download" size={16} /> {h.ctaDownload}
+          </a>
+          <a class="btn btn-lg btn-signal" href={RECEIVER_PATH}>
+            {h.ctaOpen} <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <HeroScene lang={lang} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+  .hero-copy {
+    padding: 76px var(--pad);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .hero-title {
+    font-size: clamp(44px, 5.2vw, 72px);
+    line-height: 0.98;
+    letter-spacing: -0.055em;
+  }
+  .hero-sub {
+    margin-top: 22px;
+    color: var(--muted);
+    font-size: clamp(18px, 1.55vw, 20px);
+    line-height: 1.48;
+    max-width: 36ch;
+  }
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .hero-visual {
+    border-left: 1px solid var(--line);
+    padding: 40px var(--pad) 28px;
+    display: flex;
+    align-items: center;
+    background: radial-gradient(ellipse at 55% 40%, rgba(94, 162, 255, 0.09), transparent 62%);
+  }
+  .hero-visual > :global(*) {
+    width: 100%;
+  }
+  @media (max-width: 1040px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hero-copy {
+      padding-top: 56px;
+      padding-bottom: 40px;
+    }
+    .hero-visual {
+      border-left: 0;
+      border-top: 1px solid var(--line);
+      padding-top: 28px;
+    }
+  }
+  @media (max-width: 560px) {
+    .hero-ctas {
+      flex-direction: column;
+      align-self: stretch;
+    }
+    .hero-ctas .btn {
+      justify-content: center;
+    }
+  }
+</style>

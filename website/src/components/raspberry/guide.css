@@ -1,0 +1,407 @@
+/* SPDX-License-Identifier: CC-BY-4.0 */
+/*
+ * The Raspberry Pi guide: its pencil drawings (Scene.astro), drawn live where
+ * motion is welcome, and the guide printed as a dark, branded booklet.
+ */
+
+/* Pencil strokes, in the brand's blue on black, white for highlights; a
+   fine grain (#pi-pencil, RaspberryGuide.astro) roughens their edges. */
+.pi-defs {
+  position: absolute;
+}
+.ink {
+  overflow: visible;
+}
+.ink .pen {
+  filter: url(#pi-pencil);
+}
+.step-ink .pen {
+  filter: url(#pi-pencil-s);
+}
+.ink path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ink .k {
+  stroke: var(--signal);
+  stroke-width: 1.5;
+}
+.ink .g {
+  stroke: #a9cbff;
+  stroke-width: 0.7;
+  opacity: 0.55;
+}
+.ink .w {
+  stroke: #fff;
+  stroke-width: 1.3;
+}
+.ink .h {
+  stroke: var(--signal);
+  stroke-width: 0.55;
+  opacity: 0.55;
+}
+.ink .d {
+  stroke: #86b4f5;
+  stroke-width: 0.9;
+  opacity: 0.75;
+}
+.ink .f {
+  stroke: #fff;
+  stroke-width: 1.8;
+  stroke-dasharray: 0.01 0.04;
+  opacity: 0.85;
+}
+.ink .glow {
+  fill: rgba(94, 162, 255, 0.13);
+}
+.ink text {
+  font-family: var(--mono);
+  letter-spacing: 0.04em;
+}
+.ink .lbl {
+  fill: var(--muted);
+}
+.ink .lbl.dim {
+  fill: var(--subtle);
+}
+.ink .code {
+  fill: #cfe2ff;
+}
+.ink .big {
+  fill: #fff;
+  font-weight: 500;
+}
+.ink .blk {
+  fill: var(--signal);
+}
+.ink .blk.w {
+  fill: #fff;
+}
+.ink .led {
+  fill: var(--ok);
+}
+.ink .tap {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.ink .caret {
+  fill: #fff;
+}
+.ink .scan {
+  stroke: #fff;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+/* Live drawing: the page sets .pi-anim on <html> unless motion is reduced,
+   and .on on each drawing once it is in view. */
+.pi-anim .draw path:not(.f) {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+}
+.pi-anim .draw :is(.fade, .f, .scan, .led, .caret) {
+  opacity: 0;
+}
+.pi-anim .draw.on path:not(.f) {
+  animation: pi-draw var(--u) cubic-bezier(0.45, 0.05, 0.35, 1) var(--t) forwards;
+}
+.pi-anim .draw.on .fade {
+  animation: pi-fade 0.45s ease var(--t) forwards;
+}
+.pi-anim .draw.on .glow {
+  animation: pi-light 1.1s ease var(--t) forwards;
+}
+.pi-anim .draw.on .f {
+  animation: pi-flow 1.6s linear var(--t) infinite;
+}
+.pi-anim .draw.on :is(.led, .caret) {
+  animation: pi-blink 1.1s steps(2, jump-none) var(--t) infinite;
+}
+.pi-anim .draw.on .tap {
+  animation: pi-tap 2.6s ease-out var(--t) infinite;
+}
+.pi-anim .draw.on .scan {
+  animation: pi-scan 1.8s ease-in-out var(--t) infinite alternate;
+}
+@keyframes pi-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes pi-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pi-light {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+    fill: rgba(94, 162, 255, 0.5);
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes pi-flow {
+  from {
+    opacity: 0.85;
+    stroke-dashoffset: 0;
+  }
+  to {
+    opacity: 0.85;
+    stroke-dashoffset: -0.05;
+  }
+}
+@keyframes pi-blink {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.15;
+  }
+}
+@keyframes pi-tap {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.2);
+  }
+  55%,
+  100% {
+    opacity: 0;
+    transform: scale(1.2);
+  }
+}
+@keyframes pi-scan {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(var(--h));
+  }
+}
+
+/* Inline code in the guide's text. */
+.pi-guide :not(pre) > code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg-raised);
+  color: var(--fg-strong);
+  overflow-wrap: anywhere;
+}
+/* The parts of a way (ScreenPath.astro, PhonePath.astro). */
+.pi-sub {
+  padding: 52px var(--pad) 16px;
+}
+.pi-path .need {
+  margin-top: 4px;
+}
+.pi-path .trouble {
+  padding-top: 52px;
+}
+.pi-cells {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.pi-cells.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.pi-cells > li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 24px var(--pad) 26px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 14.5px;
+  color: var(--muted);
+  break-inside: avoid;
+}
+.pi-cells > li:last-child {
+  border-right: 0;
+}
+.pi-cells strong {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+.pi-ic {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  color: var(--signal);
+}
+.pi-note {
+  display: flex;
+  gap: 16px;
+  padding: 26px var(--pad) 28px;
+  border-bottom: 1px solid var(--line);
+  break-inside: avoid;
+}
+.pi-note:first-of-type,
+.pi-cells + .pi-note {
+  border-top: 0;
+}
+.pi-note > div {
+  min-width: 0;
+  flex: 1;
+}
+.pi-note h4 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--fg-strong);
+}
+.pi-note p {
+  margin-top: 6px;
+  max-width: 76ch;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+.pi-status {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 0;
+  padding: 16px var(--pad);
+  border-bottom: 1px solid var(--line);
+  background: var(--signal-soft);
+  font-size: 13.5px;
+  color: #cfe2ff;
+}
+.pi-status svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--signal);
+}
+@media (max-width: 980px) {
+  .pi-cells.four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pi-cells.four > li:nth-child(2n) {
+    border-right: 0;
+  }
+}
+@media (max-width: 760px) {
+  .pi-cells,
+  .pi-cells.four {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pi-cells > li {
+    border-right: 0;
+  }
+}
+
+/* Rounded buttons, as the brand's. */
+.pi-guide .btn {
+  border-radius: 999px;
+}
+
+/* Printed (or saved as PDF): the same dark guide, both ways one after the
+   other, the drawings finished, commands wrapped, no menus or buttons. */
+@page {
+  size: A4;
+  margin: 14mm 12mm;
+  background: #000;
+}
+@media print {
+  html,
+  body {
+    background: #000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .pi-noprint,
+  .skip {
+    display: none !important;
+  }
+  .pi-printonly {
+    display: block !important;
+  }
+  .pi-guide [role='tabpanel'] {
+    display: block !important;
+    break-before: page;
+  }
+  .pi-guide .sh {
+    padding-top: 0;
+  }
+  .pi-sub,
+  .pi-path .trouble {
+    padding-top: 26px;
+    break-after: avoid;
+  }
+  .pi-guide h3,
+  .pi-guide h4 {
+    break-after: avoid;
+  }
+  .pi-anim .draw path:not(.f),
+  .pi-anim .draw :is(.fade, .f, .scan, .led, .caret) {
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+    animation: none !important;
+  }
+  .pi-anim .draw .g {
+    opacity: 0.5 !important;
+  }
+  .pi-anim .draw .h {
+    opacity: 0.55 !important;
+  }
+  .pi-anim .draw .d {
+    opacity: 0.75 !important;
+  }
+  .ink .tap {
+    display: none;
+  }
+  .ink .pen,
+  .step-ink .pen {
+    filter: none;
+  }
+  .ink .glow {
+    animation: none !important;
+  }
+  .pi-guide pre,
+  .pi-guide pre code {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere;
+    overflow: visible !important;
+  }
+  .pi-guide .wrap {
+    max-width: none;
+    border-left: 0;
+    border-right: 0;
+  }
+  .pi-guide .section > .wrap::before,
+  .pi-guide .section > .wrap::after {
+    display: none;
+  }
+  .will-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

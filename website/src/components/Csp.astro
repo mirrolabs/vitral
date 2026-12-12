@@ -1,0 +1,32 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+/*
+ * The page's Content-Security-Policy, as a <meta> element: GitHub Pages sets no
+ * response headers.
+ *
+ * The site shares its origin with the browser receiver (/receiver/), which keeps
+ * its pairing keys in the browser's storage, so only the site's own code may run:
+ *
+ * 1. Scripts come from the site itself. An inline script runs only if its
+ *    SHA-256 is listed: scripts/csp.mjs adds the hashes of each page's inline
+ *    scripts to `script-src` once the page is built, and fails the build if
+ *    this element is missing or comes after a script.
+ * 2. Styles may be inline. The pages set custom properties in thousands of
+ *    style attributes and Astro inlines their stylesheets; with every fetch
+ *    limited to the site itself, a style cannot send anything elsewhere.
+ * 3. No plugins, no <base> to another origin, no form submission.
+ *
+ * A <meta> policy applies only to what follows it: this element comes first in
+ * <head>, right after the charset. The development server injects its own
+ * scripts and styles, so the policy is left out there.
+ */
+const POLICY = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'none'",
+].join('; ');
+---
+{import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={POLICY} />}

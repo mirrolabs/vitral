@@ -1,0 +1,52 @@
+name: Website
+
+# Started by hand only.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - run: npm ci
+      - run: npx astro check
+      - run: npm run build
+
+  # The installers served at vitral.sh/install.sh and /install.ps1
+  # (website/public): linted, then run against a release served on the runner.
+  # shellcheck, pwsh and PSScriptAnalyzer come with GitHub's Ubuntu runners.
+  installers:
+    name: Installers
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Lint install.sh
+        run: shellcheck website/public/install.sh scripts/installers-test.sh
+      - name: Lint install.ps1
+        shell: pwsh
+        run: |
+          if (-not (Get-Module -ListAvailable PSScriptAnalyzer)) {
+            Install-Module PSScriptAnalyzer -Scope CurrentUser -Force
+          }
+          # Write-Host is how the installer talks to the person running it;
+          # its helpers are not cmdlets (no -WhatIf); -Uninstall is read in
+          # the script block, which the rule does not see.
+          $found = Invoke-ScriptAnalyzer -Path website/public/install.ps1 -Severity Warning, Error `
+            -ExcludeRule PSAvoidUsingWriteHost, PSUseShouldProcessForStateChangingFunctions, PSReviewUnusedParameter
+          $found | Format-Table -AutoSize RuleName, Line, Message | Out-String -Width 200 | Write-Host
+          if ($found) { exit 1 }
+      - name: Test the installers
+        run: scripts/installers-test.sh

@@ -1,0 +1,142 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+/*
+ * The Raspberry Pi guide, a page of its own in every language
+ * (pages/raspberry-pi.astro, pages/[lang]/raspberry-pi.astro): its head and
+ * search data (HowTo for each way, FAQPage for the common problems), the two
+ * ways as tabs, the PDF, and the script for tabs, drawings, copy and print.
+ */
+import '../../styles/global.css';
+import '../../styles/languages.css';
+import './guide.css';
+import Csp from '../Csp.astro';
+import Fonts from '../Fonts.astro';
+import GuideNav from './GuideNav.astro';
+import PiHero from './PiHero.astro';
+import GuideTabs from './GuideTabs.astro';
+import ScreenPath from './ScreenPath.astro';
+import PhonePath from './PhonePath.astro';
+import GuidePdf from './GuidePdf.astro';
+import GuideFooter from './GuideFooter.astro';
+import { raspberry } from '../../data/raspberry';
+import { CMD, SCREEN, PHONE, type StepPlan } from '../../data/raspberry/guide';
+import { PI_GUIDE_URLS } from '../../data/raspberry/paths';
+import { copy } from '../../data/i18n';
+import { ogImageUrl, pageNodes } from '../../data/schema';
+import type { Item, Qa } from '../../data/raspberry/types';
+import { LANGS, HREFLANG, OG_LOCALE, X_DEFAULT_LANG, SEARCH_VERIFICATION, urlFor, type Lang } from '../../data/site';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = raspberry[lang];
+const canonical = PI_GUIDE_URLS[lang];
+const ogImage = ogImageUrl(lang);
+const imageAlt = copy[lang].meta.imageAlt;
+/* The search engines' verification codes that are set (data/site.ts). */
+const verification = Object.entries(SEARCH_VERIFICATION).filter(([, code]) => code !== '');
+const plain = (s: string) => s.replaceAll('`', '');
+
+const howTo = (id: string, p: { title: string; lead: string; need: readonly Item[]; steps: readonly Item[] }, plan: readonly StepPlan[]) => ({
+  '@type': 'HowTo',
+  '@id': `${canonical}#${id}`,
+  name: p.title,
+  description: plain(p.lead),
+  inLanguage: HREFLANG[lang],
+  supply: p.need.map((n) => ({ '@type': 'HowToSupply', name: n.title })),
+  step: p.steps.map((s, i) => ({
+    '@type': 'HowToStep',
+    position: i + 1,
+    name: s.title,
+    text: [plain(s.desc), ...plan[i].cmds.map((c) => CMD[c])].join('\n'),
+    url: `${canonical}#${id}-step-${i + 1}`,
+  })),
+});
+const faq = (items: readonly Qa[]) => items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a) } }));
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    ...pageNodes(lang, { url: canonical, name: t.meta.title, description: t.meta.description }),
+    howTo('screen', t.screen, SCREEN.steps),
+    howTo('phone', t.phone, PHONE.steps),
+    { '@type': 'FAQPage', '@id': `${canonical}#faq`, inLanguage: HREFLANG[lang], mainEntity: [...faq(t.screen.trouble), ...faq(t.phone.trouble)] },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Vitral', item: urlFor(lang) },
+        { '@type': 'ListItem', position: 2, name: t.footer.crumb, item: canonical },
+      ],
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang={HREFLANG[lang]} dir="ltr" style="background:#000;color-scheme:dark">
+  <head>
+    <meta charset="utf-8" />
+    <Csp />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#000000" />
+    <style is:inline>html,body{background:#000;color:#fff;margin:0}</style>
+    <script is:inline>
+      // Drawings draw themselves only where motion is welcome (guide.css).
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('pi-anim');
+    </script>
+    <Fonts />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    {verification.map(([name, code]) => <meta name={name} content={code} />)}
+    <link rel="canonical" href={canonical} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={HREFLANG[l]} href={PI_GUIDE_URLS[l]} />)}
+    <link rel="alternate" hreflang="x-default" href={PI_GUIDE_URLS[X_DEFAULT_LANG]} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" sizes="512x512" href="/brand/vitral-mark-512.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Vitral" />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:locale" content={OG_LOCALE[lang]} />
+    {LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={OG_LOCALE[l]} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={t.meta.title} />
+    <meta name="twitter:description" content={t.meta.description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body class="pi-guide">
+    <a class="skip" href="#main">{t.nav.skip}</a>
+    <svg class="pi-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <filter id="pi-pencil" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="grain" />
+        <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.7" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="pi-pencil-s" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="5" result="grain" />
+        <feDisplacementMap in="SourceGraphic" in2="grain" scale="1" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+    <GuideNav lang={lang} />
+    <main id="main">
+      <PiHero lang={lang} />
+      <GuideTabs lang={lang} />
+      <ScreenPath lang={lang} />
+      <PhonePath lang={lang} />
+      <GuidePdf lang={lang} />
+    </main>
+    <GuideFooter lang={lang} />
+    <p class="sr-only" aria-live="polite" data-copy-status></p>
+    <script>
+      import { startGuide } from './guide-page';
+      startGuide();
+    </script>
+  </body>
+</html>

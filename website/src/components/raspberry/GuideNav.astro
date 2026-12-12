@@ -1,0 +1,151 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+/* The guide's bar: back to the site, the two ways, the guide in another
+   language, and its PDF. */
+import Logo from '../Logo.astro';
+import GuideIcon from './GuideIcon.astro';
+import { raspberry } from '../../data/raspberry';
+import { piGuidePath } from '../../data/raspberry/paths';
+import { LANGS, LANG_NAMES, HREFLANG, LANG_STORAGE_KEY, pathFor, type Lang } from '../../data/site';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = raspberry[lang];
+---
+<header class="bar pi-noprint">
+  <div class="wrap in">
+    <a href={pathFor(lang)} class="brand" aria-label="Vitral"><Logo size={22} /></a>
+    <nav class="links" aria-label={t.footer.crumb}>
+      <a href="#screen" data-tab-link="screen">{t.nav.screen}</a>
+      <a href="#phone" data-tab-link="phone">{t.nav.phone}</a>
+    </nav>
+    <div class="acts">
+      <details class="lang">
+        <summary aria-label={`${t.nav.language}: ${LANG_NAMES[lang]}`}><span class="num">{lang.toUpperCase()}</span></summary>
+        <ul data-storage-key={LANG_STORAGE_KEY}>
+          {LANGS.map((l) => (
+            <li><a href={piGuidePath(l)} hreflang={HREFLANG[l]} lang={HREFLANG[l]} data-lang={l} aria-current={l === lang ? 'true' : undefined}>{LANG_NAMES[l]}</a></li>
+          ))}
+        </ul>
+      </details>
+      <a class="btn btn-primary pdf" href="#pdf"><GuideIcon name="download" size={13} /> {t.nav.pdf}</a>
+    </div>
+  </div>
+</header>
+<style>
+  .bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: saturate(150%) blur(12px);
+    -webkit-backdrop-filter: saturate(150%) blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .in {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 20px;
+    height: 64px;
+    padding: 0 var(--pad);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    height: 34px;
+    justify-self: start;
+  }
+  .links {
+    display: flex;
+    gap: 28px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .links a:hover {
+    color: var(--fg-strong);
+  }
+  .acts {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-self: end;
+  }
+  .pdf {
+    height: 34px;
+    padding: 0 14px;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .lang {
+    position: relative;
+  }
+  .lang summary {
+    display: grid;
+    place-items: center;
+    min-width: 40px;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 12px;
+    list-style: none;
+    cursor: pointer;
+  }
+  .lang summary::-webkit-details-marker {
+    display: none;
+  }
+  .lang[open] summary,
+  .lang summary:hover {
+    color: var(--fg-strong);
+    border-color: var(--line-strong);
+  }
+  .lang ul {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    width: min(340px, calc(100vw - 2 * var(--pad)));
+    max-height: calc(100dvh - 96px);
+    overflow-y: auto;
+    list-style: none;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    background: linear-gradient(var(--line), var(--line)) var(--bg-raised);
+  }
+  .lang li {
+    background: var(--bg-raised);
+  }
+  .lang li a {
+    display: block;
+    padding: 9px 12px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .lang li a:hover,
+  .lang li a[aria-current] {
+    color: var(--fg-strong);
+    background: var(--cell);
+  }
+  @media (max-width: 760px) {
+    .in {
+      display: flex;
+      justify-content: space-between;
+    }
+    .links {
+      display: none;
+    }
+    .lang {
+      position: static;
+    }
+    .lang ul {
+      right: var(--pad);
+      top: calc(100% - 6px);
+    }
+  }
+</style>

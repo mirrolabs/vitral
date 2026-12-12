@@ -1,0 +1,21 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+/* A steaming cup on the same 7×7 grid as the mark: 2 = accent, 1 = white. */
+interface Props { size?: number }
+const { size = 35 } = Astro.props;
+const CUP = ['0020200', '0202000', '0000000', '1111110', '1111101', '1111110', '0111100'];
+const cup = CUP.flatMap((row, y) =>
+  [...row].map((v, x) => ({ x, y, v: Number(v) })).filter((c) => c.v > 0),
+);
+---
+<svg class="cup" width={size} height={size} viewBox="0 0 70 70" aria-hidden="true" shape-rendering="crispEdges">
+  {cup.map((c) => (
+    <rect x={c.x * 10 + 1} y={c.y * 10 + 1} width="8" height="8"
+      fill={c.v === 2 ? 'var(--accent)' : 'var(--fg)'} />
+  ))}
+</svg>
+<style>
+  .cup {
+    flex: none;
+  }
+</style>

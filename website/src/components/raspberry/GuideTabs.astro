@@ -1,0 +1,137 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+/* The choice between the two ways. With script they are tabs, one way shown
+   at a time; without it, links to each way, both on the page. */
+import GuideIcon from './GuideIcon.astro';
+import { raspberry } from '../../data/raspberry';
+import type { Lang } from '../../data/site';
+interface Props {
+  lang: Lang;
+}
+const t = raspberry[Astro.props.lang];
+const tabs = [
+  { id: 'screen', key: 'A', icon: 'tv' as const, title: t.screen.tab, desc: t.screen.tabDesc },
+  { id: 'phone', key: 'B', icon: 'phone' as const, title: t.phone.tab, desc: t.phone.tabDesc },
+];
+---
+<section class="section pi-noprint" id="ways">
+  <div class="wrap">
+    <h2 class="sr-only" id="ways-title">{t.ui.choose}</h2>
+    <div class="tabs" role="tablist" aria-labelledby="ways-title" data-tabs>
+      {tabs.map((tab, i) => (
+        <a class="tab" role="tab" id={`tab-${tab.id}`} href={`#${tab.id}`} aria-controls={tab.id} aria-selected={i === 0 ? 'true' : 'false'} data-tab={tab.id}>
+          <span class="key num">{tab.key}</span>
+          <span class="ic"><GuideIcon name={tab.icon} size={22} /></span>
+          <span class="txt">
+            <strong>{tab.title}</strong>
+            <span>{tab.desc}</span>
+          </span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tab {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    gap: 6px 18px;
+    align-items: center;
+    padding: 28px var(--pad);
+    border-right: 1px solid var(--line);
+    color: var(--muted);
+    transition:
+      background 0.25s,
+      color 0.25s;
+  }
+  .tab:last-child {
+    border-right: 0;
+  }
+  .tab::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--signal);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .tab:hover {
+    background: var(--cell);
+    color: var(--fg);
+  }
+  .tab[aria-selected='true'] {
+    background: linear-gradient(180deg, transparent, var(--signal-soft));
+    color: var(--fg);
+  }
+  .tab[aria-selected='true']::after {
+    transform: scaleX(1);
+  }
+  .key {
+    grid-row: 1 / 3;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--fg-strong);
+  }
+  .tab[aria-selected='true'] .key {
+    background: var(--signal);
+    border-color: var(--signal);
+    color: #000;
+  }
+  .ic {
+    display: none;
+  }
+  .txt {
+    grid-row: 1 / 3;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .txt strong {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--fg-strong);
+  }
+  .txt span {
+    font-size: 14px;
+  }
+  .arrow {
+    grid-row: 1 / 3;
+    font-size: 18px;
+    color: var(--subtle);
+    transition: transform 0.2s;
+  }
+  .tab:hover .arrow {
+    transform: translateX(3px);
+  }
+  @media (max-width: 760px) {
+    .tabs {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .tab {
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+      padding: 20px var(--pad);
+    }
+    .txt strong {
+      font-size: 17px;
+    }
+  }
+</style>

@@ -1,0 +1,156 @@
+// SPDX-License-Identifier: CC-BY-4.0
+// The Raspberry Pi guide in Vietnamese (from ./en.ts).
+import type { RaspberryCopy } from './types';
+
+const vi: RaspberryCopy = {
+  meta: {
+    title: 'Raspberry Pi làm màn hình phụ hoặc TV box cho PC · Vitral',
+    description:
+      'Biến Raspberry Pi 4 hoặc 5 thành màn hình phụ hay TV box cho PC qua HDMI, hoặc hiển thị màn hình desktop của Raspberry Pi trên điện thoại.',
+  },
+  nav: { skip: 'Đến nội dung', home: 'Vitral', screen: 'Làm màn hình', phone: 'Trên điện thoại', language: 'Ngôn ngữ', pdf: 'PDF' },
+  hero: {
+    kicker: 'Hướng dẫn Raspberry Pi',
+    title: 'Raspberry Pi của bạn, hai cách dùng.',
+    dim: 'Màn hình cho PC, hoặc desktop của nó trên điện thoại.',
+    sub: 'Biến Raspberry Pi thành TV box hiển thị máy tính của bạn qua HDMI, hoặc mở desktop của chính Pi trên điện thoại hay máy tính bảng.',
+    ctaScreen: 'Dùng làm màn hình',
+    ctaPhone: 'Desktop của nó trên điện thoại',
+    replay: 'Vẽ lại',
+    facts: ['Raspberry Pi 4 và 5', 'Wi-Fi hoặc cáp mạng', 'Mã hóa, trong mạng của bạn'],
+    scene: {
+      label: 'Bản vẽ bút chì một máy tính bo mạch đơn. Một cáp HDMI nối từ nó tới TV, TV sáng lên với màn hình máy tính; sau đó, qua Wi-Fi, một điện thoại hiển thị desktop của bo mạch.',
+      board: 'Raspberry Pi',
+      tv: 'TV · màn hình PC của bạn',
+      phone: 'Điện thoại · desktop của Pi',
+    },
+  },
+  ui: {
+    choose: 'Chọn việc muốn làm',
+    need: 'Bạn cần gì',
+    steps: 'Từng bước',
+    step: 'Bước {n}',
+    tips: 'Nên biết',
+    works: 'Những gì hoạt động',
+    video: 'Video',
+    trouble: 'Nếu có trục trặc',
+    copy: 'Sao chép',
+    copied: 'Đã chép',
+  },
+  screen: {
+    tab: 'Dùng Raspberry Pi làm màn hình',
+    tabDesc: 'Một TV box: hiển thị màn hình máy tính của bạn trên TV qua HDMI.',
+    kicker: 'A · TV box',
+    title: 'Raspberry Pi làm màn hình.',
+    dim: 'Máy tính của bạn, trên TV.',
+    lead: 'Cắm vào TV hoặc màn hình qua HDMI, bo mạch hiển thị màn hình máy tính của bạn, mở rộng hoặc nhân bản, qua Wi-Fi hoặc cáp mạng. Máy tính coi nó là thêm một thiết bị, và không cần build gì trên bo mạch.',
+    need: [
+      { title: 'Raspberry Pi 4 hoặc 5', desc: 'Pi 3 dùng được cho chữ và cửa sổ; video mượt hơn trên Pi 4 trở lên.' },
+      { title: 'Bộ nguồn của nó', desc: 'Bộ nguồn thường dùng của bo mạch.' },
+      { title: 'Thẻ microSD', desc: 'Có Raspberry Pi OS (có desktop).' },
+      { title: 'Cáp HDMI và TV', desc: 'Hoặc màn hình: nó sẽ là màn hình hiển thị.' },
+      { title: 'Cùng một mạng', desc: 'Với máy tính của bạn, qua Wi-Fi hoặc cáp. Cáp cho độ trễ thấp nhất.' },
+    ],
+    steps: [
+      { title: 'Chuẩn bị thẻ microSD', desc: 'Ghi Raspberry Pi OS (có desktop) vào thẻ bằng công cụ ghi chính thức, rồi cắm thẻ vào bo mạch.' },
+      { title: 'Cắm HDMI và nguồn', desc: 'Nối bo mạch với TV bằng cáp HDMI, rồi cắm nguồn. Hoàn tất lần khởi động đầu: người dùng và Wi-Fi.' },
+      { title: 'Cài Chromium và curl', desc: 'Trong terminal trên bo mạch. Trên hệ thống cũ, trình duyệt tên là `chromium-browser`.' },
+      { title: 'Bắt đầu chia sẻ trên máy tính', desc: 'Trong Vitral, trên PC của bạn. Nó hiển thị địa chỉ trang mà nó phục vụ, ví dụ `http://192.168.1.10:7421`. Hãy đặt địa chỉ cố định cho máy tính trong router để bo mạch tìm thấy sau khi khởi động lại.' },
+      { title: 'Chạy script trên bo mạch', desc: 'Tải script từ trang này và chạy với địa chỉ máy tính của bạn. Từ đó, bo mạch mở trang ấy mỗi lần đăng nhập.' },
+      { title: 'Khởi động lại', desc: 'Tắt chế độ tự tắt màn hình, rồi khởi động lại (hoặc đăng xuất rồi đăng nhập lại). Bo mạch chờ máy tính của bạn, rồi mở trang của nó toàn màn hình.' },
+      { title: 'Ghép nối một lần', desc: 'Lần đầu, TV hiện một mã sáu chữ số: nhập nó trên máy tính. Bo mạch nhớ việc ghép nối và sau đó tự kết nối.' },
+    ],
+    tips: [
+      { title: 'Chuột và bàn phím', desc: 'Cắm vào bo mạch, chúng điều khiển máy tính của bạn, như từ bất kỳ thiết bị nào khác.' },
+      { title: 'Địa chỉ mới', desc: 'Chạy lại script với địa chỉ mới. Để gỡ bỏ tất cả: `bash raspberry-pi.sh --remove`.' },
+      { title: 'Luôn cùng phiên bản', desc: 'Bo mạch mở trang do máy tính phục vụ, nên cả hai luôn chạy cùng phiên bản Vitral.' },
+    ],
+    usb: {
+      title: 'Qua cáp USB',
+      desc: 'Pi 4 hoặc 5 nối với máy tính bằng cáp từ cổng USB-C sẽ có đường truyền riêng, nhanh và ổn định hơn Wi-Fi. Thiết lập bo mạch một lần làm thiết bị mạng USB, rồi đưa cho script địa chỉ trên cáp trước, địa chỉ trên mạng sau. Trang hiển thị “USB” khi đang dùng cáp.',
+    },
+    other: {
+      title: 'Bo mạch khác',
+      desc: 'Orange Pi, Banana Pi, Rock Pi hay bo mạch tương tự đều hoạt động như vậy, với bản cài có desktop (Debian, Ubuntu, Armbian hoặc của nhà sản xuất), HDMI và Chromium. Video chạy mượt trên bo mạch 64-bit bốn nhân nhanh, như Orange Pi 5; bo mạch nhỏ nhất hiển thị chữ và cửa sổ, nhưng video không mượt.',
+    },
+    trouble: [
+      { q: '“Chromium is not installed”', a: 'Cài bằng `sudo apt install chromium` (`chromium-browser` trên hệ thống cũ), rồi chạy lại script. Chromium bản snap cũng được.' },
+      { q: 'TV tối đen sau vài phút', a: 'Tắt chế độ tự tắt màn hình bằng `sudo raspi-config nonint do_blanking 1`, rồi khởi động lại.' },
+      { q: 'Sau khi khởi động lại, bo mạch không tìm thấy máy tính', a: 'Địa chỉ máy tính đã đổi. Đặt trước địa chỉ cố định cho nó trong router, hoặc chạy lại script với địa chỉ mới.' },
+      { q: 'Trang không bao giờ mở', a: 'Bo mạch chờ đến khi máy tính phản hồi, nên không bao giờ mở trang lỗi. Kiểm tra Vitral đang chia sẻ và cả hai cùng một mạng. Để bắt đầu mà không đăng nhập lại: `~/.local/bin/vitral-screen &`.' },
+      { q: 'Video bị giật', a: 'Pi 3 ổn cho chữ và cửa sổ; video mượt hơn trên Pi 4 trở lên. Cáp mạng cho độ trễ thấp nhất, còn cáp USB cho đường truyền riêng.' },
+      { q: 'Gỡ bỏ thế nào?', a: 'Chạy `bash raspberry-pi.sh --remove`. Dữ liệu ghép nối vẫn nằm trong `~/.config/vitral-screen` cho đến khi bạn xóa.' },
+    ],
+  },
+  phone: {
+    tab: 'Hiển thị desktop của nó trên điện thoại',
+    tabDesc: 'Desktop của chính Pi trên điện thoại hay máy tính bảng, bằng cảm ứng, chuột và bàn phím.',
+    kicker: 'B · Desktop của Pi',
+    title: 'Desktop của Raspberry Pi trên điện thoại.',
+    dim: 'Xem và điều khiển từ trình duyệt.',
+    lead: 'Điện thoại, máy tính bảng hay máy tính mở trang mà Pi phục vụ, hiển thị màn hình của Pi và điều khiển bằng ngón tay, chuột và bàn phím. Vitral chạy dưới quyền người dùng desktop: không cần root, không thay đổi hệ thống.',
+    need: [
+      { title: 'Raspberry Pi 4 hoặc 5', desc: 'Với Raspberry Pi OS (có desktop) trên labwc, mặc định từ tháng 10/2024.' },
+      { title: 'Bộ nguồn của nó', desc: 'Bộ nguồn thường dùng của bo mạch.' },
+      { title: 'Thẻ microSD', desc: 'Có Raspberry Pi OS (có desktop).' },
+      { title: 'Cùng một mạng', desc: 'Pi và điện thoại, qua Wi-Fi hoặc cáp.' },
+      { title: 'Điện thoại hoặc máy tính bảng', desc: 'Có trình duyệt. Máy tính cũng được.' },
+    ],
+    steps: [
+      { title: 'Kiểm tra desktop là labwc', desc: 'Đây là mặc định từ tháng 10/2024. Bản cài cũ dùng Wayfire hoặc X11 có thể chuyển trong `sudo raspi-config`: Advanced Options, Wayland, labwc.' },
+      { title: 'Cài công cụ build', desc: 'Các thư viện Vitral cần, rồi Rust. Nạp Rust trong cùng terminal, hoặc mở terminal mới.' },
+      { title: 'Lấy mã nguồn và build', desc: 'Lệnh này build `vitral-display` cho bộ xử lý của Pi (`aarch64`). Sẽ mất một lúc.' },
+      { title: 'Build bộ thu web', desc: 'Trang mà điện thoại mở. Nó giống nhau với mọi bộ xử lý: bạn cũng có thể build trên máy khác rồi chép `crates/vitral-web/dist` vào thư mục tên `web` cạnh chương trình.' },
+      { title: 'Bắt đầu chia sẻ', desc: 'Từ terminal trên desktop của Pi, trong thư mục `vitral`. Nhật ký cho biết nó tìm thấy gì: `recording HDMI-A-1 of labwc`.' },
+      { title: 'Mở trên điện thoại', desc: 'Quét mã QR mà terminal hiển thị, hoặc mở `http://<địa chỉ của Pi>:7421`. Lệnh này cho biết địa chỉ của Pi.' },
+      { title: 'Ghép nối một lần', desc: 'Lần đầu, trang hiện mã ghép nối: nhập nó vào terminal của Pi.' },
+    ],
+    works: [
+      { title: 'Hình ảnh', desc: 'Được ghi đúng như labwc vẽ, kể cả con trỏ. Chỉ phần thay đổi được gửi, và trang hiển thị chính xác.' },
+      { title: 'Con trỏ và phím', desc: 'Chuột di chuyển, nhấp và cuộn; phím gõ theo bố cục bàn phím của chính Pi.' },
+      { title: 'Ngón tay', desc: 'Chạm và vuốt trở thành cú nhấp và con lăn của con trỏ.' },
+      { title: 'Nhiều thiết bị', desc: 'Tất cả cùng nhân bản một màn hình.' },
+    ],
+    monitor: {
+      title: 'Màn hình riêng cho điện thoại',
+      desc: 'labwc có thể thêm màn hình ảo qua các hành động gán vào phím. Gán chúng trong mục `<keyboard>` của `~/.config/labwc/rc.xml` (nếu chưa có, hãy chép `/etc/xdg/labwc/rc.xml` vào đó trước), rồi nạp lại cấu hình labwc. Thiết bị kết nối đầu tiên nhận một màn hình riêng, vừa kích thước của nó và nằm bên phải các màn hình khác; số còn lại nhân bản.',
+    },
+    video: [
+      { title: 'Raspberry Pi 4', desc: 'Mã hóa H.264 bằng phần cứng (`v4l2h264enc`), tới 1920 × 1080; trên màn hình lớn hơn, video được gửi không mất dữ liệu. Để kiểm tra:' },
+      { title: 'Raspberry Pi 5', desc: 'Không có bộ mã hóa video, nên video được gửi không mất dữ liệu. `--video software` để bộ xử lý mã hóa, dùng một nửa số nhân:' },
+      { title: 'Tất cả không mất dữ liệu', desc: 'Hình ảnh chính xác không cần bộ mã hóa và chạy ở mọi nơi. Để gửi mọi thứ không mất dữ liệu:' },
+    ],
+    status: 'Tình trạng: bản build đã được kiểm tra cho aarch64 và thử với labwc trên một máy tính thường, nhưng chưa chạy trên Pi thật.',
+    other: {
+      title: 'Bo mạch khác',
+      desc: '`vitral-display` ghi labwc, Sway và Hyprland, các desktop wlroots, theo cùng một cách: bo mạch khác chạy một trong số đó cũng dùng được như vậy, sau khi build Vitral trên đó.',
+    },
+    trouble: [
+      { q: 'Chạy qua SSH thì không tìm thấy desktop', a: 'Cung cấp phiên desktop cho nó: `XDG_RUNTIME_DIR=/run/user/$(id -u)` và `WAYLAND_DISPLAY=wayland-0`. Thêm `XDG_CURRENT_DESKTOP=labwc` để dùng cả phím của labwc.' },
+      { q: 'Pi của tôi dùng Wayfire hoặc X11', a: 'Chuyển sang labwc trong `sudo raspi-config`: Advanced Options, Wayland, labwc.' },
+      { q: 'Pi nối hai màn hình: màn hình nào được hiển thị?', a: 'Màn hình đầu tiên labwc liệt kê. Chọn màn hình khác bằng `--mirror --connector HDMI-A-2`.' },
+      { q: 'Điện thoại chỉ nhân bản màn hình của Pi', a: 'Đó là mặc định: labwc không cho chương trình thêm màn hình. Gán phím của nó (ở trên) để có màn hình riêng; nếu labwc không thêm gì, nhật ký sẽ nói lý do.' },
+      { q: 'Video tốn nhiều băng thông', a: 'Không có bộ mã hóa video thì video được gửi không mất dữ liệu. Trên Pi 4 hãy xem `--list-video-encoders`; trên Pi 5 thử `--video software`.' },
+      { q: 'Cửa sổ bị kéo đi theo chậm', a: 'labwc không cho chương trình khác biết cửa sổ của nó ở đâu, nên cửa sổ bị kéo được gửi lại thay vì được sao chép trên thiết bị.' },
+    ],
+  },
+  pdf: {
+    kicker: 'PDF',
+    title: 'Mang hướng dẫn theo bên mình.',
+    dim: 'Bản in hoặc ngoại tuyến.',
+    lead: 'Cả hai cách, mọi lệnh và cách xử lý sự cố thường gặp, dàn trang sẵn để in.',
+    download: 'Tải PDF',
+    print: 'Lưu dưới dạng PDF',
+    hint: 'Trong cửa sổ in, chọn “Lưu dưới dạng PDF”.',
+    english: 'PDF tiếng Anh',
+  },
+  footer: {
+    about: 'Vitral là một dự án mã nguồn mở.',
+    home: 'Trang chủ',
+    download: 'Tải Vitral',
+    made: 'Sản xuất tại Colombia',
+    crumb: 'Hướng dẫn Raspberry Pi',
+  },
+};
+
+export default vi;

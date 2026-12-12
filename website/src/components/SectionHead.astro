@@ -1,0 +1,20 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+interface Props {
+  index: number;
+  label: string;
+  title: string;
+  dim?: string;
+  lead?: string;
+}
+const { index, label, title, dim, lead } = Astro.props;
+const clean = label.replace(/\//g, '').trim();
+const text = clean.charAt(0).toUpperCase() + clean.slice(1);
+---
+<header class="sh" data-reveal>
+  <div>
+    <span class="label"><span class="idx num">{String(index).padStart(2, '0')}</span>{text}</span>
+    <h2 class="h2">{title}{dim && <> <span class="dim">{dim}</span></>}</h2>
+  </div>
+  {lead && <p class="lead">{lead}</p>}
+</header>

@@ -1,0 +1,92 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!--
+  A clock for measuring latency glass to glass (docs/benchmarks.md): open it
+  on the sender's screen, show that screen on a receiver, put the two side by
+  side and photograph both. The difference between the two readings is how
+  late the receiver shows the picture. Self-contained: it loads nothing.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitral latency clock</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: hidden; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center;
+         font: 16px system-ui, sans-serif; gap: 24px; }
+  canvas { width: min(92vw, 1400px); }
+  p { margin: 0; opacity: .7; text-align: center; }
+</style>
+</head>
+<body>
+<canvas id="clock" width="1400" height="300"></canvas>
+<canvas id="bar" width="1400" height="60"></canvas>
+<p id="info">Seconds and milliseconds since this page opened. Press F11 for full screen.</p>
+<script>
+'use strict';
+// Seven segments per digit, as rectangles in a 10 x 18 cell:
+// top, top right, bottom right, bottom, bottom left, top left, middle.
+const SEGMENTS = [
+  [1, 0, 8, 2], [8, 1, 2, 8], [8, 9, 2, 8], [1, 16, 8, 2], [0, 9, 2, 8], [0, 1, 2, 8], [1, 8, 8, 2],
+];
+const DIGITS = ['1111110', '0110000', '1101101', '1111001', '0110011',
+  '1011011', '1011111', '1110000', '1111111', '1111011'];
+
+const clock = document.getElementById('clock').getContext('2d');
+const bar = document.getElementById('bar').getContext('2d');
+const info = document.getElementById('info');
+const start = performance.now();
+let last = start;
+let periods = [];
+
+function digit(ctx, d, x, y, scale) {
+  const lit = DIGITS[d];
+  SEGMENTS.forEach(([sx, sy, w, h], i) => {
+    ctx.fillStyle = lit[i] === '1' ? '#fff' : '#1a1a1a';
+    ctx.fillRect(x + sx * scale, y + sy * scale, w * scale, h * scale);
+  });
+}
+
+function draw(now) {
+  // The first frame's time may come before the page's start.
+  const ms = Math.max(0, Math.floor(now - start)) % 100000;
+  // "ss.mmm": two digits of seconds, a dot, three of milliseconds.
+  const text = String(Math.floor(ms / 1000)).padStart(2, '0') + '.' + String(ms % 1000).padStart(3, '0');
+  clock.fillStyle = '#000';
+  clock.fillRect(0, 0, 1400, 300);
+  const scale = 14;
+  let x = 217;
+  for (const c of text) {
+    if (c === '.') {
+      clock.fillStyle = '#fff';
+      clock.fillRect(x + scale, 16 * scale + 20, 2 * scale, 2 * scale);
+      x += 4 * scale;
+    } else {
+      digit(clock, +c, x, 20, scale);
+      x += 13 * scale;
+    }
+  }
+  // A bar that sweeps the width once a second, readable even when a camera
+  // blurs the digits.
+  bar.fillStyle = '#000';
+  bar.fillRect(0, 0, 1400, 60);
+  bar.fillStyle = '#4af';
+  bar.fillRect(((ms % 1000) / 1000) * 1360, 0, 40, 60);
+  bar.fillStyle = '#555';
+  for (let t = 0; t <= 10; t++) bar.fillRect(t * 136 + 18, 50, 4, 10);
+
+  periods.push(now - last);
+  last = now;
+  if (periods.length === 120) {
+    periods.sort((a, b) => a - b);
+    info.textContent = `Seconds and milliseconds since this page opened; this screen draws a ` +
+      `picture every ${periods[60].toFixed(1)} ms. Press F11 for full screen.`;
+    periods = [];
+  }
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

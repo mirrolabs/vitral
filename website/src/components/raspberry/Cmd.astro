@@ -1,0 +1,92 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+/* A command of the guide, with a button that copies it (RaspberryGuide.astro
+   holds the script). Commands are never translated. */
+import GuideIcon from './GuideIcon.astro';
+import { CMD, NO_PROMPT, type CmdKey } from '../../data/raspberry/guide';
+interface Props {
+  cmd: CmdKey;
+  copy: string;
+  copied: string;
+}
+const { cmd, copy, copied } = Astro.props;
+const text = CMD[cmd];
+const prompt = !NO_PROMPT.includes(cmd);
+---
+<div class="cmd">
+  <pre><code>{prompt && <span class="p" aria-hidden="true">$ </span>}{text}</code></pre>
+  <button type="button" class="cp pi-noprint" data-pi-copy={text} data-done={copied} aria-label={`${copy}: ${text}`}>
+    <GuideIcon name="copy" size={13} /><span>{copy}</span>
+  </button>
+</div>
+<style>
+  .cmd {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 10px 10px 10px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    background: var(--bg-raised);
+  }
+  pre {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 4px 0;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--fg-strong);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .p {
+    color: var(--signal);
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .cp {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--fg-strong);
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      border-color 0.2s,
+      color 0.2s;
+  }
+  .cp:hover {
+    border-color: var(--fg-strong);
+  }
+  .cp:global(.done) {
+    border-color: var(--ok);
+    color: #b9f5d2;
+  }
+  @media (max-width: 560px) {
+    .cp span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+    .cp {
+      width: 32px;
+      padding: 0;
+      justify-content: center;
+    }
+  }
+</style>

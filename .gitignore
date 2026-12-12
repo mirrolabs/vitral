@@ -1,0 +1,11 @@
+/target
+**/*.rs.bk
+.idea/
+.vscode/
+*.png
+!docs/**/*.png
+!website/public/**/*.png
+!crates/vitral-web/www/*.png
+__pycache__/
+/crates/vitral-web/dist
+/node_modules

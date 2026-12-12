@@ -1,0 +1,120 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/vitral-app",
+    "crates/vitral-proto",
+    "crates/vitral-codec",
+    "crates/vitral-transport",
+    "crates/vitral-engine",
+    "crates/vitral-receiver-core",
+    "crates/vitral-receiver",
+    "crates/vitral-tools",
+    "crates/vitral-fuzz",
+    "crates/vitral-compositor",
+    "crates/vitral-web",
+    "crates/vitral-display",
+    "crates/vitral-windows",
+    "crates/vitral-win32",
+    "crates/vitral-sender",
+    "crates/vitral-video",
+    "crates/vitral-audio",
+]
+# cargo-fuzz targets build on nightly with their own workspace.
+exclude = ["fuzz"]
+
+# Shared by every crate, which inherits each field with `field.workspace = true`.
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+# The oldest Rust that builds the whole workspace, set by the dependencies
+# that need the newest (GStreamer's bindings, egui). CI checks it (ci.yml, MSRV).
+rust-version = "1.96"
+authors = ["The Vitral Authors"]
+license = "AGPL-3.0-only"
+repository = "https://github.com/mirrolabs/vitral"
+homepage = "https://vitral.sh"
+
+[workspace.dependencies]
+# The libraries that may be published carry a version, which crates.io needs.
+vitral-proto = { path = "crates/vitral-proto", version = "0.1.0" }
+vitral-codec = { path = "crates/vitral-codec", version = "0.1.0" }
+vitral-transport = { path = "crates/vitral-transport", version = "0.1.0" }
+vitral-engine = { path = "crates/vitral-engine", version = "0.1.0" }
+vitral-receiver-core = { path = "crates/vitral-receiver-core", version = "0.1.0" }
+vitral-sender = { path = "crates/vitral-sender", default-features = false }
+vitral-video = { path = "crates/vitral-video" }
+vitral-audio = { path = "crates/vitral-audio" }
+vitral-win32 = { path = "crates/vitral-win32" }
+# A pool of threads started once and kept, for the work of each frame split
+# in parts (comparing, encoding, converting pixels).
+rayon = "1.12"
+lz4_flex = { version = "0.14", default-features = false, features = ["std", "safe-encode", "safe-decode"] }
+
+# Every crate takes these with `[lints] workspace = true`, except
+# `vitral-win32`, which repeats them beside its own rules for unsafe code:
+# keep the two lists in step. CI denies warnings, so a `warn` here fails CI.
+[workspace.lints.rust]
+unsafe_code = "forbid"
+rust_2018_idioms = { level = "warn", priority = -1 }
+macro_use_extern_crate = "warn"
+meta_variable_misuse = "warn"
+non_ascii_idents = "deny"
+redundant_lifetimes = "warn"
+single_use_lifetimes = "warn"
+trivial_numeric_casts = "warn"
+unit_bindings = "warn"
+unused_import_braces = "warn"
+unused_lifetimes = "warn"
+unused_macro_rules = "warn"
+
+[workspace.lints.rustdoc]
+broken_intra_doc_links = "deny"
+private_intra_doc_links = "warn"
+bare_urls = "warn"
+unescaped_backticks = "warn"
+
+# Clippy's default groups, plus lints from its stricter groups that the code
+# follows and that catch real mistakes or leftovers.
+[workspace.lints.clippy]
+# Leftovers of debugging and unfinished code.
+dbg_macro = "warn"
+todo = "warn"
+unimplemented = "warn"
+# Correctness: lost precision, leaks, surprising evaluation order.
+checked_conversions = "warn"
+debug_assert_with_mut_call = "warn"
+fn_to_numeric_cast_any = "warn"
+invalid_upcast_comparisons = "warn"
+lossy_float_literal = "warn"
+mem_forget = "warn"
+mixed_read_write_in_expression = "warn"
+read_zero_byte_vec = "warn"
+should_panic_without_expect = "warn"
+# Clearer or cheaper forms of the same code.
+cloned_instead_of_copied = "warn"
+empty_drop = "warn"
+enum_glob_use = "warn"
+flat_map_option = "warn"
+get_unwrap = "warn"
+implicit_clone = "warn"
+inefficient_to_string = "warn"
+macro_use_imports = "warn"
+manual_assert = "warn"
+manual_ok_or = "warn"
+mut_mut = "warn"
+rc_mutex = "warn"
+rest_pat_in_fully_bound_structs = "warn"
+same_functions_in_if_condition = "warn"
+string_lit_chars_any = "warn"
+trait_duplication_in_bounds = "warn"
+try_err = "warn"
+type_repetition_in_bounds = "warn"
+unnecessary_box_returns = "warn"
+verbose_file_reads = "warn"
+# Raising rust-version to 1.96 enabled these two suggestions of newer
+# standard methods (`is_multiple_of`, `as_chunks`); the code predates them.
+manual_is_multiple_of = "allow"
+chunks_exact_to_as_chunks = "allow"
+
+[profile.release]
+debug = 1

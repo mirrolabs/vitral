@@ -1,0 +1,81 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+/* For developers and AI agents: a one-sentence lead, six cards of one line
+   each on what the crates and the protocol do, and the documentation. Crate
+   names and paths are set in mono. Commercial licensing is the footer's line
+   just below. */
+import { developers } from '../data/i18n/developers';
+import { REPO_PUBLIC, repoDir, repoFile, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const d = developers[Astro.props.lang].dev;
+const label = d.kicker.charAt(0).toUpperCase() + d.kicker.slice(1);
+/** Crate names and repository paths, set in mono inside the text. */
+const parts = (s: string) => s.split(/(vitral-[a-z-]+[a-z]|spec\/protocol-v0\.md)/);
+const docs: [string, string][] = [
+  ['docs/overview.md', repoFile('docs/overview.md')],
+  ['spec/', repoDir('spec')],
+];
+---
+<section class="section" id="developers" aria-labelledby="developers-title">
+  <div class="wrap">
+    <header class="sh" data-reveal>
+      <div>
+        <span class="label"><span class="idx num">06</span>{label}</span>
+        <h2 id="developers-title" class="h2">{d.title} <span class="dim">{d.dim}</span></h2>
+      </div>
+      <p class="lead">{d.lead}</p>
+    </header>
+    <ul class="cells cells-3">
+      {d.items.map((f, i) => (
+        <li class="cell" data-reveal style={`--delay:${(i % 3) * 70}ms`}>
+          <h3>{f.title}</h3>
+          <p>{parts(f.desc).map((p, j) => (j % 2 ? <code>{p}</code> : p))}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="foot" data-reveal>
+      <span class="k">{d.docs}</span>
+      {docs.map(([path, href]) => (REPO_PUBLIC ? <a class="doc" href={href}>{path}</a> : <code class="doc">{path}</code>))}
+    </p>
+  </div>
+</section>
+<style>
+  ul {
+    list-style: none;
+  }
+  .cell p {
+    font-size: 15px;
+  }
+  code {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    color: var(--fg);
+    white-space: nowrap;
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    padding: 24px var(--pad) 28px;
+  }
+  .k {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--subtle);
+  }
+  .doc {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  a.doc {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  a.doc:hover {
+    color: var(--fg-strong);
+  }
+</style>

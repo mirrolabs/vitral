@@ -1,0 +1,13 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+/* The guides in the default language, at /<slug>/. */
+import GuidePage from '../components/GuidePage.astro';
+import { GUIDES, GUIDE_SLUGS, type Guide } from '../data/guides';
+import { DEFAULT_LANG } from '../data/site';
+
+export function getStaticPaths() {
+  return GUIDES.map((guide) => ({ params: { guide: GUIDE_SLUGS[DEFAULT_LANG][guide] }, props: { guide } }));
+}
+const { guide } = Astro.props as { guide: Guide };
+---
+<GuidePage lang={DEFAULT_LANG} guide={guide} />

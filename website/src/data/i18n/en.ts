@@ -1,0 +1,180 @@
+// SPDX-License-Identifier: CC-BY-4.0
+import type { Copy } from './es';
+
+const en: Copy = {
+  htmlLang: 'en',
+  meta: {
+    title: 'Tablet or phone as a second monitor for PC — Vitral',
+    description:
+      'Use a tablet, phone, iPad or laptop as a second monitor for Windows or Linux, over Wi-Fi or USB-C. Free, open source, nothing to install on the device.',
+    imageAlt: 'Vitral: any screen, another monitor. A tablet or phone as a second monitor for a Windows or Linux PC.',
+    ogLine: 'Your tablet or phone as a second monitor.',
+    howTo: 'How to use a tablet or phone as a second monitor',
+  },
+  intro: {
+    title: 'What is Vitral?',
+    text: 'Vitral is free, open-source software that turns a phone, tablet or any browser into an extra monitor for a Windows or Linux PC, over Wi-Fi or USB-C, with nothing to install on the device. Text arrives pixel for pixel, only what moves travels as video, and the link is encrypted end to end.',
+  },
+  nav: {
+    how: 'How it works',
+    difference: 'Why it’s different',
+    features: 'Features',
+    security: 'Security',
+    faq: 'FAQ',
+    download: 'Download',
+    code: 'Code',
+    language: 'Language',
+    skip: 'Skip to content',
+  },
+  hero: {
+    title: 'Any screen, another monitor.',
+    sub: 'Use your tablet or phone as a second monitor for your PC — nothing to install.',
+    ctaDownload: 'Download',
+    ctaOpen: 'Open on this device',
+    scene: {
+      label: 'A laptop whose desktop extends onto a tablet and a phone over an ML-KEM-768 encrypted link. A window glides with the cursor to the tablet: while it moves it goes as video, and once still it turns exact again. The phone plays the sound.',
+      laptop: 'Computer',
+      tablet: 'Tablet · extended',
+      phone: 'Phone · sound',
+      exact: 'exact',
+      video: 'video',
+      sound: 'Sound here',
+      docTitle: 'Sharp text, pixel for pixel.',
+      pause: 'Pause',
+      play: 'Play',
+    },
+  },
+  proof: {
+    label: 'Measured',
+    items: [
+      { label: 'less data when scrolling' },
+      { label: 'less data to move a window' },
+      { label: 'sound delay' },
+    ],
+  },
+  steps: {
+    kicker: 'How it works',
+    title: 'A second screen in three steps.',
+    items: [
+      { title: 'Install', desc: 'Vitral, on your Windows or Linux PC.' },
+      { title: 'Scan', desc: 'The QR code, with the device.' },
+      { title: 'Done', desc: 'It’s one more screen.' },
+    ],
+    usb: 'Over a USB-C cable too, no Wi-Fi needed.',
+    devicesLabel: 'Supported devices',
+    devices: ['Phone', 'Tablet / iPad', 'Laptop', 'Raspberry Pi'],
+  },
+  diff: {
+    kicker: 'Why it’s different',
+    title: 'Sharp when still. Smooth in motion.',
+    lead: 'Exact text; video only where something moves.',
+    demo: {
+      label: 'Tile diagram: a window moves; the tiles it sweeps over turn into video and, once it stops, turn exact again.',
+      hint: 'Drag the window or use the arrow keys. Shown at quarter speed.',
+      moving: 'Moving · video',
+      still: 'Still · exact',
+      videoTiles: 'tiles as video',
+      pause: 'Pause',
+      play: 'Animate',
+    },
+    kinds: [
+      { name: 'Exact', desc: 'Lossless text; a still screen sends nothing.' },
+      { name: 'Video', desc: 'Only where something moves, on the GPU.' },
+      { name: 'Copy', desc: 'Moved content is copied on the device.' },
+    ],
+  },
+  features: {
+    kicker: 'Features',
+    title: 'Everything a monitor does.',
+    items: [
+      { title: 'Sound', desc: 'Your PC’s audio plays on the device.' },
+      { title: 'Windows and Linux', desc: 'Windows 10 and 11, GNOME, KDE Plasma, Sway, Hyprland and Raspberry Pi OS.' },
+      { title: 'Several screens', desc: 'Several devices at once.' },
+      { title: 'Touch', desc: 'Tap and type from the device.' },
+    ],
+  },
+  security: {
+    kicker: 'Security',
+    items: [
+      { title: 'Post-quantum', desc: 'ML-KEM-768 + X25519' },
+      { title: 'Local network only', desc: 'No accounts, no cloud' },
+      { title: 'Open source', desc: 'AGPL-3.0' },
+    ],
+    report: 'Found a security problem? Report it privately.',
+  },
+  download: {
+    kicker: 'Download',
+    title: 'Download Vitral.',
+    dim: 'Free.',
+    preview: 'Preview',
+    soon: 'Coming soon',
+    windows: { name: 'Windows', detail: 'Windows 10 and 11 · x86-64', button: 'Download for Windows' },
+    linux: { name: 'Linux', detail: 'GNOME, KDE Plasma, Sway, Hyprland · x86-64', button: 'Download for Linux' },
+    pi: { name: 'Raspberry Pi', tag: 'Guide', detail: 'Pi 4 and 5 · Raspberry Pi OS', button: 'Read the guide' },
+    open: { title: 'Open on this device', desc: 'Will it be the screen? Start here.', button: 'Open' },
+    install: {
+      title: 'Install with one command',
+      windows: 'Windows · in PowerShell',
+      linux: 'Linux · in a terminal',
+      note: 'For your user only, no administrator needed. It checks the SHA-256, then opens Vitral.',
+      script: 'Read the script',
+      copy: 'Copy',
+      copied: 'Copied',
+    },
+    guide: {
+      title: 'Step by step.',
+      dim: 'Windows, from the .zip.',
+      steps: [
+        'Download Vitral for Windows from this page.',
+        'Unzip the file into a folder, for example Documents. Don’t open the programs from inside the .zip.',
+        'Open vitral.exe. If a blue screen says “Windows protected your PC”, click “More info”, then “Run anyway”.',
+        'In Vitral, choose how to share the screen, then scan the QR code with your phone or tablet.',
+      ],
+      whyTitle: 'Why does Windows warn?',
+      why: 'This beta isn’t signed yet, so Windows doesn’t recognise the publisher. The code is open and every download can be verified. Continue only if you downloaded Vitral from vitral.sh or GitHub.',
+      mock: {
+        title: 'Windows protected your PC',
+        more: 'More info',
+        run: 'Run anyway',
+        dont: 'Don’t run',
+        alt: 'Illustration of the blue Windows screen: first “More info”, then “Run anyway”.',
+      },
+    },
+    verify: {
+      title: 'Verify your download',
+      sha: 'Compare its SHA-256 with the published list:',
+      attest: 'Check that GitHub built it from this code:',
+    },
+  },
+  faq: {
+    kicker: 'Questions',
+    title: 'Frequently asked questions.',
+    items: [
+      { q: 'Can I use my tablet or phone as a second monitor?', a: 'Yes. Vitral turns a tablet, phone, iPad or laptop into a second monitor for a Windows or Linux PC: the device scans the QR code Vitral shows and becomes one more screen, extended or mirrored.' },
+      { q: 'Do I need to install anything on the phone or tablet?', a: 'No. Only the computer runs Vitral; the phone or tablet opens a page in its browser when it scans the QR code.' },
+      { q: 'Which computers does Vitral work with?', a: 'Vitral runs on Windows 10 and 11, and on Linux with GNOME, KDE Plasma, Sway, Hyprland or Raspberry Pi OS. A Mac can be a screen, in its browser, but cannot share its own.' },
+      { q: 'Can I use a tablet as a second monitor on Linux?', a: 'Yes. On GNOME, KDE Plasma, Sway and Hyprland, Vitral adds the tablet or phone as one more monitor of the Linux desktop, and windows move onto it as onto any monitor.' },
+      { q: 'Does Vitral work over Wi-Fi, without cables?', a: 'Yes. Vitral works over the local Wi-Fi network, with no cables. A USB-C cable is optional: it gives a steadier link and needs no Wi-Fi.' },
+      { q: 'How many screens can I add?', a: 'With Vitral several devices can be screens at once, each its own monitor. How many stay smooth depends on the computer and the Wi-Fi.' },
+      { q: 'Does my screen go through a server?', a: 'No. Vitral sends the screen encrypted end to end, straight from the computer to the device over the local network or a USB cable, with no accounts and no cloud.' },
+      { q: 'Is Vitral free?', a: 'Yes. Vitral is free and open source under the AGPL-3.0. For a commercial licence, write to hola@mirrolabs.com.' },
+    ],
+    sources: 'The figures, measured in the repository:',
+  },
+  support: {
+    title: 'Support Vitral',
+    text: 'Vitral is free and open source. If it helps you, buy us a coffee so it keeps growing.',
+    external: 'Opens an external page',
+  },
+  contact: {
+    sub: 'Collaborations and licensing',
+    by: 'A project by',
+    donate: 'Buy me a coffee',
+  },
+  footer: {
+    rights: 'Vitral is an open-source project.',
+    made: 'Made in Colombia',
+  },
+};
+
+export default en;

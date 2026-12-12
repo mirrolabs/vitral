@@ -1,0 +1,251 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+/* How it works, in three steps; a USB cable works too. */
+import SectionHead from './SectionHead.astro';
+import PixelIcon, { type IconName } from './PixelIcon.astro';
+import { copy } from '../data/i18n';
+import type { Lang } from '../data/site';
+interface Props { lang: Lang }
+const t = copy[Astro.props.lang].steps;
+const devIcons: IconName[] = ['phone', 'tablet', 'laptop', 'board'];
+
+/* A QR code drawn for the picture: three finder squares and a fixed pattern
+   of modules; it encodes nothing. */
+const N = 21;
+const finder = (x: number, y: number) => {
+  for (const [fx, fy] of [[0, 0], [N - 7, 0], [0, N - 7]]) {
+    const dx = x - fx;
+    const dy = y - fy;
+    if (dx >= 0 && dx < 7 && dy >= 0 && dy < 7) {
+      const ring = Math.max(Math.abs(dx - 3), Math.abs(dy - 3));
+      return ring !== 2;
+    }
+  }
+  return null;
+};
+const modules: { x: number; y: number }[] = [];
+for (let y = 0; y < N; y++) {
+  for (let x = 0; x < N; x++) {
+    const f = finder(x, y);
+    const near = (x < 8 && y < 8) || (x > N - 9 && y < 8) || (x < 8 && y > N - 9);
+    const on = f ?? (!near && ((x * 7 + y * 13 + x * y) % 5 < 2));
+    if (on) modules.push({ x, y });
+  }
+}
+---
+<section class="section" id="how">
+  <div class="wrap">
+    <SectionHead index={1} label={t.kicker} title={t.title} />
+    <ol class="cells cells-3 steps">
+      {t.items.map((s, i) => (
+        <li class="cell step" data-reveal style={`--delay:${i * 80}ms`}>
+          <div class="art" aria-hidden="true">
+            {i === 0 && (
+              <div class="pc">
+                <PixelIcon name="laptop" size={72} />
+                <span class="badge"><PixelIcon name="download" size={18} /></span>
+              </div>
+            )}
+            {i === 1 && (
+              <svg class="qr" viewBox={`-2 -2 ${N + 4} ${N + 4}`} width="96" height="96" shape-rendering="crispEdges">
+                <rect x="-2" y="-2" width={N + 4} height={N + 4} fill="#fff" />
+                {modules.map((m) => <rect x={m.x} y={m.y} width="1" height="1" fill="#000" />)}
+              </svg>
+            )}
+            {i === 2 && (
+              <div class="tab">
+                <span class="glass"><span class="win"></span><span class="win w2"></span></span>
+              </div>
+            )}
+          </div>
+          <span class="num idx">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{s.title}</h3>
+          <p>{s.desc}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="usb" data-reveal>
+      <PixelIcon name="usb" size={16} />
+      <span>{t.usb}</span>
+    </p>
+    <ul class="dev-strip" aria-label={t.devicesLabel} data-reveal>
+      {t.devices.map((name, i) => (
+        <li>
+          <PixelIcon name={devIcons[i]} size={20} />
+          <span>{name}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  ol,
+  ul {
+    list-style: none;
+  }
+  .step {
+    display: flex;
+    flex-direction: column;
+    padding-top: 0;
+  }
+  .art {
+    height: 200px;
+    margin: 0 calc(var(--pad) * -1) 28px;
+    display: grid;
+    place-items: center;
+    border-bottom: 1px solid var(--line);
+    color: var(--fg-strong);
+    background:
+      linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 20px 20px,
+      linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 20px 20px;
+  }
+  .pc {
+    position: relative;
+  }
+  .badge {
+    position: absolute;
+    right: -14px;
+    top: -10px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    background: var(--signal);
+    color: #000;
+  }
+  .qr {
+    width: 104px;
+    height: 104px;
+  }
+  .tab {
+    width: 150px;
+    height: 108px;
+    padding: 7px;
+    border: 1px solid var(--line-strong);
+    background: #070707;
+  }
+  .glass {
+    position: relative;
+    display: block;
+    height: 100%;
+    background: radial-gradient(circle at 30% 20%, #142338, #050505 80%);
+    overflow: hidden;
+  }
+  .win {
+    position: absolute;
+    left: 10%;
+    top: 14%;
+    width: 52%;
+    height: 62%;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    background:
+      repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0 2px, transparent 2px 7px) 6px 12px / 70% 70% no-repeat,
+      #0b0b0b;
+  }
+  .w2 {
+    left: 58%;
+    top: 30%;
+    width: 34%;
+    height: 50%;
+    border-color: var(--signal);
+    background: linear-gradient(135deg, #1b3f6e, #5ea2ff);
+  }
+  .idx {
+    font-size: 12px;
+    color: var(--subtle);
+  }
+  .step h3 {
+    margin-top: 10px;
+    font-size: 24px;
+  }
+  .usb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px var(--pad);
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .usb :global(.pxi) {
+    flex: none;
+    color: var(--fg-strong);
+  }
+  .dev-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .dev-strip li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 18px 14px;
+    border-right: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--muted);
+    transition: color 0.18s ease, background 0.18s ease;
+  }
+  .dev-strip li:last-child {
+    border-right: 0;
+  }
+  .dev-strip li:hover {
+    color: var(--fg-strong);
+    background: var(--cell);
+  }
+  .dev-strip li :global(.pxi) {
+    color: var(--fg-strong);
+    flex: none;
+  }
+  @media (max-width: 900px) {
+    .steps {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .steps > * {
+      border-right: 0 !important;
+    }
+    .art {
+      height: 160px;
+    }
+    .dev-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px 16px;
+      padding: 14px var(--pad);
+    }
+    .dev-strip li {
+      border-right: 0;
+      padding: 6px 4px;
+    }
+  }
+  @media (max-width: 600px) {
+    .step {
+      display: grid;
+      grid-template-columns: 104px minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr;
+      column-gap: 20px;
+      padding-top: 20px;
+      padding-bottom: 20px;
+    }
+    .art {
+      grid-row: 1 / span 3;
+      width: 104px;
+      height: 104px;
+      margin: 0;
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .art > * {
+      transform: scale(0.62);
+    }
+    .step h3 {
+      margin-top: 4px;
+      font-size: 20px;
+    }
+    .step p {
+      margin-top: 4px;
+    }
+  }
+</style>

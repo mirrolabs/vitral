@@ -1,0 +1,124 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+/* The guide's footer: the site, the guide in every language, and the
+   guide's address, which the printed copy shows. */
+import Logo from '../Logo.astro';
+import { raspberry } from '../../data/raspberry';
+import { piGuidePath, piGuideUrl } from '../../data/raspberry/paths';
+import { LANGS, LANG_NAMES, HREFLANG, MIRROLABS_URL, pathFor, type Lang } from '../../data/site';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = raspberry[lang];
+const year = new Date().getFullYear();
+---
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div class="col">
+        <Logo size={22} />
+        <p>{t.footer.about}</p>
+        <a class="url num" href={piGuidePath(lang)}>{piGuideUrl(lang).replace('https://', '')}</a>
+      </div>
+      <div class="col pi-noprint">
+        <a href={pathFor(lang)}>{t.footer.home}</a>
+        <a href={`${pathFor(lang)}#download`}>{t.footer.download}</a>
+        <a href="#screen" data-tab-link="screen">{t.screen.tab}</a>
+        <a href="#phone" data-tab-link="phone">{t.phone.tab}</a>
+      </div>
+      <div class="col langs pi-noprint">
+        <span class="h">{t.nav.language}</span>
+        <div class="list">
+          {LANGS.map((l) => <a href={piGuidePath(l)} hreflang={HREFLANG[l]} lang={HREFLANG[l]} data-lang={l} aria-current={l === lang ? 'true' : undefined}>{LANG_NAMES[l]}</a>)}
+        </div>
+      </div>
+    </div>
+    <div class="base">
+      <span>© {year} <a href={MIRROLABS_URL} target="_blank" rel="noopener">Mirrolabs</a></span>
+      <span>{t.footer.made}</span>
+    </div>
+  </div>
+</footer>
+<style>
+  .foot {
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: 3fr 3fr 4fr;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    padding: 44px var(--pad);
+    border-right: 1px solid var(--line);
+  }
+  .col:last-child {
+    border-right: 0;
+  }
+  .col p {
+    margin-top: 10px;
+    color: var(--muted);
+  }
+  .col a {
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  .col a:hover,
+  .col a[aria-current] {
+    color: var(--fg-strong);
+  }
+  .url {
+    font-size: 12px;
+  }
+  .h {
+    margin-bottom: 4px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--subtle);
+  }
+  .list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+    gap: 8px 16px;
+  }
+  .base {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px var(--pad) calc(18px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--subtle);
+  }
+  @media (max-width: 860px) {
+    .cols {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .col {
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+      padding: 32px var(--pad);
+    }
+  }
+  @media print {
+    .cols {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .col {
+      padding: 14px 0;
+      border: 0;
+    }
+    .base {
+      padding: 10px 0;
+    }
+  }
+</style>

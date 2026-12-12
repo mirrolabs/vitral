@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/mirrolabs/vitral/security/advisories/new
+    about: Report vulnerabilities privately, never as public issues (SECURITY.md).
+  - name: Questions and ideas
+    url: https://github.com/mirrolabs/vitral/discussions
+    about: Ask how to use Vitral or discuss an idea before it becomes a request (SUPPORT.md).
+  - name: Documentation
+    url: https://vitral.sh/en
+    about: What Vitral does, how to install it and connect a device.

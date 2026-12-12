@@ -1,0 +1,113 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+/* Security in one row: post-quantum encryption, the local network only, and
+   open source; then where to report a problem privately. */
+import PixelIcon, { type IconName } from './PixelIcon.astro';
+import { copy } from '../data/i18n';
+import { EMAIL, REPO_PUBLIC, repoFile, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const t = copy[Astro.props.lang].security;
+const icons: IconName[] = ['lock', 'wifi', 'code'];
+const reportHref = REPO_PUBLIC ? repoFile('SECURITY.md') : `mailto:${EMAIL}`;
+---
+<div class="sec" id="security">
+  <div class="row">
+    <div class="cell head" data-reveal>
+      <span class="label">{t.kicker}</span>
+    </div>
+    {t.items.map((item, i) => (
+      <div class:list={['cell', 'item', i === 0 && 'pq']} data-reveal style={`--delay:${(i + 1) * 70}ms`}>
+        <PixelIcon name={icons[i]} size={22} />
+        <div>
+          <h3>{item.title}</h3>
+          <p class="num">{item.desc}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+  <p class="report">
+    <span class="dot" aria-hidden="true"></span>
+    <a href={reportHref}>{t.report}</a>
+  </p>
+</div>
+<style>
+  .sec {
+    scroll-margin-top: 72px;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .row > * {
+    min-width: 0;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .row > :last-child {
+    border-right: 0;
+  }
+  .head {
+    display: flex;
+    align-items: center;
+  }
+  .item {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+    color: var(--fg-strong);
+  }
+  .cell {
+    padding-top: 24px;
+    padding-bottom: 26px;
+  }
+  .item :global(.pxi) {
+    margin-top: 1px;
+  }
+  .pq :global(.pxi) {
+    color: var(--signal);
+  }
+  .item h3 {
+    font-size: 18px;
+  }
+  .item p {
+    margin-top: 6px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+  }
+  .report {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px var(--pad);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .report .dot {
+    flex: none;
+  }
+  .report a:hover {
+    color: var(--fg-strong);
+  }
+  @media (max-width: 900px) {
+    .row {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .head {
+      grid-column: 1 / -1;
+      border-right: 0;
+      padding-top: 18px;
+      padding-bottom: 18px;
+    }
+  }
+  @media (max-width: 600px) {
+    .row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .row > * {
+      border-right: 0;
+    }
+  }
+</style>

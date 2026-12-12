@@ -1,0 +1,169 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+import SectionHead from './SectionHead.astro';
+import PixelIcon from './PixelIcon.astro';
+import Install from './Install.astro';
+import DownloadGuide from './DownloadGuide.astro';
+import { copy } from '../data/i18n';
+import { piGuidePath } from '../data/raspberry/paths';
+import { DOWNLOADS_PUBLIC, RECEIVER_PATH, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const t = copy[Astro.props.lang].download;
+/* The packages are built by the Pages workflow and published beside the
+   site, under /download/ (scripts/package-downloads.sh). With them come the
+   one-command installers, which need the same packages as assets of a
+   GitHub release (website/public/install.ps1 and install.sh), the guide to
+   the .zip and how to verify a download. */
+const platforms = [
+  { ...t.windows, icon: 'os' as const, href: '/download/vitral-windows-x86_64.zip' },
+  { ...t.linux, icon: 'laptop' as const, href: '/download/vitral-linux-x86_64.tar.gz' },
+];
+---
+<section class="section" id="download">
+  <div class="wrap">
+    <SectionHead index={4} label={t.kicker} title={t.title} dim={t.dim} />
+    <div class="cells cells-3">
+      {platforms.map((p, i) => (
+        <div class="cell platform" data-reveal style={`--delay:${i * 80}ms`}>
+          <div class="top">
+            <PixelIcon name={p.icon} size={28} />
+            <span class="tag num">{DOWNLOADS_PUBLIC ? t.preview : t.soon}</span>
+          </div>
+          <h3>{p.name}</h3>
+          <p class="detail num">{p.detail}</p>
+          {DOWNLOADS_PUBLIC ? (
+            <a class="btn btn-primary" href={p.href} download>
+              <PixelIcon name="download" size={14} /> {p.button}
+            </a>
+          ) : (
+            <span class="btn" aria-disabled="true">
+              <PixelIcon name="download" size={14} /> {p.button}
+            </span>
+          )}
+        </div>
+      ))}
+      <div class="cell platform" data-reveal style="--delay:160ms">
+        <div class="top">
+          <PixelIcon name="board" size={28} />
+          <span class="tag num">{t.pi.tag}</span>
+        </div>
+        <h3>{t.pi.name}</h3>
+        <p class="detail num">{t.pi.detail}</p>
+        <a class="btn" href={piGuidePath(Astro.props.lang)}>{t.pi.button} <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    {DOWNLOADS_PUBLIC && <Install lang={Astro.props.lang} />}
+    {DOWNLOADS_PUBLIC && <DownloadGuide lang={Astro.props.lang} />}
+    <a class="open" href={RECEIVER_PATH}>
+      <span class="ic"><PixelIcon name="tablet" size={22} /></span>
+      <span class="txt"><strong>{t.open.title}</strong><span>{t.open.desc}</span></span>
+      <span class="go">{t.open.button} <span class="arrow" aria-hidden="true">→</span></span>
+    </a>
+  </div>
+</section>
+<style>
+  .platform {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 32px var(--pad);
+  }
+  .platform:hover {
+    background: var(--cell);
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--fg-strong);
+  }
+  .tag {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--subtle);
+  }
+  h3 {
+    font-size: 28px;
+    letter-spacing: -0.03em;
+  }
+  .detail {
+    flex: 1;
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: var(--subtle);
+  }
+  .btn {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: auto;
+    min-height: 44px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  .open {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: 20px;
+    align-items: center;
+    padding: 24px var(--pad);
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(90deg, var(--signal-soft), transparent 70%);
+    transition: background 0.2s;
+  }
+  .open:hover {
+    background: linear-gradient(90deg, rgba(94, 162, 255, 0.24), transparent 80%);
+  }
+  .ic {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    background: var(--signal);
+    color: #000;
+  }
+  .txt strong {
+    display: block;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--fg-strong);
+  }
+  .txt span {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .go {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--fg-strong);
+    white-space: nowrap;
+  }
+  @media (max-width: 900px) {
+    .cells-3 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .cells-3 > * {
+      border-right: 0 !important;
+    }
+  }
+  @media (max-width: 560px) {
+    .platform {
+      gap: 10px;
+      padding: 24px var(--pad);
+    }
+    h3 {
+      font-size: 24px;
+    }
+    .open {
+      grid-template-columns: 44px minmax(0, 1fr);
+    }
+    .go {
+      grid-column: 2;
+    }
+  }
+</style>

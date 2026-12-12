@@ -1,0 +1,156 @@
+// SPDX-License-Identifier: CC-BY-4.0
+// The Raspberry Pi guide in Korean (from ./en.ts).
+import type { RaspberryCopy } from './types';
+
+const ko: RaspberryCopy = {
+  meta: {
+    title: '라즈베리 파이를 PC 보조 모니터·TV 박스로 · Vitral',
+    description:
+      'Raspberry Pi 4·5를 HDMI로 PC의 보조 모니터나 TV 박스로 쓰거나, 라즈베리 파이 데스크톱을 휴대폰에 띄우세요. 명령어와 PDF가 있는 단계별 가이드.',
+  },
+  nav: { skip: '본문으로 건너뛰기', home: 'Vitral', screen: '화면으로', phone: '휴대폰에서', language: '언어', pdf: 'PDF' },
+  hero: {
+    kicker: '라즈베리 파이 가이드',
+    title: '라즈베리 파이, 두 가지 방법.',
+    dim: 'PC의 화면으로, 또는 그 데스크톱을 휴대폰에서.',
+    sub: 'Raspberry Pi를 HDMI로 컴퓨터 화면을 보여 주는 TV 박스로 만들거나, 파이의 데스크톱을 휴대폰이나 태블릿에서 여세요.',
+    ctaScreen: '화면으로 쓰기',
+    ctaPhone: '휴대폰에서 데스크톱 보기',
+    replay: '다시 그리기',
+    facts: ['Raspberry Pi 4·5', 'Wi-Fi 또는 랜선', '암호화, 내 네트워크 안에서'],
+    scene: {
+      label: '싱글 보드 컴퓨터의 연필 스케치. HDMI 케이블이 TV로 이어지고, TV가 컴퓨터 화면으로 켜집니다. 이어서 Wi-Fi로 휴대폰에 보드의 데스크톱이 나타납니다.',
+      board: 'Raspberry Pi',
+      tv: 'TV · PC 화면',
+      phone: '휴대폰 · 파이의 데스크톱',
+    },
+  },
+  ui: {
+    choose: '할 일을 고르세요',
+    need: '준비물',
+    steps: '단계별 안내',
+    step: '{n}단계',
+    tips: '알아 두면 좋아요',
+    works: '되는 것',
+    video: '동영상',
+    trouble: '문제가 생기면',
+    copy: '복사',
+    copied: '복사됨',
+  },
+  screen: {
+    tab: '라즈베리 파이를 화면으로 쓰기',
+    tabDesc: 'TV 박스: HDMI로 TV에 컴퓨터 화면을 보여 줍니다.',
+    kicker: 'A · TV 박스',
+    title: '라즈베리 파이를 화면으로.',
+    dim: '내 컴퓨터를 TV에.',
+    lead: 'HDMI로 TV나 모니터에 연결하면 보드가 Wi-Fi나 랜선을 통해 컴퓨터 화면을 확장 또는 미러링해 보여 줍니다. 컴퓨터는 기기가 하나 더 생긴 것으로 보고, 보드에서 빌드할 것은 없습니다.',
+    need: [
+      { title: 'Raspberry Pi 4 또는 5', desc: 'Pi 3은 글자와 창 정도에 적합하고, 동영상은 Pi 4 이상에서 더 부드럽습니다.' },
+      { title: '전원 어댑터', desc: '보드에 늘 쓰는 것.' },
+      { title: 'microSD 카드', desc: 'Raspberry Pi OS(데스크톱 포함)가 들어 있는 것.' },
+      { title: 'HDMI 케이블과 TV', desc: '모니터도 됩니다: 그것이 화면이 됩니다.' },
+      { title: '같은 네트워크', desc: '컴퓨터와 같은 네트워크에 Wi-Fi나 케이블로. 케이블이 지연이 가장 적습니다.' },
+    ],
+    steps: [
+      { title: 'microSD 카드 준비', desc: '공식 이미저로 Raspberry Pi OS(데스크톱 포함)를 카드에 쓰고, 카드를 보드에 꽂습니다.' },
+      { title: 'HDMI와 전원 연결', desc: 'HDMI 케이블로 보드와 TV를 잇고 전원을 연결합니다. 첫 부팅 설정(사용자, Wi-Fi)을 마칩니다.' },
+      { title: 'Chromium과 curl 설치', desc: '보드의 터미널에서 실행합니다. 오래된 시스템에서는 브라우저 이름이 `chromium-browser`입니다.' },
+      { title: '컴퓨터에서 공유 시작', desc: 'PC의 Vitral에서. 제공하는 페이지 주소가 표시됩니다(예: `http://192.168.1.10:7421`). 재부팅 후에도 보드가 찾을 수 있도록 공유기에서 컴퓨터에 고정 주소를 주세요.' },
+      { title: '보드에서 스크립트 실행', desc: '이 사이트에서 내려받아 컴퓨터 주소와 함께 실행합니다. 그때부터 보드는 로그인할 때마다 그 페이지를 엽니다.' },
+      { title: '재부팅', desc: '화면이 꺼지지 않게 한 뒤 재부팅합니다(로그아웃 후 다시 로그인해도 됩니다). 보드는 컴퓨터를 기다렸다가 그 페이지를 전체 화면으로 엽니다.' },
+      { title: '한 번만 페어링', desc: '처음에는 TV에 여섯 자리 코드가 나옵니다. 컴퓨터에 입력하세요. 보드가 페어링을 기억해 다음부터는 알아서 연결합니다.' },
+    ],
+    tips: [
+      { title: '마우스와 키보드', desc: '보드에 꽂으면 다른 기기에서처럼 컴퓨터를 조작합니다.' },
+      { title: '주소가 바뀌면', desc: '새 주소로 스크립트를 다시 실행하세요. 모두 되돌리려면: `bash raspberry-pi.sh --remove`.' },
+      { title: '항상 같은 버전', desc: '보드는 컴퓨터가 제공하는 페이지를 열기 때문에 둘은 늘 같은 버전의 Vitral로 동작합니다.' },
+    ],
+    usb: {
+      title: 'USB 케이블로',
+      desc: 'Pi 4·5를 USB-C 포트에서 케이블로 컴퓨터에 연결하면 Wi-Fi보다 빠르고 안정적인 전용 연결이 생깁니다. 보드를 한 번만 USB 네트워크 장치로 설정하고, 스크립트에 케이블 쪽 주소를 먼저, 네트워크 쪽 주소를 다음에 넘기세요. 케이블을 쓰는 동안 페이지에 “USB”가 표시됩니다.',
+    },
+    other: {
+      title: '다른 보드',
+      desc: 'Orange Pi, Banana Pi, Rock Pi 같은 보드도 똑같이 동작합니다. 데스크톱이 있는 이미지(Debian, Ubuntu, Armbian 또는 제조사 이미지)와 HDMI, Chromium만 있으면 됩니다. 동영상은 Orange Pi 5처럼 빠른 코어 네 개의 64비트 보드에서 부드럽고, 가장 작은 보드는 글자와 창은 보여 주지만 동영상은 부드럽지 않습니다.',
+    },
+    trouble: [
+      { q: '“Chromium is not installed”가 나와요', a: '`sudo apt install chromium`(오래된 시스템에서는 `chromium-browser`)으로 설치한 뒤 스크립트를 다시 실행하세요. snap 버전 Chromium도 됩니다.' },
+      { q: '몇 분 뒤 TV가 꺼져요', a: '`sudo raspi-config nonint do_blanking 1`로 화면 꺼짐을 끄고 재부팅하세요.' },
+      { q: '재부팅 후 보드가 컴퓨터를 못 찾아요', a: '컴퓨터 주소가 바뀌었습니다. 공유기에서 고정 주소를 예약하거나, 새 주소로 스크립트를 다시 실행하세요.' },
+      { q: '페이지가 열리지 않아요', a: '보드는 오류 페이지를 열지 않도록 컴퓨터가 응답할 때까지 기다립니다. Vitral이 공유 중인지, 둘이 같은 네트워크에 있는지 확인하세요. 다시 로그인하지 않고 시작하려면: `~/.local/bin/vitral-screen &`.' },
+      { q: '동영상이 끊겨요', a: 'Pi 3은 글자와 창에 적합하고, 동영상은 Pi 4 이상에서 더 부드럽습니다. 랜선이 지연이 가장 적고, USB 케이블은 전용 연결을 줍니다.' },
+      { q: '되돌리려면?', a: '`bash raspberry-pi.sh --remove`를 실행하세요. 페어링 정보는 지울 때까지 `~/.config/vitral-screen`에 남습니다.' },
+    ],
+  },
+  phone: {
+    tab: '휴대폰에 데스크톱 띄우기',
+    tabDesc: '파이의 데스크톱을 휴대폰이나 태블릿에서 터치, 마우스, 키보드로.',
+    kicker: 'B · 파이 데스크톱',
+    title: '라즈베리 파이 데스크톱을 휴대폰에서.',
+    dim: '브라우저에서 보고, 브라우저에서 조작.',
+    lead: '휴대폰, 태블릿, 컴퓨터에서 파이가 제공하는 페이지를 열면 파이의 화면이 나타나고 손가락, 마우스, 키보드로 조작할 수 있습니다. Vitral은 데스크톱 사용자로 실행됩니다. root도, 시스템 변경도 필요 없습니다.',
+    need: [
+      { title: 'Raspberry Pi 4 또는 5', desc: 'labwc 기반 Raspberry Pi OS(데스크톱 포함). 2024년 10월부터 기본값입니다.' },
+      { title: '전원 어댑터', desc: '보드에 늘 쓰는 것.' },
+      { title: 'microSD 카드', desc: 'Raspberry Pi OS(데스크톱 포함)가 들어 있는 것.' },
+      { title: '같은 네트워크', desc: '파이와 휴대폰을 Wi-Fi나 케이블로.' },
+      { title: '휴대폰이나 태블릿', desc: '브라우저만 있으면 됩니다. 컴퓨터도 됩니다.' },
+    ],
+    steps: [
+      { title: '데스크톱이 labwc인지 확인', desc: '2024년 10월부터 기본값입니다. Wayfire나 X11을 쓰는 예전 이미지는 `sudo raspi-config`에서 바꿀 수 있습니다: Advanced Options, Wayland, labwc.' },
+      { title: '도구 설치', desc: 'Vitral에 필요한 라이브러리와 Rust를 설치합니다. 같은 터미널에서 Rust를 불러오거나 새 터미널을 여세요.' },
+      { title: '코드를 받아 빌드', desc: '파이의 프로세서(`aarch64`)용 `vitral-display`를 빌드합니다. 시간이 좀 걸립니다.' },
+      { title: '웹 수신기 빌드', desc: '휴대폰이 여는 페이지입니다. 어느 프로세서든 같으므로 다른 컴퓨터에서 빌드한 뒤 `crates/vitral-web/dist`를 프로그램 옆 `web` 폴더에 복사해도 됩니다.' },
+      { title: '공유 시작', desc: '파이 데스크톱의 터미널에서 `vitral` 폴더로 들어가 실행합니다. 찾은 내용이 로그에 나옵니다: `recording HDMI-A-1 of labwc`.' },
+      { title: '휴대폰에서 열기', desc: '터미널에 나온 QR 코드를 스캔하거나 `http://<파이 주소>:7421`을 엽니다. 이 명령으로 파이의 주소를 알 수 있습니다.' },
+      { title: '한 번만 페어링', desc: '처음에는 페이지에 페어링 코드가 나옵니다. 파이의 터미널에 입력하세요.' },
+    ],
+    works: [
+      { title: '화면', desc: 'labwc가 그리는 그대로, 포인터까지 녹화합니다. 바뀐 부분만 보내고 페이지는 정확히 보여 줍니다.' },
+      { title: '포인터와 키', desc: '마우스로 이동, 클릭, 스크롤하고, 키는 파이 자체의 키보드 배열로 입력됩니다.' },
+      { title: '손가락', desc: '탭과 스와이프가 포인터의 클릭과 휠이 됩니다.' },
+      { title: '여러 기기', desc: '모든 기기가 동시에 같은 모니터를 미러링합니다.' },
+    ],
+    monitor: {
+      title: '휴대폰 전용 모니터',
+      desc: 'labwc는 키에 연결한 동작으로 가상 모니터를 추가할 수 있습니다. `~/.config/labwc/rc.xml`의 `<keyboard>` 섹션에 연결하고(파일이 없으면 먼저 `/etc/xdg/labwc/rc.xml`을 그곳에 복사), labwc 설정을 다시 불러오세요. 처음 연결한 기기는 자기 크기에 맞는 전용 모니터를 다른 모니터 오른쪽에 받고, 나머지는 미러링합니다.',
+    },
+    video: [
+      { title: 'Raspberry Pi 4', desc: 'H.264를 하드웨어로 인코딩합니다(`v4l2h264enc`), 최대 1920×1080. 더 큰 모니터에서는 동영상이 무손실로 전송됩니다. 확인하려면:' },
+      { title: 'Raspberry Pi 5', desc: '동영상 인코더가 없어서 동영상은 무손실로 전송됩니다. `--video software`를 쓰면 프로세서가 코어 절반으로 인코딩합니다:' },
+      { title: '모두 무손실', desc: '정확한 화면은 인코더가 필요 없고 어디서나 동작합니다. 모두 무손실로 보내려면:' },
+    ],
+    status: '현황: aarch64용 빌드는 확인했고 일반 컴퓨터의 labwc에서 테스트했지만, 실제 파이에서는 아직 실행해 보지 않았습니다.',
+    other: {
+      title: '다른 보드',
+      desc: '`vitral-display`는 wlroots 데스크톱인 labwc, Sway, Hyprland를 같은 방식으로 녹화합니다. 이 중 하나가 도는 다른 보드에서도 Vitral을 빌드하면 똑같이 쓸 수 있습니다.',
+    },
+    trouble: [
+      { q: 'SSH로 시작하면 데스크톱을 못 찾아요', a: '데스크톱 세션을 넘겨주세요: `XDG_RUNTIME_DIR=/run/user/$(id -u)`와 `WAYLAND_DISPLAY=wayland-0`. labwc 키도 쓰려면 `XDG_CURRENT_DESKTOP=labwc`를 더하세요.' },
+      { q: '파이가 Wayfire나 X11을 써요', a: '`sudo raspi-config`에서 labwc로 바꾸세요: Advanced Options, Wayland, labwc.' },
+      { q: '모니터가 두 대예요: 어느 쪽이 보이나요?', a: 'labwc가 처음 나열하는 쪽입니다. 다른 쪽은 `--mirror --connector HDMI-A-2`로 고릅니다.' },
+      { q: '휴대폰이 파이 모니터를 미러링만 해요', a: '그게 기본입니다. labwc는 프로그램이 모니터를 추가하지 못하게 합니다. 전용 모니터를 원하면 키를 연결하세요(위 참고). labwc가 아무것도 추가하지 않으면 로그에 이유가 나옵니다.' },
+      { q: '동영상이 대역폭을 많이 써요', a: '동영상 인코더가 없으면 무손실로 보냅니다. Pi 4에서는 `--list-video-encoders`를 확인하고, Pi 5에서는 `--video software`를 써 보세요.' },
+      { q: '옮긴 창이 늦게 따라와요', a: 'labwc가 다른 프로그램에 창 위치를 알려 주지 않아서, 옮긴 창은 기기에서 복사되지 않고 다시 전송됩니다.' },
+    ],
+  },
+  pdf: {
+    kicker: 'PDF',
+    title: '가이드를 가지고 다니세요.',
+    dim: '인쇄해서, 또는 오프라인으로.',
+    lead: '두 가지 방법, 모든 명령어, 흔한 문제의 해결법을 인쇄용으로 정리했습니다.',
+    download: 'PDF 다운로드',
+    print: 'PDF로 저장',
+    hint: '인쇄 창에서 “PDF로 저장”을 고르세요.',
+    english: '영문 PDF',
+  },
+  footer: {
+    about: 'Vitral은 오픈 소스 프로젝트입니다.',
+    home: '홈',
+    download: 'Vitral 다운로드',
+    made: '콜롬비아에서 제작',
+    crumb: '라즈베리 파이 가이드',
+  },
+};
+
+export default ko;

@@ -1,0 +1,144 @@
+VITRAL - More screens. Only what changes travels.
+https://vitral.sh
+
+======================================================================
+ESPAÑOL
+======================================================================
+
+Cómo empezar
+
+1. Descomprime esta carpeta donde quieras:
+     tar -xzf vitral-linux-x86_64.tar.gz
+2. Abre la aplicación: ./vitral (dentro de la carpeta "vitral").
+   Funciona en GNOME, KDE Plasma, Sway e Hyprland, y usa PipeWire y
+   GStreamer, que traen las distribuciones de escritorio. No necesita
+   permisos de administrador.
+   Al abrirse, la aplicación se añade al menú de aplicaciones con su
+   icono, solo para tu usuario.
+   En GNOME, la aplicación instala sola la pequeña extensión de Vitral
+   para GNOME Shell, solo para tu usuario, con la que los dispositivos
+   pueden traer las ventanas del escritorio a su pantalla: cierra sesión y
+   vuelve a entrar una vez para que GNOME la active.
+3. Elige compartir esta pantalla: Duplicar o Extender.
+4. En el celular, la tablet o la placa, escanea el código QR que muestra
+   Vitral, o abre la dirección que aparece debajo. La primera vez, escribe
+   en el computador el código de 6 dígitos que muestra el dispositivo;
+   después se conecta solo.
+
+El dispositivo no instala nada: solo usa su navegador. El computador y el
+dispositivo deben estar en la misma red (Wi-Fi o cable).
+
+Qué hay en esta carpeta
+
+  vitral            La aplicación.
+  vitral-display    Comparte la pantalla (lo abre la aplicación).
+  vitral-receiver   Usa este computador como pantalla de otro (lo abre la
+                    aplicación).
+  web               La página que abren los dispositivos.
+  LICENSING.md, LICENSES, THIRD_PARTY_LICENSES.txt
+                    Las licencias de Vitral y de lo que incluye.
+
+Verificar la descarga
+
+  El SHA-256 del archivo debe coincidir con el de
+  https://vitral.sh/download/SHA256SUMS (o con el de SHA256SUMS en la
+  versión de GitHub, si lo descargaste de allí):
+    sha256sum vitral-linux-x86_64.tar.gz
+  Y para comprobar que GitHub lo compiló a partir del código de Vitral
+  (con GitHub CLI):
+    gh attestation verify vitral-linux-x86_64.tar.gz --repo mirrolabs/vitral
+  Si lo descargaste de una versión publicada en GitHub
+  (https://github.com/mirrolabs/vitral/releases), el flujo de publicación
+  de Vitral también lo firmó. Con cosign y el archivo .sigstore.json que
+  está a su lado en esa página:
+    cosign verify-blob --bundle vitral-linux-x86_64.tar.gz.sigstore.json \
+      --certificate-identity-regexp '^https://github\.com/mirrolabs/vitral/\.github/workflows/release\.yml@refs/tags/v' \
+      --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+      vitral-linux-x86_64.tar.gz
+  Con GPG, cuando la clave de publicación de Vitral esté en
+  https://vitral.sh/vitral-release-key.asc:
+    gpg --verify vitral-linux-x86_64.tar.gz.asc vitral-linux-x86_64.tar.gz
+
+Instalar con un comando
+
+  En una terminal, en lugar de esta carpeta:
+    curl -fsSL https://vitral.sh/install.sh | sh
+  Instala Vitral solo para tu usuario, sin root, en ~/.local/share/vitral,
+  con ~/.local/bin/vitral y una entrada en el menú de aplicaciones,
+  comprueba el SHA-256 y lo abre; en GNOME también instala la extensión
+  de Vitral para GNOME Shell. Para actualizar, vuelve a ejecutarlo.
+  Para desinstalar:
+    curl -fsSL https://vitral.sh/install.sh | sh -s -- --uninstall
+
+Vitral es software libre bajo la licencia AGPL-3.0 (LICENSING.md).
+Contacto: hola@mirrolabs.com
+
+======================================================================
+ENGLISH
+======================================================================
+
+Getting started
+
+1. Unpack this folder wherever you like:
+     tar -xzf vitral-linux-x86_64.tar.gz
+2. Open the application: ./vitral (inside the "vitral" folder).
+   It works on GNOME, KDE Plasma, Sway and Hyprland, and uses PipeWire and
+   GStreamer, which desktop distributions include. It needs no
+   administrator rights.
+   When it opens, the application adds itself to the applications menu
+   with its icon, for your user only.
+   On GNOME, the application installs Vitral's small GNOME Shell
+   extension by itself, for your user only, through which devices can
+   bring the desktop's windows to their screen: log out and back in once
+   for GNOME to turn it on.
+3. Choose to share this screen: Mirror or Extend.
+4. On the phone, tablet or board, scan the QR code Vitral shows, or open
+   the address below it. The first time, type on the computer the 6-digit
+   code the device shows; after that it connects by itself.
+
+The device installs nothing: it only uses its browser. The computer and
+the device must be on the same network (Wi-Fi or cable).
+
+What is in this folder
+
+  vitral            The application.
+  vitral-display    Shares the screen (the application starts it).
+  vitral-receiver   Uses this computer as a screen of another one (the
+                    application starts it).
+  web               The page devices open.
+  LICENSING.md, LICENSES, THIRD_PARTY_LICENSES.txt
+                    The licenses of Vitral and of what it includes.
+
+Verify the download
+
+  The file's SHA-256 must match the one in
+  https://vitral.sh/download/SHA256SUMS (or in SHA256SUMS on the GitHub
+  release, if you downloaded it from there):
+    sha256sum vitral-linux-x86_64.tar.gz
+  And to check that GitHub built it from Vitral's code (with GitHub CLI):
+    gh attestation verify vitral-linux-x86_64.tar.gz --repo mirrolabs/vitral
+  If you downloaded it from a GitHub release
+  (https://github.com/mirrolabs/vitral/releases), Vitral's release
+  workflow signed it too. With cosign and the .sigstore.json file beside
+  it on that page:
+    cosign verify-blob --bundle vitral-linux-x86_64.tar.gz.sigstore.json \
+      --certificate-identity-regexp '^https://github\.com/mirrolabs/vitral/\.github/workflows/release\.yml@refs/tags/v' \
+      --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+      vitral-linux-x86_64.tar.gz
+  With GPG, once Vitral's release key is published at
+  https://vitral.sh/vitral-release-key.asc:
+    gpg --verify vitral-linux-x86_64.tar.gz.asc vitral-linux-x86_64.tar.gz
+
+Install with one command
+
+  In a terminal, instead of this folder:
+    curl -fsSL https://vitral.sh/install.sh | sh
+  It installs Vitral for your user only, without root, in
+  ~/.local/share/vitral, with ~/.local/bin/vitral and an entry in the
+  applications menu, checks the SHA-256 and opens it; on GNOME it also
+  installs Vitral's GNOME Shell extension. Run it again to update. To
+  uninstall:
+    curl -fsSL https://vitral.sh/install.sh | sh -s -- --uninstall
+
+Vitral is free software under the AGPL-3.0 license (LICENSING.md).
+Contact: hola@mirrolabs.com

@@ -1,0 +1,77 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+/* Contact, in one row at the top of the footer: the email, who makes Vitral,
+   and a coffee for the project. */
+import CoffeeCup from './CoffeeCup.astro';
+import { copy } from '../data/i18n';
+import { EMAIL, MIRROLABS_URL, DONATE_URL, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const all = copy[Astro.props.lang];
+const t = all.contact;
+---
+<div class="cells cells-3 contact" id="contact">
+  <a class="cell link" href={`mailto:${EMAIL}`}>
+    <span class="k">{t.sub}</span><span class="v">{EMAIL}</span><span class="go" aria-hidden="true">↗</span>
+  </a>
+  <a class="cell link" href={MIRROLABS_URL} target="_blank" rel="noopener">
+    <span class="k">{t.by}</span><span class="v">Mirrolabs</span><span class="go" aria-hidden="true">↗</span>
+  </a>
+  <div class="cell donate">
+    <CoffeeCup />
+    <a class="btn btn-primary" href={DONATE_URL} target="_blank" rel="noopener" title={all.support.external}>{t.donate} <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+</div>
+<style>
+  .contact {
+    border-top: 0;
+    scroll-margin-top: 72px;
+  }
+  .cell {
+    padding-top: 26px;
+    padding-bottom: 26px;
+  }
+  .link {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: relative;
+  }
+  .k {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--subtle);
+  }
+  .v {
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--fg-strong);
+    overflow-wrap: anywhere;
+  }
+  .go {
+    position: absolute;
+    right: var(--pad);
+    top: 26px;
+    color: var(--subtle);
+    transition:
+      transform 0.2s,
+      color 0.2s;
+  }
+  .link:hover .go {
+    color: var(--fg-strong);
+    transform: translate(3px, -3px);
+  }
+  .donate {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  @media (max-width: 900px) {
+    .contact > .donate {
+      grid-column: 1 / -1;
+      border-right: 0;
+    }
+  }
+</style>

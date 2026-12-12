@@ -1,0 +1,51 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+/*
+ * First-visit language detection, on `/` (Spanish) only. Inline and first in
+ * <head>, so it runs before anything is painted; it loads nothing.
+ *
+ * - A language the visitor chose in a language menu (LANG_STORAGE_KEY) is
+ *   kept: `/` goes to it, or stays when it is Spanish. Detection never
+ *   overrides it.
+ * - Otherwise the first of navigator.languages the site has wins: zh-TW,
+ *   zh-HK, zh-MO and zh-Hant go to /zh-tw/, other Chinese to /zh/, anything
+ *   else by its primary subtag; with none of them, English (the x-default).
+ * - Where the browser's storage is unavailable the page stays as it is: a
+ *   choice could not be kept there, so a redirect could not be undone.
+ * - Crawlers keep `/` as Spanish: search engines' (Googlebot, Bingbot,
+ *   Baiduspider, YandexBot, Naver's Yeti, DuckDuckBot, Applebot...) and AI
+ *   assistants' (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-User,
+ *   PerplexityBot, Google-Extended, CCBot...), named by CRAWLERS in site.ts.
+ *
+ * While the redirect is under way the body is hidden, so the Spanish page
+ * never shows; the background stays black (Layout's inline styles).
+ */
+import { LANGS, DEFAULT_LANG, X_DEFAULT_LANG, LANG_STORAGE_KEY, CRAWLERS } from '../data/site';
+
+const code = `(function(){
+var K=${JSON.stringify(LANG_STORAGE_KEY)},L=${JSON.stringify(LANGS)},D=${JSON.stringify(DEFAULT_LANG)},X=${JSON.stringify(X_DEFAULT_LANG)};
+var n=navigator;
+if(${CRAWLERS}.test(n.userAgent||''))return;
+var c;
+try{c=localStorage.getItem(K)}catch(e){return}
+function pick(tags){
+for(var i=0;i<tags.length;i++){
+var t=String(tags[i]).toLowerCase().split(/[-_]/),p=t[0];
+if(p==='zh'){
+if(t.indexOf('hant')>0)return 'zh-tw';
+if(t.indexOf('hans')>0)return 'zh';
+return /^(tw|hk|mo)$/.test(t[t.length-1])?'zh-tw':'zh';
+}
+if(L.indexOf(p)>=0)return p;
+}
+return X;
+}
+var l=c&&L.indexOf(c)>=0?c:pick(n.languages&&n.languages.length?n.languages:[n.language||'']);
+if(l===D)return;
+var s=document.createElement('style');
+s.textContent='body{display:none!important}';
+document.head.appendChild(s);
+location.replace('/'+l+'/'+location.search+location.hash);
+})();`;
+---
+<script is:inline set:html={code} />

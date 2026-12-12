@@ -1,0 +1,180 @@
+// SPDX-License-Identifier: CC-BY-4.0
+import type { Copy } from './es';
+
+const vi: Copy = {
+  htmlLang: 'vi',
+  meta: {
+    title: 'Dùng máy tính bảng, điện thoại làm màn hình phụ — Vitral',
+    description:
+      'Dùng máy tính bảng, điện thoại, iPad hoặc laptop làm màn hình phụ cho Windows hoặc Linux qua Wi-Fi hoặc USB-C. Miễn phí, mã nguồn mở, không cần cài đặt.',
+    imageAlt: 'Vitral: màn hình nào cũng thành màn hình phụ. Máy tính bảng hoặc điện thoại làm màn hình thứ hai của PC Windows hoặc Linux.',
+    ogLine: 'Máy tính bảng hoặc điện thoại thành màn hình phụ.',
+    howTo: 'Cách dùng máy tính bảng hoặc điện thoại làm màn hình phụ',
+  },
+  intro: {
+    title: 'Vitral là gì?',
+    text: 'Vitral là phần mềm miễn phí, mã nguồn mở, biến điện thoại, máy tính bảng hoặc bất kỳ trình duyệt nào thành màn hình phụ cho PC Windows hoặc Linux, qua Wi-Fi hoặc USB-C, không cần cài gì trên thiết bị. Chữ hiển thị chính xác từng điểm ảnh, chỉ phần chuyển động mới gửi dưới dạng video, và kết nối được mã hóa đầu cuối.',
+  },
+  nav: {
+    how: 'Cách hoạt động',
+    difference: 'Điểm khác biệt',
+    features: 'Tính năng',
+    security: 'Bảo mật',
+    faq: 'Câu hỏi',
+    download: 'Tải về',
+    code: 'Mã nguồn',
+    language: 'Ngôn ngữ',
+    skip: 'Chuyển đến nội dung',
+  },
+  hero: {
+    title: 'Màn hình nào cũng thành màn hình phụ.',
+    sub: 'Dùng máy tính bảng hoặc điện thoại làm màn hình phụ cho PC, không cần cài đặt.',
+    ctaDownload: 'Tải về',
+    ctaOpen: 'Mở trên thiết bị này',
+    scene: {
+      label: 'Một chiếc laptop có màn hình nền mở rộng sang một máy tính bảng và một điện thoại qua kết nối mã hóa ML-KEM-768. Một cửa sổ trượt theo con trỏ sang máy tính bảng: khi di chuyển thì truyền dạng video, khi dừng lại thì chính xác trở lại. Điện thoại phát âm thanh.',
+      laptop: 'Máy tính',
+      tablet: 'Máy tính bảng · mở rộng',
+      phone: 'Điện thoại · âm thanh',
+      exact: 'chính xác',
+      video: 'video',
+      sound: 'Âm thanh ở đây',
+      docTitle: 'Chữ sắc nét, từng điểm ảnh.',
+      pause: 'Tạm dừng',
+      play: 'Phát',
+    },
+  },
+  proof: {
+    label: 'Đã đo',
+    items: [
+      { label: 'ít dữ liệu hơn khi cuộn' },
+      { label: 'ít dữ liệu hơn khi kéo cửa sổ' },
+      { label: 'độ trễ âm thanh' },
+    ],
+  },
+  steps: {
+    kicker: 'Cách hoạt động',
+    title: 'Màn hình phụ trong ba bước.',
+    items: [
+      { title: 'Cài đặt', desc: 'Vitral, trên PC Windows hoặc Linux.' },
+      { title: 'Quét', desc: 'Mã QR, bằng thiết bị.' },
+      { title: 'Xong', desc: 'Thêm một màn hình nữa.' },
+    ],
+    usb: 'Dùng cáp USB-C cũng được, không cần Wi-Fi.',
+    devicesLabel: 'Thiết bị hỗ trợ',
+    devices: ['Điện thoại', 'Máy tính bảng / iPad', 'Laptop', 'Raspberry Pi'],
+  },
+  diff: {
+    kicker: 'Điểm khác biệt',
+    title: 'Sắc nét khi đứng yên. Mượt mà khi chuyển động.',
+    lead: 'Chữ chính xác; video chỉ ở nơi có chuyển động.',
+    demo: {
+      label: 'Sơ đồ ô: một cửa sổ di chuyển; các ô nó đi qua chuyển thành video và, khi dừng lại, chính xác trở lại.',
+      hint: 'Kéo cửa sổ hoặc dùng phím mũi tên. Hiển thị ở một phần tư tốc độ.',
+      moving: 'Di chuyển · video',
+      still: 'Đứng yên · chính xác',
+      videoTiles: 'ô dạng video',
+      pause: 'Tạm dừng',
+      play: 'Chạy hoạt ảnh',
+    },
+    kinds: [
+      { name: 'Chính xác', desc: 'Chữ không mất dữ liệu; màn hình đứng yên không gửi gì.' },
+      { name: 'Video', desc: 'Chỉ ở nơi có chuyển động, bằng GPU.' },
+      { name: 'Sao chép', desc: 'Nội dung bị dời được sao chép ngay trên thiết bị.' },
+    ],
+  },
+  features: {
+    kicker: 'Tính năng',
+    title: 'Mọi điều một màn hình làm được.',
+    items: [
+      { title: 'Âm thanh', desc: 'Âm thanh của PC phát trên thiết bị.' },
+      { title: 'Windows và Linux', desc: 'Windows 10 và 11, GNOME, KDE Plasma, Sway, Hyprland và Raspberry Pi OS.' },
+      { title: 'Nhiều màn hình', desc: 'Nhiều thiết bị cùng lúc.' },
+      { title: 'Cảm ứng', desc: 'Chạm và gõ từ thiết bị.' },
+    ],
+  },
+  security: {
+    kicker: 'Bảo mật',
+    items: [
+      { title: 'Hậu lượng tử', desc: 'ML-KEM-768 + X25519' },
+      { title: 'Chỉ mạng cục bộ', desc: 'Không tài khoản, không đám mây' },
+      { title: 'Mã nguồn mở', desc: 'AGPL-3.0' },
+    ],
+    report: 'Phát hiện lỗ hổng bảo mật? Hãy báo riêng cho chúng tôi.',
+  },
+  download: {
+    kicker: 'Tải về',
+    title: 'Tải Vitral.',
+    dim: 'Miễn phí.',
+    preview: 'Bản xem trước',
+    soon: 'Sắp ra mắt',
+    windows: { name: 'Windows', detail: 'Windows 10 và 11 · x86-64', button: 'Tải cho Windows' },
+    linux: { name: 'Linux', detail: 'GNOME, KDE Plasma, Sway, Hyprland · x86-64', button: 'Tải cho Linux' },
+    pi: { name: 'Raspberry Pi', tag: 'Hướng dẫn', detail: 'Pi 4 và 5 · Raspberry Pi OS', button: 'Xem hướng dẫn' },
+    open: { title: 'Mở trên thiết bị này', desc: 'Đây sẽ là màn hình? Bắt đầu tại đây.', button: 'Mở' },
+    install: {
+      title: 'Cài bằng một lệnh',
+      windows: 'Windows · trong PowerShell',
+      linux: 'Linux · trong terminal',
+      note: 'Chỉ cho người dùng của bạn, không cần quyền quản trị. Kiểm tra SHA-256 rồi mở Vitral.',
+      script: 'Đọc script',
+      copy: 'Sao chép',
+      copied: 'Đã sao chép',
+    },
+    guide: {
+      title: 'Từng bước.',
+      dim: 'Windows, từ tệp .zip.',
+      steps: [
+        'Tải Vitral cho Windows từ trang này.',
+        'Giải nén tệp vào một thư mục, ví dụ Documents. Đừng mở chương trình từ bên trong tệp .zip.',
+        'Mở vitral.exe. Nếu màn hình xanh báo “Windows đã bảo vệ PC của bạn”, hãy bấm “Thông tin thêm”, rồi bấm “Vẫn chạy”.',
+        'Trong Vitral, chọn cách chia sẻ màn hình rồi quét mã QR bằng điện thoại hoặc máy tính bảng.',
+      ],
+      whyTitle: 'Vì sao Windows cảnh báo?',
+      why: 'Bản beta này chưa được ký, nên Windows không nhận ra nhà phát hành. Mã nguồn mở và mọi bản tải xuống đều có thể kiểm chứng. Chỉ tiếp tục nếu bạn tải Vitral từ vitral.sh hoặc GitHub.',
+      mock: {
+        title: 'Windows đã bảo vệ PC của bạn',
+        more: 'Thông tin thêm',
+        run: 'Vẫn chạy',
+        dont: 'Không chạy',
+        alt: 'Minh họa màn hình xanh của Windows: trước tiên “Thông tin thêm”, sau đó “Vẫn chạy”.',
+      },
+    },
+    verify: {
+      title: 'Kiểm chứng bản tải xuống',
+      sha: 'So sánh SHA-256 với danh sách đã công bố:',
+      attest: 'Kiểm tra rằng GitHub đã dựng nó từ mã này:',
+    },
+  },
+  faq: {
+    kicker: 'Câu hỏi',
+    title: 'Câu hỏi thường gặp.',
+    items: [
+      { q: 'Có thể dùng máy tính bảng hoặc điện thoại làm màn hình phụ không?', a: 'Có. Vitral biến máy tính bảng, điện thoại, iPad hoặc laptop thành màn hình phụ của PC Windows hoặc Linux: thiết bị quét mã QR mà Vitral hiển thị và trở thành thêm một màn hình, mở rộng hoặc phản chiếu.' },
+      { q: 'Có cần cài gì trên điện thoại hay máy tính bảng không?', a: 'Không. Chỉ máy tính chạy Vitral; điện thoại hoặc máy tính bảng mở một trang trong trình duyệt khi quét mã QR.' },
+      { q: 'Vitral chạy trên những máy tính nào?', a: 'Vitral chạy trên Windows 10 và 11, và Linux với GNOME, KDE Plasma, Sway, Hyprland hoặc Raspberry Pi OS. Máy Mac có thể làm màn hình trong trình duyệt, nhưng không chia sẻ được màn hình của chính nó.' },
+      { q: 'Có thể dùng máy tính bảng làm màn hình phụ trên Linux không?', a: 'Có. Trên GNOME, KDE Plasma, Sway và Hyprland, Vitral thêm máy tính bảng hoặc điện thoại làm một màn hình nữa của desktop Linux, và cửa sổ chuyển sang đó như sang bất kỳ màn hình nào.' },
+      { q: 'Vitral có chạy qua Wi-Fi, không cần dây không?', a: 'Có. Vitral chạy qua mạng Wi-Fi nội bộ, không cần dây. Cáp USB-C là tùy chọn: kết nối ổn định hơn và không cần Wi-Fi.' },
+      { q: 'Có thể thêm bao nhiêu màn hình?', a: 'Với Vitral, nhiều thiết bị có thể làm màn hình cùng lúc, mỗi thiết bị là một màn hình riêng. Bao nhiêu màn hình chạy mượt tùy vào máy tính và Wi-Fi.' },
+      { q: 'Màn hình của tôi có đi qua máy chủ không?', a: 'Không. Vitral gửi màn hình được mã hóa đầu cuối, trực tiếp từ máy tính đến thiết bị qua mạng nội bộ hoặc cáp USB, không tài khoản, không đám mây.' },
+      { q: 'Vitral có miễn phí không?', a: 'Có. Vitral miễn phí và là mã nguồn mở theo giấy phép AGPL-3.0. Để có giấy phép thương mại, hãy gửi email tới hola@mirrolabs.com.' },
+    ],
+    sources: 'Các con số, đo trong kho mã:',
+  },
+  support: {
+    title: 'Ủng hộ Vitral',
+    text: 'Vitral miễn phí và mã nguồn mở. Nếu nó giúp ích cho bạn, hãy mời chúng tôi một ly cà phê để Vitral tiếp tục phát triển.',
+    external: 'Mở một trang bên ngoài',
+  },
+  contact: {
+    sub: 'Hợp tác và giấy phép',
+    by: 'Một dự án của',
+    donate: 'Mời tôi một ly cà phê',
+  },
+  footer: {
+    rights: 'Vitral là dự án mã nguồn mở.',
+    made: 'Sản xuất tại Colombia',
+  },
+};
+
+export default vi;

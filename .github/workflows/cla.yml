@@ -1,0 +1,81 @@
+# Asks the authors of a pull request to accept the Contributor License
+# Agreement (CLA.md) by commenting the sentence below, once, and records each
+# acceptance in signatures/version1/cla.json on the cla-signatures branch
+# (CONTRIBUTING.md, "Contributor License Agreement").
+#
+# pull_request_target runs this file as it is on main, with a token that can
+# write; it is safe here because no step checks out or runs the pull
+# request's code, and no step puts text from the pull request or a comment
+# into a shell command.
+name: CLA
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_target:
+    types: [opened, closed, synchronize]
+
+permissions: {}
+
+jobs:
+  cla:
+    name: Contributor License Agreement
+    runs-on: ubuntu-latest
+    # Pull requests opened by the repository's owner need no agreement; on a
+    # comment, only the two the action answers start it.
+    if: >-
+      (github.event_name == 'pull_request_target'
+        && github.event.pull_request.user.login != github.repository_owner)
+      || (github.event_name == 'issue_comment'
+        && github.event.issue.pull_request
+        && github.event.issue.user.login != github.repository_owner
+        && (github.event.comment.body == 'recheck'
+          || github.event.comment.body == 'I have read the CLA Document and I hereby sign the CLA'))
+    # As the action requires: writes the signatures (contents), comments on
+    # and locks the pull request (pull-requests), sets its status (statuses)
+    # and runs the check again once everyone has signed (actions).
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
+      statuses: write
+    steps:
+      # The action writes to the branch but cannot create it: the first run
+      # makes it, holding only a README, with no history shared with main.
+      - name: Create the signatures branch if it does not exist
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          if gh api "repos/$REPO/git/ref/heads/cla-signatures" --silent 2>/dev/null; then
+            exit 0
+          fi
+          readme='Signatures of the Contributor License Agreement (CLA.md on main), written by the CLA workflow. Do not edit by hand.'
+          tree=$(jq -n --arg text "$readme" \
+              '{tree: [{path: "README.md", mode: "100644", type: "blob", content: ($text + "\n")}]}' |
+            gh api -X POST "repos/$REPO/git/trees" --input - --jq .sha)
+          commit=$(gh api -X POST "repos/$REPO/git/commits" \
+            -f message='chore: start the CLA signatures branch' -f tree="$tree" --jq .sha)
+          gh api -X POST "repos/$REPO/git/refs" \
+            -f ref=refs/heads/cla-signatures -f sha="$commit" --silent ||
+            gh api "repos/$REPO/git/ref/heads/cla-signatures" --silent
+      - name: Check, and record, the agreement
+        uses: contributor-assistant/github-action@ca4a40a7d1004f18d9960b404b97e5f30a505a08 # v2.6.1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          path-to-signatures: signatures/version1/cla.json
+          path-to-document: https://github.com/${{ github.repository }}/blob/main/CLA.md
+          branch: cla-signatures
+          allowlist: ${{ github.repository_owner }},dependabot[bot],github-actions[bot]
+          signed-commit-message: 'chore: $contributorName accepted the CLA in $owner/$repo'
+          create-file-commit-message: 'chore: create the CLA signatures file'
+          # The bot's comments: English, with one line pointing to the
+          # summaries in docs/cla (scripts/check-cla-summaries.py checks that
+          # each one holds the sentence below, word for word).
+          custom-pr-sign-comment: 'I have read the CLA Document and I hereby sign the CLA'
+          custom-notsigned-prcomment: |
+            Thank you for your pull request. Before it can be merged, $you need to accept the [Contributor License Agreement](https://github.com/${{ github.repository }}/blob/main/CLA.md), once. Read it, then reply on this pull request with the sentence below, exactly as written, in English.
+
+            Summaries in your language · Resúmenes en tu idioma · Résumés dans votre langue · お使いの言語の概要 · 中文摘要 (an aid only; the English text is the agreement): [English](https://github.com/${{ github.repository }}/blob/main/docs/cla/README.md) · [Español](https://github.com/${{ github.repository }}/blob/main/docs/cla/es.md) · [Português](https://github.com/${{ github.repository }}/blob/main/docs/cla/pt.md) · [Français](https://github.com/${{ github.repository }}/blob/main/docs/cla/fr.md) · [Deutsch](https://github.com/${{ github.repository }}/blob/main/docs/cla/de.md) · [Italiano](https://github.com/${{ github.repository }}/blob/main/docs/cla/it.md) · [Nederlands](https://github.com/${{ github.repository }}/blob/main/docs/cla/nl.md) · [Polski](https://github.com/${{ github.repository }}/blob/main/docs/cla/pl.md) · [Русский](https://github.com/${{ github.repository }}/blob/main/docs/cla/ru.md) · [Українська](https://github.com/${{ github.repository }}/blob/main/docs/cla/uk.md) · [Türkçe](https://github.com/${{ github.repository }}/blob/main/docs/cla/tr.md) · [简体中文](https://github.com/${{ github.repository }}/blob/main/docs/cla/zh.md) · [繁體中文](https://github.com/${{ github.repository }}/blob/main/docs/cla/zh-TW.md) · [日本語](https://github.com/${{ github.repository }}/blob/main/docs/cla/ja.md) · [한국어](https://github.com/${{ github.repository }}/blob/main/docs/cla/ko.md) · [Bahasa Indonesia](https://github.com/${{ github.repository }}/blob/main/docs/cla/id.md) · [Tiếng Việt](https://github.com/${{ github.repository }}/blob/main/docs/cla/vi.md) · [हिन्दी](https://github.com/${{ github.repository }}/blob/main/docs/cla/hi.md)
+          custom-allsigned-prcomment: 'All authors of this pull request have accepted the [Contributor License Agreement](https://github.com/${{ github.repository }}/blob/main/CLA.md). Thank you.'

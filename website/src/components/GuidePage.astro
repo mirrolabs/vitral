@@ -1,0 +1,255 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+/* A guide: one need, answered in a few steps and three questions, with the
+   way to the download and to the other guides. */
+import Layout from '../layouts/Layout.astro';
+import PixelIcon from './PixelIcon.astro';
+import Support from './Support.astro';
+import { GUIDE_ICONS } from './guide-icons';
+import { copy } from '../data/i18n';
+import { guides } from '../data/i18n/guides';
+import { GUIDES, PAGE_GROUPS, guidePath, type Guide } from '../data/guides';
+import { guideSchema } from '../data/schema';
+import { pathFor, RECEIVER_PATH, type Lang } from '../data/site';
+import type { IconName } from './PixelIcon.astro';
+
+interface Props {
+  lang: Lang;
+  guide: Guide;
+}
+const { lang, guide } = Astro.props;
+const t = copy[lang];
+const g = guides[lang];
+const c = g[guide];
+const others = GUIDES.filter((id) => id !== guide);
+/* The picture: the computer, how it reaches the device, and the devices. */
+const links: IconName[] = guide === 'wireless' ? ['wifi', 'usb'] : ['wifi'];
+const devices: IconName[] = guide === 'linux' ? ['tablet', 'laptop'] : ['tablet', 'phone'];
+---
+<Layout
+  lang={lang}
+  title={c.title}
+  description={c.description}
+  alternates={PAGE_GROUPS[1 + GUIDES.indexOf(guide)]}
+  schema={guideSchema(lang, guide)}
+>
+  <section class="intro" aria-labelledby="guide-title">
+    <div class="wrap">
+      <nav class="crumbs num" aria-label={g.kicker}>
+        <ol>
+          <li><a href={pathFor(lang)}>{g.home}</a></li>
+          <li><a href={`${pathFor(lang)}#what`}>{g.kicker}</a></li>
+          <li aria-current="page">{c.nav}</li>
+        </ol>
+      </nav>
+      <div class="head">
+        <div class="copy">
+          <h1 id="guide-title" class="title">{c.h1}</h1>
+          <p class="lead">{c.lead}</p>
+          <div class="ctas">
+            <a class="btn btn-primary" href={`${pathFor(lang)}#download`}>
+              <PixelIcon name="download" size={14} /> {g.download}
+            </a>
+            <a class="btn" href={RECEIVER_PATH}>{t.hero.ctaOpen} <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="art" role="img" aria-label={t.meta.imageAlt}>
+          <span class="dev pc"><PixelIcon name={GUIDE_ICONS[guide] === 'wifi' ? 'laptop' : GUIDE_ICONS[guide]} size={56} /></span>
+          <span class="link">
+            {links.map((l) => <PixelIcon name={l} size={20} />)}
+            <span class="wire" aria-hidden="true"></span>
+          </span>
+          <span class="devs">
+            {devices.map((d) => <span class="dev"><PixelIcon name={d} size={48} /></span>)}
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="steps-title">
+    <div class="wrap">
+      <h2 id="steps-title" class="sub label">{g.steps}</h2>
+      <ol class="cells steps">
+        {c.steps.map((s, i) => (
+          <li class="cell step" id={`step-${i + 1}`}>
+            <span class="num idx">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 id="faq-title" class="sub label">{g.faq}</h2>
+      <div class="faq">
+        {c.faq.map((f) => (
+          <div class="qa">
+            <h3>{f.q}</h3>
+            <p>{f.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="more-title">
+    <div class="wrap">
+      <h2 id="more-title" class="sub label">{g.more}</h2>
+      <div class="cells cells-3 more">
+        {others.map((id) => (
+          <a class="cell go" href={guidePath(lang, id)}>
+            <PixelIcon name={GUIDE_ICONS[id]} size={20} />
+            <span>{g[id].h1}</span>
+          </a>
+        ))}
+        <a class="cell go" href={`${pathFor(lang)}#download`}>
+          <PixelIcon name="download" size={20} />
+          <span>{g.download}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+  <Support lang={lang} />
+</Layout>
+<style>
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 20px var(--pad) 0;
+    font-size: 12px;
+    color: var(--subtle);
+  }
+  .crumbs li + li::before {
+    content: '/';
+    margin-right: 8px;
+    color: var(--line-strong);
+  }
+  .crumbs a {
+    color: var(--muted);
+  }
+  .crumbs a:hover {
+    color: var(--fg-strong);
+  }
+  .head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+  }
+  .copy {
+    padding: 40px var(--pad) 64px;
+  }
+  .title {
+    font-size: clamp(34px, 4.2vw, 56px);
+    line-height: 1.04;
+  }
+  .lead {
+    margin-top: 20px;
+    font-size: 18px;
+    line-height: 1.55;
+    max-width: 58ch;
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    height: 240px;
+    margin: 0 var(--pad);
+    color: var(--fg-strong);
+    border: 1px solid var(--line);
+    background:
+      linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 20px 20px,
+      linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 20px 20px;
+  }
+  .dev {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    background: #000;
+    border: 1px solid var(--line-strong);
+  }
+  .pc {
+    width: 88px;
+    height: 88px;
+  }
+  .devs {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--signal, #fff);
+  }
+  .wire {
+    width: 56px;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--fg-strong) 0 6px, transparent 6px 12px);
+  }
+  .sub {
+    padding: 48px var(--pad) 24px;
+  }
+  .steps {
+    list-style: none;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    /* The last column's border falls on the rail. */
+    margin-right: -1px;
+  }
+  .step .idx {
+    display: block;
+    margin-bottom: 14px;
+    font-size: 12px;
+    color: var(--subtle);
+  }
+  .faq {
+    border-top: 1px solid var(--line);
+  }
+  .qa {
+    padding: 24px var(--pad) 28px;
+    border-bottom: 1px solid var(--line);
+  }
+  .qa h3 {
+    font-size: 18px;
+    letter-spacing: -0.02em;
+  }
+  .qa p {
+    margin-top: 10px;
+    color: var(--muted);
+    max-width: 70ch;
+  }
+  .go {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--fg-strong);
+    font-weight: 500;
+  }
+  @media (max-width: 900px) {
+    .head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .copy {
+      padding-bottom: 32px;
+    }
+    .art {
+      margin-bottom: 40px;
+      height: 200px;
+    }
+  }
+</style>

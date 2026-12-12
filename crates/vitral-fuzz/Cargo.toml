@@ -1,0 +1,23 @@
+[package]
+name = "vitral-fuzz"
+description = "Fuzzing harnesses for Vitral's decoder, codec, receiver core, engine and input checks"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords = ["fuzzing", "vitral"]
+categories = ["development-tools::testing"]
+publish = false
+
+[dependencies]
+vitral-proto.workspace = true
+vitral-codec = { path = "../vitral-codec", features = ["zstd-encode"] }
+vitral-engine.workspace = true
+vitral-receiver-core.workspace = true
+vitral-transport.workspace = true
+
+[lints]
+workspace = true

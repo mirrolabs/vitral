@@ -1,0 +1,84 @@
+[package]
+name = "vitral-web"
+description = "Vitral receiver for web browsers, compiled to WebAssembly"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords = ["remote-display", "webassembly", "second-screen", "vitral"]
+categories = ["wasm", "web-programming", "multimedia::video"]
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+vitral-proto.workspace = true
+vitral-receiver-core.workspace = true
+vitral-transport.workspace = true
+# Reads the computer's QR code from the camera, in the page ([`scan`]).
+rqrr = { version = "0.11", default-features = false }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "=0.2.130"
+js-sys = "0.3"
+# Randomness for keys and pairing codes comes from the browser.
+getrandom = { version = "0.3", features = ["wasm_js"] }
+getrandom-04 = { package = "getrandom", version = "0.4", features = ["wasm_js"] }
+getrandom-legacy = { package = "getrandom", version = "0.2", features = ["js"] }
+bytemuck = "1"
+web-sys = { version = "0.3", features = [
+    "AddEventListenerOptions",
+    "BinaryType",
+    "BroadcastChannel",
+    "CanvasRenderingContext2d",
+    "CloseEvent",
+    "CssStyleDeclaration",
+    "CustomEvent",
+    "CustomEventInit",
+    "Document",
+    "DomRect",
+    "Element",
+    "Event",
+    "EventTarget",
+    "HtmlCanvasElement",
+    "HtmlElement",
+    "HtmlInputElement",
+    "InputEvent",
+    "ImageData",
+    "KeyboardEvent",
+    "Location",
+    "MediaQueryList",
+    "MessageEvent",
+    "MouseEvent",
+    "Navigator",
+    "Performance",
+    "Screen",
+    "PointerEvent",
+    "Storage",
+    "WebGlBuffer",
+    "WebGlProgram",
+    "WebGlRenderingContext",
+    "WebGlShader",
+    "WebGlTexture",
+    "WebGlUniformLocation",
+    "VisualViewport",
+    "WebSocket",
+    "WheelEvent",
+    "Window",
+    "DedicatedWorkerGlobalScope",
+    "Worker",
+    "WorkerGlobalScope",
+    "WorkerOptions",
+    "WorkerType",
+] }
+
+[dev-dependencies]
+# Draws QR codes for the tests of [`scan`].
+qrcode = { version = "0.14", default-features = false }
+
+[lints]
+workspace = true

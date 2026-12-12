@@ -1,0 +1,133 @@
+---
+// SPDX-License-Identifier: CC-BY-4.0
+/* A way's numbered steps: each with its text, its commands to copy and a
+   pencil illustration that draws itself in view (draw/arts.ts). */
+import Scene from './Scene.astro';
+import Cmd from './Cmd.astro';
+import Rich from './Rich.astro';
+import { art } from './draw/arts';
+import type { Item } from '../../data/raspberry/types';
+import type { StepPlan } from '../../data/raspberry/guide';
+interface Props {
+  id: string;
+  steps: readonly Item[];
+  plan: readonly StepPlan[];
+  /** Variant of each illustration (draw/arts.ts, `n`). */
+  variants: readonly number[];
+  label: string;
+  copy: string;
+  copied: string;
+}
+const { id, steps, plan, variants, label, copy, copied } = Astro.props;
+---
+<ol class="steps">
+  {steps.map((step, i) => (
+    <li class="step" id={`${id}-${i + 1}`}>
+      <span class="n num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+      <div class="body">
+        <span class="sr-only">{label.replace('{n}', String(i + 1))}:</span>
+        <h4>{step.title}</h4>
+        <p><Rich text={step.desc} /></p>
+        {plan[i].cmds.map((c) => <Cmd cmd={c} copy={copy} copied={copied} />)}
+      </div>
+      <div class="pic">
+        <Scene sketch={art(plan[i].art, 100 + i * 17 + id.length, variants[i])} viewBox="0 0 240 150" class="step-ink" />
+      </div>
+    </li>
+  ))}
+</ol>
+<style>
+  .steps {
+    list-style: none;
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr) minmax(0, 300px);
+    border-bottom: 1px solid var(--line);
+    break-inside: avoid;
+  }
+  .n {
+    padding: 28px 0 0 var(--pad);
+    font-size: 15px;
+    color: var(--signal);
+    letter-spacing: 0.04em;
+  }
+  .body {
+    min-width: 0;
+    padding: 26px var(--pad) 30px 0;
+  }
+  h4 {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    color: var(--fg-strong);
+    text-wrap: balance;
+  }
+  p {
+    margin-top: 8px;
+    max-width: 62ch;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .pic {
+    display: grid;
+    place-items: center;
+    padding: 18px 20px;
+    border-left: 1px solid var(--line);
+    background: radial-gradient(circle at 50% 45%, rgba(94, 162, 255, 0.06), transparent 70%);
+  }
+  .pic :global(.step-ink) {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+  }
+  @media (max-width: 860px) {
+    .step {
+      grid-template-columns: 56px minmax(0, 1fr);
+    }
+    .n {
+      padding-left: var(--pad);
+    }
+    .pic {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      border-left: 0;
+      border-top: 1px dashed var(--line);
+      padding: 14px var(--pad);
+    }
+    .pic :global(.step-ink) {
+      max-width: 300px;
+    }
+  }
+  @media print {
+    .step {
+      grid-template-columns: 12mm minmax(0, 1fr) 50mm;
+    }
+    .pic {
+      grid-column: 3;
+      grid-row: 1;
+      border-top: 0;
+      border-left: 1px solid var(--line);
+    }
+    .pic :global(.step-ink) {
+      max-width: 100%;
+    }
+    .n {
+      padding: 14px 0 0;
+    }
+    .body {
+      padding: 12px 12px 14px 0;
+    }
+    h4 {
+      font-size: 15px;
+    }
+    p {
+      font-size: 11.5px;
+    }
+    .pic {
+      padding: 8px;
+      background: none;
+    }
+  }
+</style>

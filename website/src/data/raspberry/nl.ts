@@ -1,0 +1,156 @@
+// SPDX-License-Identifier: CC-BY-4.0
+// The Raspberry Pi guide in Dutch (from ./en.ts).
+import type { RaspberryCopy } from './types';
+
+const nl: RaspberryCopy = {
+  meta: {
+    title: 'Raspberry Pi als tweede scherm of tv-box voor je pc · Vitral',
+    description:
+      'Maak van een Raspberry Pi 4 of 5 een tweede scherm of tv-box voor je pc via HDMI, of toon het bureaublad van de Raspberry Pi op je telefoon.',
+  },
+  nav: { skip: 'Naar de inhoud', home: 'Vitral', screen: 'Als scherm', phone: 'Op je telefoon', language: 'Taal', pdf: 'PDF' },
+  hero: {
+    kicker: 'Raspberry Pi-handleiding',
+    title: 'Je Raspberry Pi, op twee manieren.',
+    dim: 'Een scherm voor je pc, of zijn bureaublad op je telefoon.',
+    sub: 'Maak van een Raspberry Pi een tv-box die je computer via HDMI toont, of open het bureaublad van de Pi zelf op een telefoon of tablet.',
+    ctaScreen: 'Gebruik hem als scherm',
+    ctaPhone: 'Zijn bureaublad op je telefoon',
+    replay: 'Opnieuw tekenen',
+    facts: ['Raspberry Pi 4 en 5', 'Wifi of netwerkkabel', 'Versleuteld, op je netwerk'],
+    scene: {
+      label: 'Potloodtekening van een singleboardcomputer. Een HDMI-kabel loopt naar een tv, die oplicht met het scherm van de computer; daarna toont een telefoon via wifi het bureaublad van het bord.',
+      board: 'Raspberry Pi',
+      tv: 'Tv · het scherm van je pc',
+      phone: 'Telefoon · het bureaublad van de Pi',
+    },
+  },
+  ui: {
+    choose: 'Kies wat je wilt doen',
+    need: 'Wat je nodig hebt',
+    steps: 'Stap voor stap',
+    step: 'Stap {n}',
+    tips: 'Goed om te weten',
+    works: 'Wat werkt',
+    video: 'Video',
+    trouble: 'Als er iets misgaat',
+    copy: 'Kopiëren',
+    copied: 'Gekopieerd',
+  },
+  screen: {
+    tab: 'Een Raspberry Pi als scherm gebruiken',
+    tabDesc: 'Een tv-box: hij toont het scherm van je computer via HDMI op een tv.',
+    kicker: 'A · Tv-box',
+    title: 'Een Raspberry Pi als scherm.',
+    dim: 'Je computer, op de tv.',
+    lead: 'Via HDMI aangesloten op een tv of monitor toont het bord het scherm van je computer, uitgebreid of gespiegeld, via wifi of een netwerkkabel. Je computer ziet het als nog een apparaat, en op het bord hoeft niets gecompileerd te worden.',
+    need: [
+      { title: 'Raspberry Pi 4 of 5', desc: 'Een Pi 3 werkt voor tekst en vensters; video’s lopen soepeler op een Pi 4 of nieuwer.' },
+      { title: 'Zijn voeding', desc: 'De gewone van het bord.' },
+      { title: 'Een microSD-kaart', desc: 'Met Raspberry Pi OS (met bureaublad).' },
+      { title: 'Een HDMI-kabel en een tv', desc: 'Of een monitor: die wordt het scherm.' },
+      { title: 'Hetzelfde netwerk', desc: 'Als je computer, via wifi of kabel. Een kabel geeft de laagste vertraging.' },
+    ],
+    steps: [
+      { title: 'Bereid de microSD-kaart voor', desc: 'Zet Raspberry Pi OS (met bureaublad) op de kaart met de officiële imager en steek de kaart in het bord.' },
+      { title: 'Sluit HDMI en stroom aan', desc: 'Verbind het bord met de HDMI-kabel met de tv en sluit daarna de stroom aan. Rond de eerste start af: je gebruiker en de wifi.' },
+      { title: 'Installeer Chromium en curl', desc: 'In een terminal op het bord. Op oudere systemen heet de browser `chromium-browser`.' },
+      { title: 'Start het delen op je computer', desc: 'In Vitral, op je pc. Het toont het adres van de pagina die het aanbiedt, zoals `http://192.168.1.10:7421`. Geef je computer een vast adres in de router, zodat het bord hem na een herstart vindt.' },
+      { title: 'Voer het script uit op het bord', desc: 'Download het van deze site en voer het uit met het adres van je computer. Vanaf dan opent het bord die pagina bij elke aanmelding.' },
+      { title: 'Herstart', desc: 'Voorkom dat het scherm uitgaat en herstart (of meld je af en weer aan). Het bord wacht op je computer en opent dan zijn pagina schermvullend.' },
+      { title: 'Koppel één keer', desc: 'De eerste keer toont de tv een code van zes cijfers: typ die in op je computer. Het bord onthoudt de koppeling en verbindt daarna vanzelf.' },
+    ],
+    tips: [
+      { title: 'Muis en toetsenbord', desc: 'Aangesloten op het bord bedienen ze je computer, zoals vanaf elk ander apparaat.' },
+      { title: 'Een nieuw adres', desc: 'Voer het script opnieuw uit met het nieuwe adres. Alles ongedaan maken: `bash raspberry-pi.sh --remove`.' },
+      { title: 'Altijd dezelfde versie', desc: 'Het bord opent de pagina die je computer aanbiedt, dus beide draaien altijd dezelfde versie van Vitral.' },
+    ],
+    usb: {
+      title: 'Via een USB-kabel',
+      desc: 'Een Pi 4 of 5 die met een kabel vanaf zijn USB-C-poort aan je computer hangt, krijgt een eigen verbinding, sneller en stabieler dan wifi. Stel het bord één keer in als USB-netwerkapparaat en geef het script eerst het adres op de kabel en daarna dat op het netwerk. De pagina toont ‘USB’ zolang ze de kabel gebruikt.',
+    },
+    other: {
+      title: 'Andere borden',
+      desc: 'Een Orange Pi, Banana Pi, Rock Pi of vergelijkbaar bord werkt net zo, met een image met bureaublad (Debian, Ubuntu, Armbian of dat van de maker), HDMI en Chromium. Video loopt soepel op 64-bitsborden met vier snelle kernen, zoals een Orange Pi 5; de kleinste borden tonen tekst en vensters, maar geen soepele video.',
+    },
+    trouble: [
+      { q: '‘Chromium is not installed’', a: 'Installeer het met `sudo apt install chromium` (`chromium-browser` op oudere systemen) en voer het script opnieuw uit. Chromium als snap werkt ook.' },
+      { q: 'De tv wordt na een paar minuten zwart', a: 'Zet het uitschakelen van het scherm uit met `sudo raspi-config nonint do_blanking 1` en herstart.' },
+      { q: 'Na een herstart vindt het bord mijn computer niet meer', a: 'Het adres van je computer is veranderd. Reserveer er een vast adres voor in de router, of voer het script opnieuw uit met het nieuwe.' },
+      { q: 'De pagina opent nooit', a: 'Het bord wacht tot je computer antwoordt, zodat het nooit een foutpagina opent. Controleer of Vitral deelt en of beide op hetzelfde netwerk zitten. Starten zonder opnieuw aan te melden: `~/.local/bin/vitral-screen &`.' },
+      { q: 'Video’s haperen', a: 'Een Pi 3 is prima voor tekst en vensters; video’s lopen soepeler op een Pi 4 of nieuwer. Een netwerkkabel geeft de laagste vertraging, een USB-kabel een eigen verbinding.' },
+      { q: 'Hoe maak ik het ongedaan?', a: 'Voer `bash raspberry-pi.sh --remove` uit. De koppeling blijft in `~/.config/vitral-screen` tot je die verwijdert.' },
+    ],
+  },
+  phone: {
+    tab: 'Zijn bureaublad op je telefoon tonen',
+    tabDesc: 'Het bureaublad van de Pi op een telefoon of tablet, met aanraken, muis en toetsen.',
+    kicker: 'B · Bureaublad van de Pi',
+    title: 'Het bureaublad van de Raspberry Pi op je telefoon.',
+    dim: 'Bekeken en bediend vanuit de browser.',
+    lead: 'Een telefoon, tablet of computer opent de pagina die de Pi aanbiedt, toont zijn scherm en bedient het met vingers, muis en toetsenbord. Vitral draait als de gebruiker van het bureaublad: geen root, geen wijziging aan het systeem.',
+    need: [
+      { title: 'Raspberry Pi 4 of 5', desc: 'Met Raspberry Pi OS (met bureaublad) op labwc, standaard sinds oktober 2024.' },
+      { title: 'Zijn voeding', desc: 'De gewone van het bord.' },
+      { title: 'Een microSD-kaart', desc: 'Met Raspberry Pi OS (met bureaublad).' },
+      { title: 'Hetzelfde netwerk', desc: 'De Pi en de telefoon, via wifi of kabel.' },
+      { title: 'Een telefoon of tablet', desc: 'Met een browser. Een computer kan ook.' },
+    ],
+    steps: [
+      { title: 'Controleer of het bureaublad labwc is', desc: 'Dat is standaard sinds oktober 2024. Een ouder image met Wayfire of X11 kan overstappen in `sudo raspi-config`: Advanced Options, Wayland, labwc.' },
+      { title: 'Installeer de hulpmiddelen', desc: 'De bibliotheken die Vitral nodig heeft, daarna Rust. Laad Rust in dezelfde terminal, of open een nieuwe.' },
+      { title: 'Haal de code op en compileer', desc: 'Dit compileert `vitral-display` voor de processor van de Pi (`aarch64`). Dat duurt even.' },
+      { title: 'Bouw de webontvanger', desc: 'De pagina die de telefoon opent. Die is voor elke processor gelijk: je kunt hem ook op een andere computer bouwen en `crates/vitral-web/dist` kopiëren naar een map `web` naast het programma.' },
+      { title: 'Start het delen', desc: 'Vanuit een terminal op het bureaublad van de Pi, in de map `vitral`. Het logboek zegt wat het vond: `recording HDMI-A-1 of labwc`.' },
+      { title: 'Open het op je telefoon', desc: 'Scan de QR-code die de terminal toont, of open `http://<adres van de Pi>:7421`. Deze opdracht toont het adres van de Pi.' },
+      { title: 'Koppel één keer', desc: 'De eerste keer toont de pagina een koppelcode: typ die in de terminal van de Pi.' },
+    ],
+    works: [
+      { title: 'Beeld', desc: 'Opgenomen zoals labwc het tekent, met de aanwijzer. Alleen wat verandert wordt verstuurd, en de pagina toont het exact.' },
+      { title: 'Aanwijzer en toetsen', desc: 'De muis beweegt, klikt en scrolt; toetsen typen met de toetsenbordindeling van de Pi.' },
+      { title: 'Vingers', desc: 'Tikken en vegen worden klikken en scrollen van de aanwijzer.' },
+      { title: 'Meerdere apparaten', desc: 'Allemaal spiegelen ze tegelijk dezelfde monitor.' },
+    ],
+    monitor: {
+      title: 'Een eigen monitor voor je telefoon',
+      desc: 'labwc kan een virtuele monitor toevoegen via acties onder toetsen. Wijs ze toe in de sectie `<keyboard>` van `~/.config/labwc/rc.xml` (heb je die niet, kopieer dan eerst `/etc/xdg/labwc/rc.xml` daarheen) en laad de configuratie van labwc opnieuw. Het eerste apparaat dat verbindt krijgt een eigen monitor, op zijn maat en rechts van de andere; de rest spiegelt.',
+    },
+    video: [
+      { title: 'Raspberry Pi 4', desc: 'Codeert H.264 in hardware (`v4l2h264enc`), tot 1920 bij 1080; op een grotere monitor gaan video’s verliesvrij. Controleren:' },
+      { title: 'Raspberry Pi 5', desc: 'Hij heeft geen video-encoder, dus video’s gaan verliesvrij. `--video software` laat de processor ze coderen, met de helft van zijn kernen:' },
+      { title: 'Alles verliesvrij', desc: 'Exacte beelden hebben geen encoder nodig en werken overal. Alles verliesvrij versturen:' },
+    ],
+    status: 'Stand: de build is gecontroleerd voor aarch64 en getest met labwc op een gewone computer, maar heeft nog niet op een echte Pi gedraaid.',
+    other: {
+      title: 'Andere borden',
+      desc: '`vitral-display` neemt labwc, Sway en Hyprland, de wlroots-bureaubladen, op dezelfde manier op: een ander bord met een daarvan werkt net zo, zodra Vitral erop gebouwd is.',
+    },
+    trouble: [
+      { q: 'Via SSH gestart vindt het het bureaublad niet', a: 'Geef het de sessie van het bureaublad: `XDG_RUNTIME_DIR=/run/user/$(id -u)` en `WAYLAND_DISPLAY=wayland-0`. Voeg `XDG_CURRENT_DESKTOP=labwc` toe om ook de toetsen van labwc te gebruiken.' },
+      { q: 'Mijn Pi draait Wayfire of X11', a: 'Stap over op labwc in `sudo raspi-config`: Advanced Options, Wayland, labwc.' },
+      { q: 'De Pi stuurt twee monitoren aan: welke wordt getoond?', a: 'De eerste die labwc noemt. Kies een andere met `--mirror --connector HDMI-A-2`.' },
+      { q: 'De telefoon spiegelt alleen de monitor van de Pi', a: 'Dat is standaard: labwc laat programma’s geen monitoren toevoegen. Wijs zijn toetsen toe (hierboven) voor een eigen monitor; voegt labwc niets toe, dan zegt het logboek waarom.' },
+      { q: 'Video’s gebruiken veel bandbreedte', a: 'Zonder video-encoder gaan ze verliesvrij. Controleer op een Pi 4 `--list-video-encoders`; probeer op een Pi 5 `--video software`.' },
+      { q: 'Een verplaatst venster volgt traag', a: 'labwc vertelt andere programma’s niet waar zijn vensters staan, dus een verplaatst venster wordt opnieuw verstuurd in plaats van op het apparaat gekopieerd.' },
+    ],
+  },
+  pdf: {
+    kicker: 'PDF',
+    title: 'Neem de handleiding mee.',
+    dim: 'Op papier of offline.',
+    lead: 'Beide manieren, alle opdrachten en de oplossingen voor veelvoorkomende problemen, opgemaakt om te printen.',
+    download: 'Download de pdf',
+    print: 'Opslaan als pdf',
+    hint: 'Kies in het afdrukvenster ‘Opslaan als pdf’.',
+    english: 'Pdf in het Engels',
+  },
+  footer: {
+    about: 'Vitral is een opensourceproject.',
+    home: 'Home',
+    download: 'Vitral downloaden',
+    made: 'Gemaakt in Colombia',
+    crumb: 'Raspberry Pi-handleiding',
+  },
+};
+
+export default nl;

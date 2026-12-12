@@ -1,0 +1,180 @@
+// SPDX-License-Identifier: CC-BY-4.0
+import type { Copy } from './es';
+
+const nl: Copy = {
+  htmlLang: 'nl',
+  meta: {
+    title: 'Tablet of telefoon als tweede scherm voor pc — Vitral',
+    description:
+      'Gebruik een tablet, telefoon, iPad of laptop als tweede scherm voor Windows of Linux, via wifi of USB-C. Gratis, open source, niets te installeren.',
+    imageAlt: 'Vitral: elk scherm, een extra monitor. Een tablet of telefoon als tweede scherm van een Windows- of Linux-pc.',
+    ogLine: 'Je tablet of telefoon als tweede monitor.',
+    howTo: 'Zo gebruik je een tablet of telefoon als tweede monitor',
+  },
+  intro: {
+    title: 'Wat is Vitral?',
+    text: 'Vitral is gratis opensourcesoftware die van een telefoon, een tablet of elke browser een extra monitor maakt voor een Windows- of Linux-pc, via wifi of USB-C, zonder iets op het toestel te installeren. Tekst komt pixel voor pixel aan, alleen wat beweegt gaat als video, en de verbinding is end-to-end versleuteld.',
+  },
+  nav: {
+    how: 'Hoe het werkt',
+    difference: 'Wat het anders maakt',
+    features: 'Functies',
+    security: 'Beveiliging',
+    faq: 'Vragen',
+    download: 'Download',
+    code: 'Code',
+    language: 'Taal',
+    skip: 'Naar de inhoud',
+  },
+  hero: {
+    title: 'Elk scherm, een extra monitor.',
+    sub: 'Gebruik je tablet of telefoon als tweede monitor voor je pc, zonder iets te installeren.',
+    ctaDownload: 'Downloaden',
+    ctaOpen: 'Openen op dit apparaat',
+    scene: {
+      label: 'Een laptop waarvan het bureaublad doorloopt op een tablet en een telefoon, via een met ML-KEM-768 versleutelde verbinding. Een venster schuift met de cursor naar de tablet: tijdens het bewegen gaat het als video, stil wordt het weer exact. De telefoon speelt het geluid af.',
+      laptop: 'Computer',
+      tablet: 'Tablet · uitgebreid',
+      phone: 'Telefoon · geluid',
+      exact: 'exact',
+      video: 'video',
+      sound: 'Geluid hier',
+      docTitle: 'Scherpe tekst, pixel voor pixel.',
+      pause: 'Pauzeren',
+      play: 'Afspelen',
+    },
+  },
+  proof: {
+    label: 'Gemeten',
+    items: [
+      { label: 'minder data bij scrollen' },
+      { label: 'minder data om een venster te verslepen' },
+      { label: 'vertraging van het geluid' },
+    ],
+  },
+  steps: {
+    kicker: 'Hoe het werkt',
+    title: 'Een tweede scherm in drie stappen.',
+    items: [
+      { title: 'Installeer', desc: 'Vitral, op je Windows- of Linux-pc.' },
+      { title: 'Scan', desc: 'De QR-code, met het apparaat.' },
+      { title: 'Klaar', desc: 'Je hebt een scherm erbij.' },
+    ],
+    usb: 'Ook via een USB-C-kabel, zonder wifi.',
+    devicesLabel: 'Ondersteunde apparaten',
+    devices: ['Telefoon', 'Tablet / iPad', 'Laptop', 'Raspberry Pi'],
+  },
+  diff: {
+    kicker: 'Wat het anders maakt',
+    title: 'Scherp in rust. Vloeiend in beweging.',
+    lead: 'Exacte tekst; video alleen waar iets beweegt.',
+    demo: {
+      label: 'Tegeldiagram: een venster beweegt; de tegels die het passeert worden video en worden weer exact zodra het stilstaat.',
+      hint: 'Sleep het venster of gebruik de pijltjestoetsen. Op kwart snelheid.',
+      moving: 'Beweegt · video',
+      still: 'Stil · exact',
+      videoTiles: 'tegels als video',
+      pause: 'Pauzeren',
+      play: 'Animeren',
+    },
+    kinds: [
+      { name: 'Exact', desc: 'Verliesvrije tekst; een stilstaand scherm stuurt niets.' },
+      { name: 'Video', desc: 'Alleen waar iets beweegt, op de GPU.' },
+      { name: 'Kopie', desc: 'Wat verschuift, wordt op het apparaat gekopieerd.' },
+    ],
+  },
+  features: {
+    kicker: 'Functies',
+    title: 'Alles wat een monitor doet.',
+    items: [
+      { title: 'Geluid', desc: 'Het geluid van je pc speelt af op het apparaat.' },
+      { title: 'Windows en Linux', desc: 'Windows 10 en 11, GNOME, KDE Plasma, Sway, Hyprland en Raspberry Pi OS.' },
+      { title: 'Meerdere schermen', desc: 'Meerdere apparaten tegelijk.' },
+      { title: 'Aanraken', desc: 'Tik en typ vanaf het apparaat.' },
+    ],
+  },
+  security: {
+    kicker: 'Beveiliging',
+    items: [
+      { title: 'Post-kwantum', desc: 'ML-KEM-768 + X25519' },
+      { title: 'Alleen lokaal netwerk', desc: 'Geen accounts, geen cloud' },
+      { title: 'Open source', desc: 'AGPL-3.0' },
+    ],
+    report: 'Een beveiligingsprobleem gevonden? Meld het vertrouwelijk.',
+  },
+  download: {
+    kicker: 'Download',
+    title: 'Download Vitral.',
+    dim: 'Gratis.',
+    preview: 'Preview',
+    soon: 'Binnenkort',
+    windows: { name: 'Windows', detail: 'Windows 10 en 11 · x86-64', button: 'Download voor Windows' },
+    linux: { name: 'Linux', detail: 'GNOME, KDE Plasma, Sway, Hyprland · x86-64', button: 'Download voor Linux' },
+    pi: { name: 'Raspberry Pi', tag: 'Handleiding', detail: 'Pi 4 en 5 · Raspberry Pi OS', button: 'Lees de handleiding' },
+    open: { title: 'Openen op dit apparaat', desc: 'Wordt dit het scherm? Begin hier.', button: 'Openen' },
+    install: {
+      title: 'Installeren met één opdracht',
+      windows: 'Windows · in PowerShell',
+      linux: 'Linux · in een terminal',
+      note: 'Alleen voor jouw gebruiker, zonder beheerder. Controleert de SHA-256 en opent dan Vitral.',
+      script: 'Lees het script',
+      copy: 'Kopiëren',
+      copied: 'Gekopieerd',
+    },
+    guide: {
+      title: 'Stap voor stap.',
+      dim: 'Windows, met de .zip.',
+      steps: [
+        'Download Vitral voor Windows op deze pagina.',
+        'Pak het bestand uit in een map, bijvoorbeeld Documenten. Open de programma’s niet vanuit de .zip.',
+        'Open vitral.exe. Toont een blauw scherm “Uw pc is beveiligd door Windows”, klik dan op “Meer informatie” en daarna op “Toch uitvoeren”.',
+        'Kies in Vitral hoe je het scherm deelt en scan de QR-code met je telefoon of tablet.',
+      ],
+      whyTitle: 'Waarom waarschuwt Windows?',
+      why: 'Deze bèta is nog niet ondertekend, dus Windows herkent de uitgever niet. De code is open en elke download is te controleren. Ga alleen verder als je Vitral van vitral.sh of GitHub hebt gedownload.',
+      mock: {
+        title: 'Uw pc is beveiligd door Windows',
+        more: 'Meer informatie',
+        run: 'Toch uitvoeren',
+        dont: 'Niet uitvoeren',
+        alt: 'Illustratie van het blauwe Windows-scherm: eerst “Meer informatie”, dan “Toch uitvoeren”.',
+      },
+    },
+    verify: {
+      title: 'Controleer je download',
+      sha: 'Vergelijk de SHA-256 met de gepubliceerde lijst:',
+      attest: 'Controleer dat GitHub hem uit deze code heeft gebouwd:',
+    },
+  },
+  faq: {
+    kicker: 'Vragen',
+    title: 'Veelgestelde vragen.',
+    items: [
+      { q: 'Kan ik mijn tablet of telefoon als tweede monitor gebruiken?', a: 'Ja. Vitral maakt van een tablet, telefoon, iPad of laptop een tweede monitor voor een Windows- of Linux-pc: het toestel scant de QR-code die Vitral toont en wordt een extra scherm, uitgebreid of gespiegeld.' },
+      { q: 'Moet ik iets installeren op de telefoon of tablet?', a: 'Nee. Alleen de computer draait Vitral; de telefoon of tablet opent een pagina in de browser bij het scannen van de QR-code.' },
+      { q: 'Met welke computers werkt Vitral?', a: 'Vitral werkt op Windows 10 en 11, en op Linux met GNOME, KDE Plasma, Sway, Hyprland of Raspberry Pi OS. Een Mac kan scherm zijn, in de browser, maar zijn eigen scherm niet delen.' },
+      { q: 'Kan ik een tablet als tweede scherm gebruiken onder Linux?', a: 'Ja. Op GNOME, KDE Plasma, Sway en Hyprland voegt Vitral de tablet of telefoon toe als extra monitor van het Linux-bureaublad, en vensters gaan erheen zoals naar elke monitor.' },
+      { q: 'Werkt Vitral via wifi, zonder kabels?', a: 'Ja. Vitral werkt via het lokale wifinetwerk, zonder kabels. Een USB-C-kabel is optioneel: die geeft een stabielere verbinding en heeft geen wifi nodig.' },
+      { q: 'Hoeveel schermen kan ik toevoegen?', a: 'Met Vitral kunnen meerdere toestellen tegelijk scherm zijn, elk een eigen monitor. Hoeveel er vloeiend blijven, hangt af van de computer en de wifi.' },
+      { q: 'Gaat mijn scherm via een server?', a: 'Nee. Vitral stuurt het scherm end-to-end versleuteld rechtstreeks van de computer naar het toestel, via het lokale netwerk of een USB-kabel, zonder accounts en zonder cloud.' },
+      { q: 'Is Vitral gratis?', a: 'Ja. Vitral is gratis en open source onder de AGPL-3.0. Voor een commerciële licentie mail je naar hola@mirrolabs.com.' },
+    ],
+    sources: 'De cijfers, gemeten in de repository:',
+  },
+  support: {
+    title: 'Steun Vitral',
+    text: 'Vitral is gratis en open source. Heb je er wat aan, trakteer ons dan op koffie, zodat het kan blijven groeien.',
+    external: 'Opent een externe pagina',
+  },
+  contact: {
+    sub: 'Samenwerkingen en licenties',
+    by: 'Een project van',
+    donate: 'Trakteer me op koffie',
+  },
+  footer: {
+    rights: 'Vitral is een opensourceproject.',
+    made: 'Gemaakt in Colombia',
+  },
+};
+
+export default nl;

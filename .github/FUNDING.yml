@@ -1,0 +1,3 @@
+# The Sponsor button: the donation page the application and the website link
+# to (DONATE_URL in crates/vitral-app/src/support.rs and website/src/data/site.ts).
+buy_me_a_coffee: yonathandev

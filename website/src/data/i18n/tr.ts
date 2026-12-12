@@ -1,0 +1,180 @@
+// SPDX-License-Identifier: CC-BY-4.0
+import type { Copy } from './es';
+
+const tr: Copy = {
+  htmlLang: 'tr',
+  meta: {
+    title: 'Tablet veya telefonu ikinci monitör yapın — Vitral',
+    description:
+      'Tablet, telefon, iPad veya laptopu Windows ya da Linux için ikinci monitör olarak kullanın; Wi-Fi veya USB-C ile. Ücretsiz, açık kaynak, kurulum gerekmez.',
+    imageAlt: 'Vitral: her ekran bir monitör daha. Windows veya Linux bilgisayarın ikinci ekranı olarak bir tablet ya da telefon.',
+    ogLine: 'Tabletiniz veya telefonunuz ikinci monitör olsun.',
+    howTo: 'Tablet veya telefon ikinci monitör olarak nasıl kullanılır',
+  },
+  intro: {
+    title: 'Vitral nedir?',
+    text: 'Vitral, bir telefonu, tableti veya herhangi bir tarayıcıyı Windows ya da Linux bilgisayar için ek bir monitöre dönüştüren ücretsiz ve açık kaynaklı bir yazılımdır; Wi-Fi veya USB-C ile çalışır ve cihaza hiçbir şey kurulmaz. Metin piksel piksel ulaşır, yalnızca hareket eden kısım video olarak gider ve bağlantı uçtan uca şifrelidir.',
+  },
+  nav: {
+    how: 'Nasıl çalışır',
+    difference: 'Farkı ne',
+    features: 'Özellikler',
+    security: 'Güvenlik',
+    faq: 'Sorular',
+    download: 'İndir',
+    code: 'Kod',
+    language: 'Dil',
+    skip: 'İçeriğe geç',
+  },
+  hero: {
+    title: 'Her ekran bir monitör daha.',
+    sub: 'Tabletinizi veya telefonunuzu bilgisayarınıza ikinci monitör yapın; hiçbir şey kurmadan.',
+    ctaDownload: 'İndir',
+    ctaOpen: 'Bu cihazda aç',
+    scene: {
+      label: 'Masaüstü, ML-KEM-768 ile şifrelenmiş bir bağlantı üzerinden bir tablete ve bir telefona uzanan bir dizüstü bilgisayar. Bir pencere imleçle birlikte tablete kayar: hareket ederken video olarak gider, durunca yeniden birebir olur. Sesi telefon çalar.',
+      laptop: 'Bilgisayar',
+      tablet: 'Tablet · genişletilmiş',
+      phone: 'Telefon · ses',
+      exact: 'birebir',
+      video: 'video',
+      sound: 'Ses burada',
+      docTitle: 'Piksel piksel keskin metin.',
+      pause: 'Duraklat',
+      play: 'Oynat',
+    },
+  },
+  proof: {
+    label: 'Ölçüldü',
+    items: [
+      { label: 'kaydırırken daha az veri' },
+      { label: 'pencere taşırken daha az veri' },
+      { label: 'ses gecikmesi' },
+    ],
+  },
+  steps: {
+    kicker: 'Nasıl çalışır',
+    title: 'Üç adımda ikinci ekran.',
+    items: [
+      { title: 'Kurun', desc: 'Vitral’i Windows veya Linux bilgisayarınıza.' },
+      { title: 'Tarayın', desc: 'QR kodu cihazla.' },
+      { title: 'Hazır', desc: 'Bir ekranınız daha var.' },
+    ],
+    usb: 'USB-C kablosuyla da olur, Wi-Fi gerekmez.',
+    devicesLabel: 'Desteklenen cihazlar',
+    devices: ['Telefon', 'Tablet / iPad', 'Dizüstü', 'Raspberry Pi'],
+  },
+  diff: {
+    kicker: 'Farkı ne',
+    title: 'Dururken keskin. Hareket ederken akıcı.',
+    lead: 'Birebir metin; video yalnızca hareket eden yerde.',
+    demo: {
+      label: 'Karo şeması: bir pencere hareket eder; üzerinden geçtiği karolar videoya döner ve pencere durunca yeniden birebir olur.',
+      hint: 'Pencereyi sürükleyin veya ok tuşlarını kullanın. Dörtte bir hızda.',
+      moving: 'Hareketli · video',
+      still: 'Durgun · birebir',
+      videoTiles: 'karo video olarak',
+      pause: 'Duraklat',
+      play: 'Canlandır',
+    },
+    kinds: [
+      { name: 'Birebir', desc: 'Kayıpsız metin; duran ekran hiçbir şey göndermez.' },
+      { name: 'Video', desc: 'Yalnızca hareket eden yerde, GPU’da.' },
+      { name: 'Kopya', desc: 'Taşınan içerik cihazda kopyalanır.' },
+    ],
+  },
+  features: {
+    kicker: 'Özellikler',
+    title: 'Bir monitörün yaptığı her şey.',
+    items: [
+      { title: 'Ses', desc: 'Bilgisayarın sesi cihazda çalar.' },
+      { title: 'Windows ve Linux', desc: 'Windows 10 ve 11, GNOME, KDE Plasma, Sway, Hyprland ve Raspberry Pi OS.' },
+      { title: 'Birden çok ekran', desc: 'Aynı anda birkaç cihaz.' },
+      { title: 'Dokunma', desc: 'Cihazdan dokunun ve yazın.' },
+    ],
+  },
+  security: {
+    kicker: 'Güvenlik',
+    items: [
+      { title: 'Kuantum sonrası', desc: 'ML-KEM-768 + X25519' },
+      { title: 'Yalnızca yerel ağ', desc: 'Hesap yok, bulut yok' },
+      { title: 'Açık kaynak', desc: 'AGPL-3.0' },
+    ],
+    report: 'Bir güvenlik sorunu mu buldunuz? Gizlice bildirin.',
+  },
+  download: {
+    kicker: 'İndir',
+    title: 'Vitral’i indirin.',
+    dim: 'Ücretsiz.',
+    preview: 'Ön sürüm',
+    soon: 'Yakında',
+    windows: { name: 'Windows', detail: 'Windows 10 ve 11 · x86-64', button: 'Windows için indir' },
+    linux: { name: 'Linux', detail: 'GNOME, KDE Plasma, Sway, Hyprland · x86-64', button: 'Linux için indir' },
+    pi: { name: 'Raspberry Pi', tag: 'Kılavuz', detail: 'Pi 4 ve 5 · Raspberry Pi OS', button: 'Kılavuzu oku' },
+    open: { title: 'Bu cihazda aç', desc: 'Ekran bu mu olacak? Buradan başlayın.', button: 'Aç' },
+    install: {
+      title: 'Tek komutla kurun',
+      windows: 'Windows · PowerShell’de',
+      linux: 'Linux · terminalde',
+      note: 'Yalnızca kullanıcınız için, yönetici gerekmez. SHA-256’yı denetler, sonra Vitral’i açar.',
+      script: 'Betiği okuyun',
+      copy: 'Kopyala',
+      copied: 'Kopyalandı',
+    },
+    guide: {
+      title: 'Adım adım.',
+      dim: 'Windows, .zip ile.',
+      steps: [
+        'Windows için Vitral’i bu sayfadan indirin.',
+        'Dosyayı bir klasöre çıkarın, örneğin Belgeler’e. Programları .zip’in içinden açmayın.',
+        'vitral.exe’yi açın. Mavi bir ekran “Windows bilgisayarınızı korudu” derse “Ek bilgi”ye, ardından “Yine de çalıştır”a tıklayın.',
+        'Vitral’de ekranın nasıl paylaşılacağını seçin ve QR kodunu telefon ya da tabletle tarayın.',
+      ],
+      whyTitle: 'Windows neden uyarıyor?',
+      why: 'Bu beta henüz imzalı değil, bu yüzden Windows yayıncıyı tanımıyor. Kod açık ve her indirme doğrulanabilir. Yalnızca Vitral’i vitral.sh’den veya GitHub’dan indirdiyseniz devam edin.',
+      mock: {
+        title: 'Windows bilgisayarınızı korudu',
+        more: 'Ek bilgi',
+        run: 'Yine de çalıştır',
+        dont: 'Çalıştırma',
+        alt: 'Mavi Windows ekranının çizimi: önce “Ek bilgi”, sonra “Yine de çalıştır”.',
+      },
+    },
+    verify: {
+      title: 'İndirmenizi doğrulayın',
+      sha: 'SHA-256 değerini yayımlanan listeyle karşılaştırın:',
+      attest: 'GitHub’ın onu bu koddan derlediğini doğrulayın:',
+    },
+  },
+  faq: {
+    kicker: 'Sorular',
+    title: 'Sık sorulan sorular.',
+    items: [
+      { q: 'Tabletimi veya telefonumu ikinci monitör olarak kullanabilir miyim?', a: 'Evet. Vitral bir tableti, telefonu, iPad’i veya laptopu Windows ya da Linux bilgisayarın ikinci monitörü yapar: cihaz Vitral’in gösterdiği QR kodu tarar ve genişletilmiş ya da yansıtılmış bir ekran daha olur.' },
+      { q: 'Telefona veya tablete bir şey kurmam gerekir mi?', a: 'Hayır. Vitral yalnızca bilgisayarda çalışır; telefon veya tablet QR kodu taradığında tarayıcısında bir sayfa açar.' },
+      { q: 'Vitral hangi bilgisayarlarla çalışır?', a: 'Vitral Windows 10 ve 11’de, ayrıca GNOME, KDE Plasma, Sway, Hyprland veya Raspberry Pi OS kullanan Linux’ta çalışır. Mac tarayıcısında ekran olabilir ama kendi ekranını paylaşamaz.' },
+      { q: 'Linux’ta tableti ikinci monitör olarak kullanabilir miyim?', a: 'Evet. GNOME, KDE Plasma, Sway ve Hyprland’de Vitral tableti veya telefonu Linux masaüstünün bir monitörü daha olarak ekler; pencereler ona her monitöre olduğu gibi geçer.' },
+      { q: 'Vitral kablosuz, Wi-Fi ile çalışır mı?', a: 'Evet. Vitral yerel Wi-Fi ağı üzerinden kablosuz çalışır. USB-C kablo isteğe bağlıdır: daha kararlı bir bağlantı verir ve Wi-Fi gerektirmez.' },
+      { q: 'Kaç ekran ekleyebilirim?', a: 'Vitral ile birden fazla cihaz aynı anda ekran olabilir, her biri ayrı bir monitör. Kaçının akıcı çalışacağı bilgisayara ve Wi-Fi’ye bağlıdır.' },
+      { q: 'Ekranım bir sunucudan geçiyor mu?', a: 'Hayır. Vitral ekranı uçtan uca şifreli olarak doğrudan bilgisayardan cihaza, yerel ağ veya USB kablo üzerinden gönderir; hesap ve bulut yoktur.' },
+      { q: 'Vitral ücretsiz mi?', a: 'Evet. Vitral AGPL-3.0 lisansıyla ücretsiz ve açık kaynaklıdır. Ticari lisans için hola@mirrolabs.com adresine yazın.' },
+    ],
+    sources: 'Rakamlar, depoda ölçüldü:',
+  },
+  support: {
+    title: 'Vitral’e destek olun',
+    text: 'Vitral ücretsiz ve açık kaynaklıdır. İşinize yarıyorsa büyümeye devam etmesi için bize bir kahve ısmarlayın.',
+    external: 'Harici bir sayfa açar',
+  },
+  contact: {
+    sub: 'İş birlikleri ve lisanslar',
+    by: 'Geliştiren',
+    donate: 'Bana bir kahve ısmarla',
+  },
+  footer: {
+    rights: 'Vitral açık kaynaklı bir projedir.',
+    made: 'Kolombiya’da yapıldı',
+  },
+};
+
+export default tr;

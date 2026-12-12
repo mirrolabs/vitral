@@ -1,0 +1,268 @@
+name: CI
+
+# Started by hand only (Actions > CI > Run workflow), with the parts to run:
+# run the parts a change touches before merging it; every check also runs
+# locally. Approximate durations in minutes: Linux 7, browser 3, video 8,
+# fuzzing 5, Windows about 25.
+on:
+  workflow_dispatch:
+    inputs:
+      linux:
+        description: "Linux: format, lint, tests, docs, loopback, licenses, MSRV, JavaScript lint (~7 min)"
+        type: boolean
+        default: true
+      browser:
+        description: "Browser receiver in Chromium (~3 min)"
+        type: boolean
+        default: false
+      video:
+        description: "Video layers in Chromium and the native receiver (~8 min)"
+        type: boolean
+        default: false
+      fuzz:
+        description: "Fuzzing, 20 s per target (~5 min)"
+        type: boolean
+        default: false
+      platforms:
+        description: "Windows and macOS (~60 min of the allowance)"
+        type: boolean
+        default: false
+      windows:
+        description: "Windows only (~25 min of the allowance)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# A newer push to the same branch or pull request replaces the run in progress.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -D warnings
+
+# Checks are grouped into few jobs, since every job pays for its own setup.
+jobs:
+  linux:
+    name: Linux
+    if: inputs.linux
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: stable
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Install Linux libraries
+        run: >
+          sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libpipewire-0.3-dev clang
+          libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libasound2-dev
+          libgbm-dev libwayland-dev libxcb1-dev
+          gstreamer1.0-plugins-good gstreamer1.0-plugins-bad
+      - name: Format
+        run: cargo fmt --all --check
+      - name: Lint
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Test
+        run: cargo test --workspace
+      - name: Documentation without warnings
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc --workspace --no-deps
+      - name: Loopback example
+        run: cargo run -p vitral-engine --example loopback
+      - name: Build without window support
+        run: cargo build -p vitral-receiver --no-default-features
+      - name: Benchmark smoke test
+        run: cargo run --release --bin vitral-bench -- --frames 30
+      - name: Loopback end to end
+        run: scripts/loopback-test.sh
+      - name: The native receiver plays the computer's sound, to a file
+        run: scripts/native-audio-test.sh
+      - name: Licenses
+        run: scripts/check-licenses.py
+      - name: CLA summaries in every language
+        run: scripts/check-cla-summaries.py
+      - name: Source files of 500 lines or fewer
+        run: scripts/check-sizes.sh
+
+  # The oldest Rust the workspace supports: `rust-version` in Cargo.toml.
+  msrv:
+    name: Minimum Rust version
+    if: inputs.linux
+    runs-on: ubuntu-latest
+    env:
+      # This job checks that the code builds; warnings are the Linux job's.
+      RUSTFLAGS: ""
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: "1.96"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Install Linux libraries
+        run: >
+          sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libpipewire-0.3-dev clang
+          libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libasound2-dev
+          libgbm-dev libwayland-dev libxcb1-dev
+      - name: Check on the minimum version
+        # `+1.96` overrides rust-toolchain.toml, which names stable.
+        run: cargo +1.96 check --workspace --all-targets --locked
+
+  # ESLint for the browser receiver's page and the website's scripts
+  # (eslint.config.mjs), at pinned versions; nothing is added to the repository.
+  javascript:
+    name: JavaScript lint
+    if: inputs.linux
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Install ESLint
+        run: npm install --no-save --no-package-lock --no-audit --no-fund eslint@10.15.0 @eslint/js@10.0.1 globals@17.14.0
+      - name: Lint
+        run: npx --no-install eslint
+      - name: The link worker's scripts load without a document
+        run: node scripts/worker-modules-test.cjs
+      - name: The page's audio worklet fades its edges
+        run: node scripts/audio-worklet-test.cjs
+      - name: The page never starts again for a newer build while it shows the screen
+        run: node scripts/update-test.cjs
+
+  web:
+    name: Web receiver in a browser
+    if: inputs.browser || inputs.video
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: stable
+          targets: wasm32-unknown-unknown
+          components: clippy
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: taiki-e/install-action@ba5e746c23a7afe3397118297613968c6e2d46e6 # v2.90.16
+        with:
+          tool: wasm-bindgen@0.2.130
+      - name: Lint for WebAssembly
+        run: cargo clippy -p vitral-web --target wasm32-unknown-unknown -- -D warnings
+      - name: Install GStreamer and its software encoders
+        run: >
+          sudo apt-get update && sudo apt-get install -y
+          libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libasound2-dev
+          gstreamer1.0-plugins-good gstreamer1.0-plugins-bad
+      - run: scripts/build-web.sh
+      - run: cargo build --release --bin vitral-demo
+      - name: Install Chromium
+        run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - name: Pair, stream and compare in Chromium
+        if: inputs.browser
+        run: |
+          node scripts/web-test.cjs
+          node scripts/install-test.cjs
+          node scripts/texts-test.cjs
+          RENDERER=webgl node scripts/web-test.cjs
+          ENGINE=page node scripts/web-test.cjs
+          TRANSPORT=webtransport node scripts/web-test.cjs
+          node scripts/pairing-test.cjs
+          xvfb-run -a node scripts/fullscreen-test.cjs
+          node scripts/viewport-test.cjs
+          node scripts/touch-test.cjs
+          node scripts/menu-test.cjs
+          node scripts/resume-test.cjs
+      - name: A monitor of a Sway desktop
+        if: inputs.browser
+        run: |
+          sudo apt-get install -y sway grim foot libpipewire-0.3-dev clang
+          scripts/sway-test.sh
+          scripts/several-screens-test.sh
+      - name: A Raspberry Pi's labwc desktop, mirrored and extended
+        if: inputs.browser
+        run: |
+          sudo apt-get install -y labwc wlr-randr
+          NO_BUILD=1 scripts/labwc-test.sh
+      - name: Video layers decoded by the browser
+        if: inputs.video
+        run: |
+          node scripts/video-444-test.cjs
+          node scripts/video-test.cjs
+          ENGINE=page node scripts/video-test.cjs
+          TRANSPORT=webtransport node scripts/video-test.cjs
+          node scripts/stall-test.cjs
+      - name: Video layers decoded by the native receiver
+        if: inputs.video
+        run: |
+          sudo apt-get install -y sway grim libpipewire-0.3-dev clang gstreamer1.0-libav
+          scripts/native-video-test.sh
+      - name: Keep the page on failure
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: web-test-failure
+          path: target/*-test-failure.png
+
+  fuzz:
+    name: Fuzz
+    if: inputs.fuzz
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: nightly
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: fuzz
+      - uses: taiki-e/install-action@ba5e746c23a7afe3397118297613968c6e2d46e6 # v2.90.16
+        with:
+          tool: cargo-fuzz
+      # cargo-fuzz needs nightly; the target is explicit because the
+      # prebuilt cargo-fuzz binary otherwise defaults to its own (musl).
+      - name: Fuzz every target
+        env:
+          FUZZ_SECONDS: '20'
+        run: |
+          for target in decode codec receiver session cursor; do
+            cargo +nightly fuzz run "$target" --target x86_64-unknown-linux-gnu \
+              -- -max_total_time="$FUZZ_SECONDS"
+          done
+      - name: Keep the failing input
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fuzz-artifacts
+          path: fuzz/artifacts/
+
+  platforms:
+    name: ${{ matrix.os }}
+    if: inputs.platforms || inputs.windows
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.platforms && '["windows-latest", "macos-latest"]' || '["windows-latest"]') }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: stable
+          components: clippy
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Lint
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Test
+        run: cargo test --workspace
+      - name: Video coded and decoded through Media Foundation
+        if: runner.os == 'Windows'
+        env:
+          VITRAL_VIDEO_ROUND_TRIP: "1"
+        run: cargo test -p vitral-video coded_pictures_decode_back -- --nocapture
+      - name: Loopback end to end
+        if: runner.os == 'macOS'
+        run: scripts/loopback-test.sh
