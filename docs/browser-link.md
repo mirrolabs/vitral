@@ -310,11 +310,11 @@ How the website and the receiver page are published:
 - **How.** `scripts/build-pages.sh` builds both with the pinned tools and writes
   `/receiver/files.sha256` and `/CNAME`, which names `vitral.sh`; the *Pages* workflow (`.github/workflows/pages.yml`),
   started by hand, runs it and publishes the result. Nobody uploads files by hand.
-- **Downloads.** The same workflow calls the *Binaries* workflow, and
-  `scripts/package-downloads.sh` packs its Windows and Linux artifacts under
+- **Downloads.** The same workflow copies the packages of the newest release under
   `/download/` (`vitral-windows-x86_64.zip`, `vitral-linux-x86_64.tar.gz` and their
-  `SHA256SUMS`), which the website's Download section links to. They are built from the
-  published commit and never committed. The run's "Publish the downloads", ticked by
+  `SHA256SUMS`), which the website's Download section links to: the same files as the
+  release, with the same SHA-256, signatures and provenance ([releasing.md](releasing.md)).
+  They are never committed. The run's "Publish the downloads", ticked by
   default, can be unticked to publish the site alone; the section then says they are
   coming.
   `PAGES=target/pages node scripts/web-test.cjs` tests the built site served over HTTPS

@@ -7,6 +7,13 @@ reaches 1.0.
 
 ## [Unreleased]
 
+### Fixed
+
+- **The website's downloads are the release's packages.** The *Pages* workflow built its
+  own packages, from the same commit but not byte for byte the same, so a download from
+  vitral.sh did not match the release's `SHA256SUMS` or its signatures. It now copies the
+  newest release's packages and their `SHA256SUMS` as they are.
+
 ## [0.1.0-beta] - 2026-12-12
 
 The first public version. Vitral turns phones, tablets, laptops and Raspberry Pis into

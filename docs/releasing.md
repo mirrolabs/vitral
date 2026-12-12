@@ -19,9 +19,9 @@ from [`website/public/`](../website/public)). Nobody uploads files by hand.
 | `<file>.sigstore.json` | Sigstore bundle (keyless cosign signature) of each package and of `SHA256SUMS` |
 | `<file>.asc` | Detached, armored GPG signature of each package and of `SHA256SUMS` (only with a GPG key configured) |
 
-The packages are made by [`scripts/package-downloads.sh`](../scripts/package-downloads.sh),
-the same script the *Pages* workflow uses for the website's downloads; the installers
-depend on their names. The packages and `SHA256SUMS` also get GitHub's build provenance
+The packages are made by [`scripts/package-downloads.sh`](../scripts/package-downloads.sh);
+the *Pages* workflow copies them, as they are, to the website's downloads, and the
+installers depend on their names. The packages and `SHA256SUMS` also get GitHub's build provenance
 attestation (`gh attestation verify <package> --repo mirrolabs/vitral`), and the programs
 inside them get one from the *Binaries* workflow.
 
@@ -189,5 +189,5 @@ For each release:
 - [ ] `irm https://vitral.sh/install.ps1 | iex` and
       `curl -fsSL https://vitral.sh/install.sh | sh` install that version on clean
       computers, with and without cosign.
-- [ ] If the website should offer the same version for download, run the *Pages*
-      workflow with *Publish the downloads* (it builds its own packages from `main`).
+- [ ] Run the *Pages* workflow with *Publish the downloads*: the website's downloads
+      become this release's packages, with the same SHA-256.
