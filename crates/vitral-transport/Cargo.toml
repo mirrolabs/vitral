@@ -26,7 +26,7 @@ zeroize = "1"
 # The audio lane's records (src/lane.rs): the cipher of the Noise session,
 # from the crate snow uses for it.
 chacha20poly1305 = { version = "0.10", default-features = false, features = ["alloc"] }
-hmac = "0.12"
+hmac = "0.13"
 sha2 = "0.10"
 sha1 = "0.10"
 getrandom = "0.3"
