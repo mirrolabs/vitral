@@ -107,9 +107,12 @@ duplicate the extension at a cost in CPU, with less information.
 ### The extension
 
 `crates/vitral-display/gnome-extension/vitral-windows@mirrolabs.com/`: `metadata.json`
-and `extension.js`, about a hundred lines. When enabled, it takes the session-bus name
+and `extension.js`. When enabled, it takes the session-bus name
 `com.mirrolabs.Vitral.Windows` and exports one object, `/com/mirrolabs/Vitral/Windows`,
-with one method:
+whose methods answer only Vitral's own `vitral-display`: the caller's process must run
+an executable listed in `~/.config/vitral/gnome-extension-callers`, which
+`vitral-display` writes with its own path when it starts; any other caller is refused.
+The method for window moves is:
 
 ```text
 com.mirrolabs.Vitral.Windows.GetWindows(x at) -> a(tiiuu)
@@ -120,8 +123,13 @@ identifier, then the frame's x, y, width and height in the compositor's coordina
 they were at `at` (microseconds of the monotonic clock), or as they are now for 0. To
 answer for a moment just past, it keeps the last 16 frames each window took, with when
 it took them (Mutter's `position-changed` and `size-changed`): a quarter of a second of
-a drag. It changes nothing, reads nothing else, sends nothing by itself, and stops
-answering when disabled (on the lock screen, GNOME disables user extensions). The shell's
+a drag. The other methods list the windows Alt+Tab switches between (`ListWindows`),
+move one of them to a monitor, as the user could (`MoveWindow`, the only method that
+changes anything, for [bringing a window](bring-windows.md) to a device), give the
+monitor of a focused text field (`TextFocus`), and give the cursor's picture
+(`GetCursorSprite`) and its position, over a local socket while asked
+(`WatchCursor`). The extension sends nothing by itself, and stops answering when
+disabled (on the lock screen, GNOME disables user extensions). The shell's
 own top bar, notifications and overview are not windows and are not listed: a copy that
 would bring them along is refused by the engine's check, or corrected by the update that
 follows it, as any copy is.
@@ -158,8 +166,8 @@ test.
    display configuration when it appears (`added_monitor`, as already done to check where
    GNOME put it), and its place and size there (`GetCurrentState`: the logical monitor's
    position, and its mode divided by its scale where the layout is logical, turned where
-   it is rotated). The place is read again every second, for a monitor rearranged in
-   Settings.
+   it is rotated). The place is read again every five seconds, for a monitor rearranged in
+   Settings, and at once when the picture's size changes.
 2. **Scale.** The picture has the monitor's pixels; the compositor's coordinates are
    logical pixels where GNOME lays out monitors so (scaled monitors, fractional scaling),
    physical ones otherwise. The ratio of the picture's size to the monitor's size in the
