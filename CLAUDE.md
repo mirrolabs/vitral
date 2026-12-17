@@ -43,7 +43,9 @@ These rules apply to any AI assistant working in this repository, in addition to
   listed itself (`vitral-win32::windows`), named by the sender's own number for it,
   moved to one of the program's own monitors, chosen from a peer's screen index once
   checked against the sender's list, or that device's own monitor made the main display
-  (`vitral-win32::primary`) or given back. No panics on input received from a peer.
+  (`vitral-win32::primary`) or given back; and, on the native receiver, coded video from
+  a peer, handed as data to Media Foundation's decoder (`vitral-win32::video`). No panics
+  on input received from a peer.
 - New behaviour requires tests; protocol changes require a matching update to `spec/`.
 - Every source file starts with the SPDX identifier of its crate.
 - Comments and doc comments follow "Comments and documentation" in `CONTRIBUTING.md`:
@@ -63,26 +65,30 @@ These rules apply to any AI assistant working in this repository, in addition to
   `vitral-compositor` is a Wayland compositor (Linux only) whose screen is a receiver.
 - `vitral-web`: receiver for web browsers, compiled to WebAssembly; senders serve it with `--web`.
 - `vitral-display`: a receiver as a monitor of a Linux desktop: GNOME and KDE Plasma 6 (`kde`),
-  recorded through PipeWire; Sway and Hyprland, recorded through screencopy (`wlr`).
+  recorded through PipeWire; Sway and Hyprland, recorded through screencopy (`wlr`); or as
+  a mirror of a monitor of labwc or another wlroots compositor.
 - `vitral-windows`: a receiver as a monitor of a Windows computer (screen capture and
-  input injection; tested on X11). See `docs/windows.md`.
+  input injection; tested on Windows by CI's Windows option, and on X11 by
+  `scripts/windows-test.sh`). See `docs/windows.md`.
 - `drivers/windows`: Vitral's display driver for Windows (IddCx, user mode, C++), which
   `vitral-windows` asks for a display per device; built and tested by its own workflow.
-- `vitral-win32`: the few calls to Windows no safe library offers (the cursor's picture;
-  video encoding; the focused text field through UI Automation); the only crate allowed
-  `unsafe`.
+- `vitral-win32`: the calls to Windows no safe library offers (the display driver, the
+  pointer, touch and pen, windows and the main display, the cursor's picture, video
+  encoding and decoding, the focused text field through UI Automation, among others);
+  the only crate allowed `unsafe`.
 - `vitral-sender`: what every sender (`vitral-compositor`, `vitral-display`,
   `vitral-windows`) shares: links, input checked and merged, statistics, video areas, the
   serving of a recorded screen (`screen`); GNOME's interfaces behind the `gnome` feature.
 - `vitral-audio`: the computer's sound recorded and coded as Opus for the receivers (GStreamer
   on Linux, WASAPI loopback on Windows). See `docs/audio.md`.
-- `vitral-video`: video encoding for video layers, through the system's codecs
+- `vitral-video`: video encoding and decoding for video layers, through the system's codecs
   (GStreamer on Linux, Media Foundation on Windows); Vitral bundles no codec. See
   `docs/video.md`.
 - `vitral-app`: the application (`vitral`), a window over `vitral-display` (Linux) or
   `vitral-windows` (Windows) and `vitral-receiver`, which it runs; the Geist fonts it
   bundles are under the OFL.
-- `vitral-fuzz`: fuzz targets for the decoder, the receiver core and whole sessions.
+- `vitral-fuzz`: fuzz targets for the decoder, the codec, the receiver core, whole sessions,
+  cursor datagrams and the sender's input.
 - Vitral runs in user space only: no kernel module, no root. An earlier Linux kernel
   display driver was archived and is not part of this repository.
 - Files hold one responsibility each and stay at 500 lines or fewer, tests included
