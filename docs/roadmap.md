@@ -46,19 +46,19 @@ Each stage ends with measurements that are published in [`benchmarks.md`](benchm
       `scripts/gnome-drag-test.sh`)
 
 The pictures are whole frames: the engine sends what changed and detects scrolling, but
-windows are not layers, because GNOME composes them into one picture. The DRM driver
-(stage 5) does not change that: desktops decide what goes on which plane, and they
-compose windows into one. It brings a monitor for every desktop, exact changed areas and
-the cursor as a layer.
+windows are not layers, because GNOME composes them into one picture. A display driver
+in the kernel would not change that: desktops decide what goes on which plane, and they
+compose windows into one.
 
 ## Stage 2d: senders for Windows and macOS
 
 - [x] Windows sender, level 1 (`crates/vitral-windows`, `docs/windows.md`): reads a
       monitor through the system's screen capture, sends what changed and the cursor
       apart, and
-      passes the receivers' pointer and keyboard input to the desktop; tested on X11
-- [ ] Windows sender on a real Windows computer; video areas through the system's
-      encoders
+      passes the receivers' pointer and keyboard input to the desktop; tested on Windows
+      and on X11
+- [x] Windows sender on a real Windows computer; video areas through the system's
+      encoders (Media Foundation)
 - [x] Windows sender, level 2, first step: a window that moves is copied by the
       receiver from what it already has (`scripts/windows-drag-test.sh`)
 - [ ] Windows sender, level 2: every window a layer of its own, so that moving one sends
@@ -82,22 +82,26 @@ Linux senders; each system needs its own screen capture and input.
       `vitral-display` and `vitral-receiver`, found next to it
 - [x] Sharing on Windows: the application runs `vitral-windows`, which mirrors this
       screen, or extends it with Vitral's display driver
-- [ ] The list of paired devices with a way to forget one
+- [x] The list of paired devices with a way to forget one
 - [ ] The application drives the libraries directly instead of running the programs
-- [ ] Installers for Windows, macOS and Linux
+- [x] Installers for Windows and Linux: a command that downloads, checks and installs
+      Vitral (`website/public/install.ps1`, `install.sh`)
+- [ ] An installer for macOS
 
 ## Stage 3: Android devices
 
 - [ ] USB link through Android accessory mode
-- [ ] Touch and stylus input back to the sender
+- [x] Touch and stylus input back to the sender, from the browser receiver
+      ([`pen.md`](pen.md))
 
 ## Stage 4: single-board computer receiver
 
 - [ ] Linux receiver using DRM/KMS planes for direct scanout
-- [ ] USB gadget-mode link
-- [ ] Multiple outputs per receiver
+- [x] USB gadget-mode link (`scripts/usb-gadget.sh`, [`usb.md`](usb.md))
+- [x] Multiple outputs per receiver (`vitral-receiver --monitors`,
+      [`several-screens.md`](several-screens.md))
 
-## Stage 5: every Linux desktop, in user space (next)
+## Stage 5: every Linux desktop, in user space (complete)
 
 Vitral asks for no kernel module and no administrator rights: each desktop adds the
 monitor and records it through its own interfaces.
@@ -118,14 +122,15 @@ with Secure Boot, for signing.
 
 See [`video.md`](video.md).
 
-- [x] Protocol: video layers in AV1, VP9 or H.264, with capabilities for each codec
-- [x] Encoding with the system's encoders: VA-API (Intel, AMD) and NVENC (NVIDIA), and
-      software AV1 and VP9 when allowed
+- [x] Protocol: video layers in AV1, HEVC, VP9 or H.264, with capabilities for each codec
+- [x] Encoding with the system's encoders: VA-API (Intel, AMD), NVENC (NVIDIA) and V4L2
+      (Raspberry Pi 4) on Linux, Media Foundation on Windows, and software encoders when
+      allowed
 - [x] Decoding in the browser receiver (WebCodecs), on pages served over HTTPS
-- [x] `vitral-display` finds where a video plays on the desktop and sends that area as a
-      video layer
+- [x] `vitral-display` and `vitral-windows` find where a video plays on the desktop and
+      send that area as a video layer
 - [x] Measurements over Wi-Fi ([`benchmarks.md`](benchmarks.md))
-- [ ] Decoding in the desktop receiver
+- [x] Decoding in the desktop receiver: GStreamer on Linux, Media Foundation on Windows
 - [ ] Video areas in `vitral-compositor`
 - [ ] Passthrough of already-compressed video streams
 - [ ] Latency measured glass to glass
