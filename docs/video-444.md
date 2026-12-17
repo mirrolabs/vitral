@@ -149,7 +149,7 @@ Pictures are XRGB8888, as everywhere in Vitral.
 
 ## The browser
 
-- `probeCodecs` (`crates/vitral-web/www/video.js`) asks
+- `probeCodecs` (`crates/vitral-web/www/decoders.js`) asks
   `VideoDecoder.isConfigSupported` for the 4:4:4 string with
   `hardwareAcceleration: 'prefer-hardware'` only. The 4:4:4 bit is offered when that
   answer is `supported: true` and the codec's 4:2:0 string was supported with

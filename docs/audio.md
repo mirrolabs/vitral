@@ -221,8 +221,11 @@ packets of 20 ms would halve it, for 10 ms more delay.
 - **The buffer** (`vitral-receiver-core::jitter`) starts at 30 ms and grows only when a
   packet comes later than it covers: to how late it came, measured as its arrival less
   its capture time against the quickest packet of the last 10 seconds, plus 5 ms. It
-  grows by a packet each time the player runs dry. It shrinks by 5 ms every 5 seconds
-  while none comes late, down to 20 ms; a packet that ends a silence is never late.
+  grows by a packet each time the player runs dry. It shrinks by 5 ms every 2.5 seconds
+  while none comes late (10 ms every 1.5 seconds above 50 ms), down to 20 ms; a packet
+  that ends a silence is never late. A second late packet or dry player within 30 seconds
+  raises a floor below which it does not shrink, 85 ms at most; after 45 seconds without
+  either, the floor falls by 5 ms every 10 seconds, back to 20 ms.
 - **What the sender's log hears.** As `Report` notes: the codec, the channels, the
   packet length and the buffer it starts with, when the sound starts here; then every
   30 seconds the buffer, the packets, those lost and late concealed, those that came

@@ -2,10 +2,10 @@
 
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 
-**Status:** in development (roadmap stage 6). The protocol, the browser receiver and
-`vitral-demo` are done (steps 1 and 2 below); the real senders and the desktop receiver
-are not yet. The protocol part is in [`spec/protocol-v0.md`](../spec/protocol-v0.md),
-section 5.14.
+**Status:** in development (roadmap stage 6). The protocol, the browser receiver,
+`vitral-demo`, the senders `vitral-display` and `vitral-windows`, and the desktop
+receiver are done (steps 1 to 4 below); `vitral-compositor` sends no video layers yet.
+The protocol part is in [`spec/protocol-v0.md`](../spec/protocol-v0.md), section 5.14.
 
 ## Why
 
@@ -79,7 +79,8 @@ device:
   desktop being sent. On Windows, senders encode AV1, HEVC and H.264 with
   the system's hardware encoders through Media Foundation (`vitral-win32`): Intel's,
   AMD's or NVIDIA's, whichever the system ranks first and accepts the picture, in
-  low-latency mode, at a constant bit rate, the format's Main profile (baseline for
+  low-latency mode, at a variable bit rate whose peak is 125 % of its mean (a
+  constant one where the encoder refuses it), the format's Main profile (baseline for
   H.264); where no graphics card encodes, Windows' own H.264 encoder runs on the
   processor; `VITRAL_VIDEO_ENCODER` names one by a part of its name, such
   as `VITRAL_VIDEO_ENCODER=nvidia`, and `vitral-windows --check-video` codes a few
@@ -89,7 +90,7 @@ device:
 - **A device whose decoder draws wrongly.** The page's address may choose: `?video=h264`
   (or `av1`, `vp9`, `hevc`) offers the sender only that codec, `?video=software` decodes
   with the processor (and offers only the codecs it decodes), and `?video=off` offers
-  none, so that everything goes exact (`www/video.js`). `?without=layer-copy,tiles`
+  none, so that everything goes exact (`www/decoders.js`). `?without=layer-copy,tiles`
   offers every feature but those named, by the names the sender's log gives them
   (`src/options.rs`): to tell which feature a picture that goes wrong comes from.
 - **The desktop receiver** (`vitral-receiver`, on a computer or a board such as a
@@ -238,9 +239,10 @@ page served over HTTPS, with a certificate the browser accepts:
 
 ## Finding motion
 
-- **`vitral-compositor`** knows each window: a surface whose client marks it as video
-  (the `wp_content_type_v1` protocol), or that changes whole at least 20 times a second
-  for a second, becomes a video layer while it does.
+- **`vitral-compositor`** knows each window and is to make video layers of its own
+  (not done yet): a surface whose client marks it as video (the `wp_content_type_v1`
+  protocol), or that changes whole at least 20 times a second for a second, would become
+  a video layer while it does.
 - **`vitral-display`** and **`vitral-windows`** see whole screens: each receiver that
   decodes video gets a full-screen video layer, kept warm and hidden while still, shown
   in the moving tiles whenever motion starts or keeps playing, and returned to lossless
@@ -350,7 +352,7 @@ button as it follows a finger.
 
 The video layer is awake: as soon as a receiver that decodes video comes, the sender
 starts an encoder for the whole output and makes its layer, hidden
-(`crates/vitral-sender/src/video/rest.rs`). While nothing moves, the screen goes
+(`crates/vitral-sender/src/video/idle.rs`). While nothing moves, the screen goes
 exactly, as ever; the hidden layer does not encode every change. Once what changed
 below it has stayed still for 400 ms, it takes one unseen picture, so its encoder and the
 receiver's decoder hold the screen as it is and the next motion starts from a small change;
@@ -382,13 +384,14 @@ goes back to lossless updates when it stops.
 `vitral-windows` and `vitral-display` read two variables once at start, to compare the
 video's rules on a device without rebuilding:
 
-- `VITRAL_STEADY=0` turns the steady screen's rules off (when video starts, how long it
+- `VITRAL_STEADY=0` (or `off`, `false`, `no`) turns the steady screen's rules off (when video starts, how long it
   plays, frames sent whole while no video shows);
 - `VITRAL_WINDOW_AWARE=0` has the windows no longer decide where the video shows. Only
   Windows and GNOME list their windows in stacking order; KDE Plasma and wlroots
   compositors are never window-aware.
 
-Any other value, or none, leaves the rule on. The log says the values the sender runs
+Any other value, or none, leaves the rule on; `VITRAL_WINDOW_AWARE` takes the same
+values. The log says the values the sender runs
 with: `video rules: steady on (VITRAL_STEADY), window-aware off (VITRAL_WINDOW_AWARE)`.
 While a device could show video, a change of a fortieth of the screen or more that goes
 exactly is said once with the rule that kept it exact:
@@ -401,8 +404,10 @@ exactly is said once with the rule that kept it exact:
 2. The browser receiver decodes with WebCodecs. Tested with `vitral-demo` sending a
    video scene encoded with the software VP9 and AV1 encoders
    (`scripts/video-test.cjs`).
-3. Senders encode with GStreamer, and find video areas: `vitral-display` (done), then
-   the compositor.
-4. The desktop receiver decodes with GStreamer.
+3. Senders encode with the system's encoders (GStreamer on Linux, Media Foundation on
+   Windows) and find video areas: `vitral-display` and `vitral-windows` (done), then the
+   compositor.
+4. The desktop receiver decodes with GStreamer on Linux and Media Foundation on Windows
+   (done).
 5. Measurements: bandwidth and processor use with and without video layers, on a machine
    with a GPU.

@@ -47,8 +47,8 @@ Every frame of every activity was reproduced exactly by the receiver.
   desktop use.
 - When only a small area changes inside one surface (typing), both approaches send the
   same bounding box.
-- Video is incompressible for a lossless general-purpose codec. It is out of scope for
-  version 0 and will be handled by video layers (stage 6).
+- Video is incompressible for a lossless general-purpose codec. These measurements send
+  everything losslessly; a video that plays goes as a video layer ([`video.md`](video.md)).
 
 ## Real applications
 
@@ -105,15 +105,16 @@ to receiving its acknowledgement, which receivers send once the frame is decoded
 | Video (uncompressed, 456 Mbit/s) | 59.6 | 6.7 ms | 54.7 | 34 ms |
 
 The browser keeps up with the native receiver for desktop use. Uncompressed video is
-beyond what the browser decodes in time, as expected until video layers (stage 6).
+beyond what the browser decodes in time, as expected: a video that plays goes as a video
+layer ([`video.md`](video.md)).
 
 ## End-to-end check over TCP
 
 `vitral-demo` streaming to `vitral-receiver --headless` on the same machine (loopback),
 1920×1080 at 60 frames per second, sustained 60 frames per second with a median round
 trip of about 3 ms, including composition on the receiver. Loopback results do not
-include physical link latency: they measure the software alone. The figures the website
-gives come from the measurements over Wi-Fi below.
+include physical link latency: they measure the software alone. The measurements over
+Wi-Fi follow.
 
 ## Over Wi-Fi, with video
 
@@ -141,9 +142,6 @@ playing in a browser window of about 1312×800: once the area became a video lay
 (H.264, Intel GPU), 0.2–2.6 Mbit/s, a round trip median of 13–26 ms and a processing
 median (from GNOME's picture to its sending) of 12–17 ms. Before, while the area was
 still sent losslessly, up to 210 Mbit/s.
-
-The website rounds these to about 60 frames per second and about 15 ms round trip over
-Wi-Fi, with a video on screen.
 
 ## Glass to glass
 
