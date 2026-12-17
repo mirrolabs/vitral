@@ -69,8 +69,9 @@ also uses labwc's keys (below).
   its log (`exact: the device shows all ... pixels`).
 - **Pointer and keys.** The page's mouse moves, clicks and scrolls on the Pi's
   monitor; keys type on the Pi with the Pi's own keyboard layout.
-- **Fingers.** wlroots has no virtual touch screen, so the page turns fingers
-  into the pointer's clicks and wheel, as on Sway.
+- **Fingers.** wlroots has no virtual touch screen, so the page turns a tap into
+  the pointer's click and a slide into a touchpad's scrolling, as on Sway
+  ([`touch-linux.md`](touch-linux.md)).
 - **Several devices.** Every device mirrors the same monitor at once.
 
 ### A monitor of its own for a device
@@ -118,7 +119,7 @@ sends a playing video at a fraction of the bandwidth, needs one:
 ## Limits
 
 - labwc does not tell other programs where its windows are, so a window moved
-  is sent again rather than copied by the receiver, as on GNOME.
+  is sent again rather than copied by the receiver.
 - A rotated monitor (`wlr-randr --transform`) shows rotated on the device.
 - Speed has been measured only on x86 machines. A Pi copies each changed
   picture with its processor, which limits how many large changes a second it

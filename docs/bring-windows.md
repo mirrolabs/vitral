@@ -19,7 +19,8 @@ A tablet or phone used as one more screen of a computer can, from its own menu:
 - choose for itself how it shows the desktop: its own screen that extends the desktop,
   or a copy of one of the computer's screens (another device's included, such as a
   television copying a tablet's); its own screen's scale (Auto, 100 to 200 %); and,
-  on Windows, whether its screen is the main display, with the taskbar and Start.
+  on Windows, GNOME and KDE Plasma, whether its screen is the main display (on Windows,
+  with the taskbar and Start).
 
 A copy keeps the mirrored screen's own resolution, fitted into the device's screen with
 bars where the shapes differ: the computer's monitor never changes its mode for a copy.
@@ -124,8 +125,8 @@ and said once in the log.
 | Desktop | Windows listed and moved | Text focus | Scale | Main display |
 |---------|--------------------------|------------|-------|--------------|
 | Windows | yes | UI Automation, else the system's text cursor | yes | yes |
-| GNOME | with Vitral's extension | the input method's focus | no (GNOME lets only its Settings scale) | no (GNOME lets only its Settings arrange monitors) |
-| KDE Plasma 6 | yes, through a KWin script | no | yes, through `kscreen-doctor` | no |
+| GNOME | with Vitral's extension | the input method's focus | yes, through its display configuration (100 % or 200 %, or fractional scales where they are on) | yes, through its display configuration |
+| KDE Plasma 6 | yes, through a KWin script | no | yes, through `kscreen-doctor` | yes, through `kscreen-doctor` |
 | Sway | yes, through its socket | no | yes | no (no main display) |
 | Hyprland | yes, through its socket | no | yes | no |
 | labwc, other wlroots | not offered: no way to move a window to an output | | | |

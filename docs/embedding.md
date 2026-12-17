@@ -55,8 +55,8 @@ which returns an `Event` when there is something to act on:
 
 Input goes the other way as plain messages: `PointerMotion { output, x, y }`,
 `PointerButton { button, pressed }` and `Key { key, pressed }` (Linux input event codes,
-such as `0x110` for the left button), `PointerAxis` for scrolling, `Touch`, `Pen`, and
-`Text` for typed text.
+such as `0x110` for the left button), `PointerAxis` for scrolling, and, where both sides
+announced them, `Touch`, `Pen`, and `Text` for typed text.
 
 [`crates/vitral-receiver-core/examples/headless.rs`](../crates/vitral-receiver-core/examples/headless.rs)
 does all of this in about 140 lines: it waits for a sender on a secure link, writes the
@@ -157,7 +157,7 @@ WebSocket, or over WebTransport when it is served over HTTPS (`--web-page`, see
 
 The sender describes each output as a stack of layers; the receiver keeps every layer's
 pixels and composes the picture only when a frame is committed, so it never shows half a
-frame. Tiles of 32 by 32 pixels are sent compressed and lossless; areas that keep
+frame. Tiles of 64 by 64 pixels are sent compressed and lossless; areas that keep
 changing can be sent as video through the system's codecs, and content that moves is
 copied on the receiver.
 
