@@ -18,7 +18,7 @@ lz4_flex.workspace = true
 # Decodes straight into the pixels, seen as bytes: no copy, no conversion.
 bytemuck = "1"
 ruzstd = { version = "0.9.1", default-features = false, features = ["std"] }
-zstd = { version = "0.13", default-features = false, optional = true }
+zstd = { version = "0.14", default-features = false, optional = true }
 
 [features]
 # Compressing with Zstandard, for senders; every build decodes it.

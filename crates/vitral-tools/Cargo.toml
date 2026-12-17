@@ -24,7 +24,7 @@ vitral-sender = { workspace = true, features = ["audio"] }
 clap = { version = "4.5", features = ["derive"] }
 # For the synthetic pictures the codec's dictionary is made from.
 ab_glyph = "0.2"
-zstd = { version = "0.13", default-features = false, features = ["zdict_builder"] }
+zstd = { version = "0.14", default-features = false, features = ["zdict_builder"] }
 
 [lints]
 workspace = true
