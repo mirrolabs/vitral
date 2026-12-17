@@ -128,5 +128,5 @@ display before it on the desktop.
   plugging a monitor in or out is seen.
 - GNOME: two virtual monitors for one device, and where GNOME puts them.
 - Windows: two displays of the driver for one device, and their placement.
-- The frame rate of two or three screens over one link on Wi-Fi: each part assumes the
-  whole link is its own when it sizes its frames.
+- The frame rate of two or three screens over one link on Wi-Fi, which share the link's
+  rate.
