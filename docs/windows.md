@@ -52,8 +52,10 @@ section and in the package's `LEEME - README.txt` (`scripts/download-readme/`):
   - **Uninstalling.** `& ([scriptblock]::Create((irm https://vitral.sh/install.ps1)))
     -Uninstall` closes Vitral, runs `vitral-windows.exe --uninstall` (what Vitral added
     to Windows: the display driver and the firewall rules), then deletes the folder and
-    the shortcuts. Settings and paired devices stay in `%APPDATA%\Vitral` and
-    `%LOCALAPPDATA%\Vitral`.
+    the shortcuts. It runs the removal as the user first and, where that is not enough,
+    as an administrator, which Windows asks for. If the permission is refused or the
+    removal fails, the folder stays, so that the command can run again.
+    Settings and paired devices stay in `%APPDATA%\Vitral` and `%LOCALAPPDATA%\Vitral`.
   - **Tested.** `scripts/installers-test.sh` runs the script under PowerShell 7 against a
     release served on the computer (`VITRAL_INSTALL_TEST_SERVER`, for tests only): it
     installs, closes a running copy and replaces it, refuses a package whose SHA-256

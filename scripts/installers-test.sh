@@ -6,7 +6,8 @@
 # GitHub's (VITRAL_INSTALL_TEST_SERVER): fake packages whose programs only
 # leave a note that they ran. Each installer must install, check the SHA-256,
 # replace a previous version, refuse a package whose SHA-256 does not match
-# and leave the previous version as it was, and uninstall. Where cosign is
+# and leave the previous version as it was, and uninstall (install.ps1 keeps
+# its folder when removing what Vitral added to Windows fails). Where cosign is
 # installed (here, a stand-in that accepts the bundles this test signs), each
 # must check the package's Sigstore bundle for the release's tag and refuse
 # one that does not check out; without it, say so and go on. While every
@@ -52,8 +53,9 @@ make_release() {
     # shellcheck disable=SC2016 # expanded by the fake programs
     printf '#!/bin/sh\necho "%s $*" >> "$VITRAL_TEST_LOG"\n' "$tag" > "$pkg/vitral/vitral"
     cp "$pkg/vitral/vitral" "$pkg/vitral/vitral.exe"
+    # Ends with $VITRAL_TEST_EXIT, as the real one ends with its removal's code.
     # shellcheck disable=SC2016
-    printf '#!/bin/sh\necho "vitral-windows $*" >> "$VITRAL_TEST_LOG"\n' > "$pkg/vitral/vitral-windows.exe"
+    printf '#!/bin/sh\necho "vitral-windows $*" >> "$VITRAL_TEST_LOG"\nexit "${VITRAL_TEST_EXIT:-0}"\n' > "$pkg/vitral/vitral-windows.exe"
     # As the real one answers --update-gnome-extension where it installed
     # the extension.
     # shellcheck disable=SC2016
@@ -385,6 +387,13 @@ PS
     run_cosign > "$WORK/ps.out" 2>&1 || fail "install.ps1 did not install the pre-release: $(cat "$WORK/ps.out")"
     grep -q 'v3.0.0-beta' "$dir/vitral.exe" || fail "install.ps1 did not install v3.0.0-beta"
     pass "install.ps1 installs the newest pre-release while there is no other release"
+
+    export VITRAL_TEST_EXIT=1
+    if run uninstall > "$WORK/ps.out" 2>&1; then fail "install.ps1 -Uninstall went on after vitral-windows.exe --uninstall failed"; fi
+    unset VITRAL_TEST_EXIT
+    grep -q 'could be removed' "$WORK/ps.out" || fail "install.ps1 -Uninstall did not say why: $(cat "$WORK/ps.out")"
+    [ -e "$dir/vitral-windows.exe" ] || fail "install.ps1 -Uninstall deleted the folder after a failed removal"
+    pass "install.ps1 -Uninstall keeps the folder when vitral-windows.exe --uninstall fails, to run again"
 
     : > "$VITRAL_TEST_LOG"
     run uninstall > "$WORK/ps.out" 2>&1 || fail "install.ps1 -Uninstall failed: $(cat "$WORK/ps.out")"

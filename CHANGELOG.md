@@ -13,6 +13,12 @@ reaches 1.0.
   own packages, from the same commit but not byte for byte the same, so a download from
   vitral.sh did not match the release's `SHA256SUMS` or its signatures. It now copies the
   newest release's packages and their `SHA256SUMS` as they are.
+- **Uninstalling with the PowerShell command removes the driver and the firewall
+  rules.** `install.ps1 -Uninstall` ran `vitral-windows.exe --uninstall` without
+  administrator rights, so the display driver, its certificate, the firewall rules and
+  the network policy stayed, while the folder was deleted and the script said Vitral was
+  uninstalled. It now has Windows ask for permission where the removal takes an
+  administrator, and keeps the folder if the permission is refused or the removal fails.
 
 ## [0.1.0-beta] - 2026-12-12
 
