@@ -45,8 +45,8 @@ a vulnerability, see [SECURITY.md](../SECURITY.md).
 
 ## Threat model
 
-A Vitral link carries the picture of a screen and, in later stages, the keyboard and
-pointer input that controls it. The main threats are other devices on the same network:
+A Vitral link carries the picture of a screen and the keyboard, pointer, touch and pen
+input that controls it. The main threats are other devices on the same network:
 
 | Threat | Protection |
 |--------|------------|
@@ -62,7 +62,7 @@ pointer input that controls it. The main threats are other devices on the same n
 | A web page from another site reaching the sender through the browser | The sender accepts WebSocket connections only from the page it served, and answers only requests addressed to it by address or by a local name, which stops pages that point a name of their own at it (DNS rebinding). The page cannot be framed by another site. WebTransport sessions are accepted only from the receiver page's origin, and need the fingerprint of the sender's certificate, which only its QR code gives ([`browser-link.md`](browser-link.md)). |
 | Keeping a sender or receiver from serving its own devices | Handshakes, requests and the question for a pairing code have deadlines; connections and waiting browsers are capped; a device that fails does not stop a sender from serving the next one. |
 | Keys left pressed on the computer when a receiver vanishes | The sender releases every key and button a receiver held when its link ends. |
-| Crashing or taking over a receiver with malformed data | Strict validation of every message, memory and size limits, no `unsafe` code where peer input is handled (only `vitral-win32`, which calls Windows for the sender, has any), and fuzzing of the decoder, the receiver and whole sessions. |
+| Crashing or taking over a receiver with malformed data | Strict validation of every message, memory and size limits, no `unsafe` code where peer input is parsed (only `vitral-win32`, which calls Windows, has any: it takes values already checked and clamped, and coded video, which it hands to Media Foundation as data), and fuzzing of the decoder, the receiver and whole sessions. |
 
 ## Design
 
@@ -165,7 +165,9 @@ nothing. The file holds:
   are secured;
 - what the application was doing: the screen shown, the sharing settings, and counts
   and kinds of devices, never their names;
-- the last lines of the logs in Vitral's folder, 2 000 lines and 512 KiB at most in all.
+- the last lines of the logs in Vitral's folder (and, on Windows, of the log of the
+  sender's runs as an administrator, in `%ProgramData%\Vitral`), 2 000 lines and
+  512 KiB at most in all.
 
 Before it is written, the whole text goes through a redactor
 (`crates/vitral-app/src/report/redact.rs`): the home folder, the user's name, the
@@ -225,8 +227,8 @@ shipped unsigned and signed on the computer where it is installed, as an adminis
   removed first.
 
 Vitral has no kernel module and no service running as an administrator; apart from
-installing this driver, and opening the firewall when the user accepts, it runs with
-the user's rights.
+installing this driver, opening the firewall and removing Vitral, each when the user
+accepts, it runs with the user's rights.
 
 ## Limitations
 
@@ -237,10 +239,11 @@ the user's rights.
   receiver that is running keeps the pairings it loaded until it is restarted.
 - **The private key is stored unencrypted** in the configuration directory, protected
   only by file permissions, like an SSH key without a passphrase.
-- **`vitral-display` gives a paired receiver the whole desktop.** Its pointer and
-  keyboard input reach every application of the GNOME session, as at the computer
-  itself. Pair only devices you control, and use `--view-only` to show the desktop
-  without accepting input. A sender with `--view-only` also offers no device the list
+- **A sender gives a paired receiver the whole desktop.** Its pointer and keyboard
+  input reach every application of the desktop session, as at the computer itself, with
+  `vitral-display` and with `vitral-windows`. Pair only devices you control, and use
+  `--view-only` to show the desktop without accepting input. A sender with `--view-only`
+  also offers no device the list
   of the desktop's windows, nor moving them or changing how the device shows the
   desktop ([`bring-windows.md`](bring-windows.md)).
 - **The receiver page a sender serves itself comes over plain HTTP.** The application

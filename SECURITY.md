@@ -106,12 +106,14 @@ the [protocol specification](spec/protocol-v0.md) is the normative reference.
   with it, on that computer or elsewhere.
 - **User space only.** Vitral installs no kernel module and runs as the user, without
   administrator rights. The Windows display driver is a user-mode (IddCx) driver. The
-  application asks for administrator rights only when the user accepts one of two
-  steps: installing that driver, or opening the system's firewall to Vitral's port.
+  application asks for administrator rights only when the user accepts one of three
+  steps: installing that driver, opening the system's firewall to Vitral's programs, or
+  removing Vitral from the computer.
 - **Defensive parsing.** Every message from a peer is validated, with size limits and
   without panics. The only crate with `unsafe` code (`vitral-win32`, which calls
   Windows) never parses peer input; it receives values the sender has already checked
-  and clamped. The decoder, the receiver and whole sessions are fuzzed.
+  and clamped, and coded video, which it hands to the system's decoder (Media
+  Foundation) as data. The decoder, the receiver and whole sessions are fuzzed.
 
 ### Problem reports
 
@@ -171,5 +173,6 @@ installed; they stop, changing nothing, if either does not match.
 and its fingerprint here; compare the fingerprint `gpg --import` shows with this one
 before trusting a signature.
 
-The packages on vitral.sh (`/download/`) are built by the *Pages* workflow: they carry
-`SHA256SUMS` and the build provenance attestation, not Sigstore or GPG signatures.
+The packages on vitral.sh (`/download/`) are the newest release's, copied as they are
+by the *Pages* workflow with their `SHA256SUMS`: the release's signatures and
+attestation verify them, though the site does not offer the signature files.
