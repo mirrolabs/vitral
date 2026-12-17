@@ -122,6 +122,9 @@ fn ready_driver_probe_reports_extend_immediately() {
 #[test]
 fn automatic_sharing_waits_for_the_cards_and_a_card_set_does_not() {
     let mut share = Share::default();
+    // The wait is tested, not the cards of the computer the test runs on: a
+    // card the list lacks there is not asked for again.
+    share.cards_asked_again = true;
     let (asked, answer) = Asking::later();
     share.gpus = asked;
     assert!(share.awaits_cards(|| {}));
