@@ -136,7 +136,8 @@ Daha fazlası (İngilizce): [genel bakış](../overview.md) · [mimari](../archi
 
 Güncel, kararlı bir Rust araç zinciri gerekir. Linux’ta ayrıca `libxkbcommon-dev`,
 `libpipewire-0.3-dev`, `clang`, `libgstreamer1.0-dev`,
-`libgstreamer-plugins-base1.0-dev` ve `libasound2-dev`.
+`libgstreamer-plugins-base1.0-dev`, `libasound2-dev`, `libgbm-dev`,
+`libwayland-dev` ve `libxcb1-dev`.
 
 ```sh
 git clone https://github.com/mirrolabs/vitral
@@ -165,6 +166,14 @@ tarayıcısında ekran olarak çalışır.
 
 **Ekranım bir sunucudan geçiyor mu?**
 Hayır. Şifreli olarak, doğrudan yerel ağınız veya bir USB kablosu üzerinden gider.
+
+**Sahte HDMI fişi (dummy plug) gerekir mi?**
+Hayır. Windows’ta ekranları Vitral’in kendi ekran sürücüsü ekler; Linux’ta masaüstü ekler
+(bir Wayland oturumunda GNOME, KDE Plasma 6, Sway veya Hyprland).
+
+**Yüksek çözünürlüklü bir monitörün yanında küçük bir tablet ne olacak?**
+Her cihazın ekranının kendi ölçeği vardır: varsayılan olarak tablette %175, telefonda %150;
+masaüstünün izin verdiği yerde uygulamada %100 ile %250 arası.
 
 **Ücretsiz mi?**
 Evet. Vitral AGPL-3.0 altında açık kaynaktır ve kapalı ürünler için ticari lisanslar vardır.

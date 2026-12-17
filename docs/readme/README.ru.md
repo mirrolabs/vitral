@@ -140,7 +140,8 @@ Vitral — это ещё и встраиваемый движок: [`vitral-engi
 
 Нужен свежий стабильный Rust. В Linux также `libxkbcommon-dev`,
 `libpipewire-0.3-dev`, `clang`, `libgstreamer1.0-dev`,
-`libgstreamer-plugins-base1.0-dev` и `libasound2-dev`.
+`libgstreamer-plugins-base1.0-dev`, `libasound2-dev`, `libgbm-dev`,
+`libwayland-dev` и `libxcb1-dev`.
 
 ```sh
 git clone https://github.com/mirrolabs/vitral
@@ -169,6 +170,14 @@ Windows 10 и 11, а также Linux с GNOME, KDE Plasma, Sway, Hyprland ил�
 
 **Мой экран идёт через сервер?**
 Нет. Он передаётся в зашифрованном виде напрямую по локальной сети или кабелю USB.
+
+**Нужна ли HDMI-заглушка?**
+Нет. В Windows экраны добавляет собственный драйвер дисплея Vitral; в Linux их добавляет
+рабочий стол (GNOME, KDE Plasma 6, Sway или Hyprland, в сеансе Wayland).
+
+**А маленький планшет рядом с монитором высокого разрешения?**
+У экрана каждого устройства свой масштаб: по умолчанию 175 % на планшете и 150 % на
+телефоне, от 100 до 250 % в приложении, где это позволяет рабочий стол.
 
 **Это бесплатно?**
 Да. Vitral — открытый код под AGPL-3.0, а для закрытых продуктов есть коммерческие лицензии.

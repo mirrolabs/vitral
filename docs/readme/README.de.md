@@ -136,7 +136,8 @@ Mehr (auf Englisch): [Überblick](../overview.md) · [Architektur](../architectu
 
 Du brauchst eine aktuelle stabile Rust-Toolchain. Unter Linux außerdem `libxkbcommon-dev`,
 `libpipewire-0.3-dev`, `clang`, `libgstreamer1.0-dev`,
-`libgstreamer-plugins-base1.0-dev` und `libasound2-dev`.
+`libgstreamer-plugins-base1.0-dev`, `libasound2-dev`, `libgbm-dev`,
+`libwayland-dev` und `libxcb1-dev`.
 
 ```sh
 git clone https://github.com/mirrolabs/vitral
@@ -165,6 +166,14 @@ funktioniert als Bildschirm, im Browser.
 
 **Läuft mein Bildschirm über einen Server?**
 Nein. Er reist verschlüsselt, direkt über dein lokales Netz oder ein USB-Kabel.
+
+**Brauche ich einen HDMI-Dummy-Stecker?**
+Nein. Unter Windows fügt Vitrals eigener Anzeigetreiber die Bildschirme hinzu; unter Linux
+der Desktop (GNOME, KDE Plasma 6, Sway oder Hyprland, in einer Wayland-Sitzung).
+
+**Und ein kleines Tablet neben einem hochauflösenden Monitor?**
+Jeder Bildschirm eines Geräts hat seine eigene Skalierung: standardmäßig 175 % auf einem
+Tablet und 150 % auf einem Smartphone, in der App von 100 bis 250 %, wo der Desktop es zulässt.
 
 **Ist es kostenlos?**
 Ja. Vitral ist Open Source unter der AGPL-3.0, und für geschlossene Produkte gibt es

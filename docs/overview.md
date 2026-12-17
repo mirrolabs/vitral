@@ -65,7 +65,7 @@ caveats: [`benchmarks.md`](benchmarks.md).
 |------|----------|---------|
 | [`spec/`](../spec) | Protocol specification | CC-BY-4.0 |
 | [`crates/vitral-proto`](../crates/vitral-proto) | Message types, wire encoding, framing | AGPL-3.0-only |
-| [`crates/vitral-codec`](../crates/vitral-codec) | Pixel encodings (raw, LZ4) | AGPL-3.0-only |
+| [`crates/vitral-codec`](../crates/vitral-codec) | Pixel encodings (raw, LZ4 and Zstandard, with packed and delta forms) | AGPL-3.0-only |
 | [`crates/vitral-transport`](../crates/vitral-transport) | Links: encrypted TCP with pairing, WebSocket and WebTransport for browsers, in-memory | AGPL-3.0-only |
 | [`crates/vitral-receiver-core`](../crates/vitral-receiver-core) | Layer cache and compositor | AGPL-3.0-only |
 | [`crates/vitral-engine`](../crates/vitral-engine) | Sender engine | AGPL-3.0-only |
@@ -76,10 +76,11 @@ caveats: [`benchmarks.md`](benchmarks.md).
 | [`crates/vitral-web`](../crates/vitral-web) | Receiver for web browsers (WebAssembly) | AGPL-3.0-only |
 | [`crates/vitral-display`](../crates/vitral-display) | A receiver as a monitor of a Linux desktop: GNOME, KDE Plasma, Sway, Hyprland, labwc | AGPL-3.0-only |
 | [`crates/vitral-windows`](../crates/vitral-windows) | A receiver as a monitor of a Windows computer | AGPL-3.0-only |
-| [`crates/vitral-win32`](../crates/vitral-win32) | The calls to Windows no safe library offers: the cursor's picture, video encoding | AGPL-3.0-only |
+| [`crates/vitral-win32`](../crates/vitral-win32) | The calls to Windows no safe library offers: the display driver, input, windows, the cursor's picture, video encoding and decoding, sound | AGPL-3.0-only |
 | [`crates/vitral-sender`](../crates/vitral-sender) | What every sender shares: links, input, statistics | AGPL-3.0-only |
 | [`crates/vitral-video`](../crates/vitral-video) | Video encoding and decoding for video layers, through the system's codecs (GStreamer on Linux, Media Foundation on Windows) | AGPL-3.0-only |
 | [`crates/vitral-audio`](../crates/vitral-audio) | The computer's sound, recorded and coded as Opus for the receivers | AGPL-3.0-only |
+| [`crates/vitral-fuzz`](../crates/vitral-fuzz) | Fuzzing harnesses for the decoder, the codec, the receiver core, the engine and the input checks | AGPL-3.0-only |
 | [`drivers/windows`](../drivers/windows) | Vitral's display driver for Windows (IddCx, user mode) | AGPL-3.0-only |
 | [`website/`](../website) | Project website, [vitral.sh](https://vitral.sh) | CC-BY-4.0 |
 
@@ -88,8 +89,8 @@ caveats: [`benchmarks.md`](benchmarks.md).
 Requirements: a recent stable Rust toolchain (`rustup` installs it). The window of the
 desktop receiver works on Linux (X11 and Wayland), Windows and macOS. On Linux, building
 the whole workspace also needs `libxkbcommon-dev`, `libpipewire-0.3-dev`, `clang`,
-`libgstreamer1.0-dev`, `libgstreamer-plugins-base1.0-dev` and `libasound2-dev` (the
-desktop receiver's sound).
+`libgstreamer1.0-dev`, `libgstreamer-plugins-base1.0-dev`, `libasound2-dev` (the
+desktop receiver's sound), `libgbm-dev`, `libwayland-dev` and `libxcb1-dev`.
 
 ```sh
 git clone https://github.com/mirrolabs/vitral
@@ -218,7 +219,7 @@ every network link is protected:
 - **Untrusted input.** Every message is validated before use, with limits on memory
   and time, in Rust code without `unsafe`, with fuzz targets for the decoder, the
   receiver and whole sessions. (`unsafe` is
-  allowed only in `vitral-win32`, which calls Windows for the sender.)
+  allowed only in `vitral-win32`, which calls Windows.)
 
 The cryptography is standard and public; the project designs none of its own. See
 [`security.md`](security.md) for the threat model and its limits, and

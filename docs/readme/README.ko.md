@@ -132,7 +132,8 @@ Vitral은 임베드해 쓸 수 있는 엔진이기도 합니다: [`vitral-engine
 
 최신 안정 버전의 Rust 툴체인이 필요합니다. Linux에서는 `libxkbcommon-dev`,
 `libpipewire-0.3-dev`, `clang`, `libgstreamer1.0-dev`,
-`libgstreamer-plugins-base1.0-dev`, `libasound2-dev`도 필요합니다.
+`libgstreamer-plugins-base1.0-dev`, `libasound2-dev`, `libgbm-dev`,
+`libwayland-dev`, `libxcb1-dev`도 필요합니다.
 
 ```sh
 git clone https://github.com/mirrolabs/vitral
@@ -161,6 +162,14 @@ Windows 10, 11, 그리고 GNOME, KDE Plasma, Sway, Hyprland 또는 Raspberry Pi 
 
 **화면이 서버를 거치나요?**
 아니요. 암호화된 채로 로컬 네트워크나 USB 케이블을 통해 바로 전송됩니다.
+
+**더미 HDMI 플러그가 필요한가요?**
+아니요. Windows에서는 Vitral 자체 디스플레이 드라이버가 화면을 추가하고, Linux에서는 데스크톱이
+추가합니다(Wayland 세션의 GNOME, KDE Plasma 6, Sway 또는 Hyprland).
+
+**고해상도 모니터 옆의 작은 태블릿은요?**
+기기마다 화면 배율이 따로 있습니다. 기본값은 태블릿 175 %, 휴대폰 150 %이며, 데스크톱이 허용하면 앱에서
+100~250 %로 바꿀 수 있습니다.
 
 **무료인가요?**
 네. Vitral은 AGPL-3.0 오픈 소스이며, 비공개 제품을 위한 상용 라이선스도 있습니다.

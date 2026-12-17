@@ -22,6 +22,8 @@ The harnesses live in `crates/vitral-fuzz`:
 - **`codec`:** pixel decoding never panics and returns exactly the declared size.
 - **`receiver`:** hostile message streams never make the receiver core panic or exceed its limits.
 - **`session`:** arbitrary engine calls. The receiver must accept every message the engine produces and show exactly what an independent reference model predicts.
+- **`cursor`:** opening arbitrary cursor datagrams and audio lane records never panics.
+- **`input`:** no input from a receiver, however hostile, makes the sender panic, and a pen's steps keep a tablet's order.
 
 They run in two ways.
 
@@ -33,7 +35,7 @@ VITRAL_FUZZ_ITERATIONS=200000 VITRAL_FUZZ_SEED=7 cargo test --release -p vitral-
 
 The tests report how much real work was done and fail if a harness stops exercising the code.
 
-**Coverage-guided, with libFuzzer.** This needs a nightly toolchain and `cargo-fuzz`. CI runs each target for 60 seconds and keeps any failing input as a build artifact.
+**Coverage-guided, with libFuzzer.** This needs a nightly toolchain and `cargo-fuzz`. CI runs each target but `input` for 20 seconds and keeps any failing input as a build artifact.
 
 ```sh
 cargo install cargo-fuzz
@@ -333,8 +335,8 @@ desktop receiver.
 that the picture in the browser equals the sender's, byte for byte, and that the second
 connection needs no code. `RENDERER=webgl` or `RENDERER=2d` chooses how the page draws,
 and `ENGINE=page` keeps the link in the page instead of a Web Worker, as on browsers
-without module workers. It runs in continuous integration with the default, with WebGL
-and with the link in the page.
+without module workers. It runs in continuous integration with the default, with WebGL,
+with the link in the page and over WebTransport.
 
 `node scripts/pen-test.cjs` draws on the page with Chromium's own pen events, with
 pressure, tilt and twist, and checks that `vitral-demo --accept-pen` gets them as `Pen`,
@@ -521,7 +523,9 @@ once B is closed, A takes the screen back by itself, without a reload, and the d
 keeps its one monitor; again mirrored while a video plays, where A must still hear why
 its link closed. `devices-test.cjs`: two browser profiles, a tablet and a laptop, each pair and get a
 monitor of their own screen's size, shown at once; a second tab of the tablet takes the
-tablet's screen back while the laptop keeps its own. `display-video-test.cjs`: GStreamer
+tablet's screen back while the laptop keeps its own. `gnome-touch-test.cjs`: a phone's
+finger drawn across the picture reaches `weston-simple-touch`, which takes no pointer,
+so GNOME got touches. `display-video-test.cjs`: GStreamer
 plays a moving test picture in a window of the desktop; `vitral-display` must find it
 and send it as a VP9 video layer the page decodes, and send its area losslessly again
 once it stops. With `HOST` set to an address of the computer, the page is opened over the
@@ -553,8 +557,8 @@ must show it live, with the QR code; a second profile, a new device, opens the p
 the application must ask for its pairing code. The application saves pictures of
 itself at each step (`VITRAL_APP_SCREENSHOTS`) into `target/app-test`.
 
-`TRANSPORT=webtransport` makes both browser tests open the page with the address the
-sender's QR code carries, so the browser connects over WebTransport to the certificate
+`TRANSPORT=webtransport` makes `web-test.cjs`, `video-test.cjs`, `audio-test.cjs` and
+`stall-test.cjs` open the page with the address the sender's QR code carries, so the browser connects over WebTransport to the certificate
 named by its fingerprint, as a page from a website does
 ([`browser-link.md`](browser-link.md)). Pairing, the picture, video and reconnecting
 are checked over that link.
@@ -605,7 +609,8 @@ A sender keeps a watch over each device it serves (`vitral-sender`,
 with the screen, in cells of 64 by 64 pixels, outside where the video shows: every
 600 ms, and every 250 ms while a cell is behind on a screen of up to 3 million pixels,
 or of up to 2.5 million while the video shows, since a look copies the whole screen on
-the thread that sends the video's pictures. The log then says:
+the thread that sends the video's pictures; every second while the video covers the
+whole screen and no cell is behind. The log then says:
 
 - `black box: the device shows an old picture at X,Y (WxH) for N ms`: cells that stayed
   behind the screen for half a second or more, with what was waiting to be sent, whether

@@ -135,7 +135,8 @@ Więcej (po angielsku): [przegląd](../overview.md) · [architektura](../archite
 
 Potrzebujesz aktualnego stabilnego toolchainu Rusta. W Linuksie także `libxkbcommon-dev`,
 `libpipewire-0.3-dev`, `clang`, `libgstreamer1.0-dev`,
-`libgstreamer-plugins-base1.0-dev` i `libasound2-dev`.
+`libgstreamer-plugins-base1.0-dev`, `libasound2-dev`, `libgbm-dev`,
+`libwayland-dev` i `libxcb1-dev`.
 
 ```sh
 git clone https://github.com/mirrolabs/vitral
@@ -164,6 +165,14 @@ ekran, w swojej przeglądarce.
 
 **Czy mój ekran przechodzi przez serwer?**
 Nie. Jest przesyłany zaszyfrowany, prosto przez sieć lokalną lub kabel USB.
+
+**Czy potrzebna jest zaślepka HDMI (dummy plug)?**
+Nie. W Windows ekrany dodaje własny sterownik ekranu Vitral; w Linuksie dodaje je
+środowisko graficzne (GNOME, KDE Plasma 6, Sway lub Hyprland, w sesji Wayland).
+
+**A mały tablet obok monitora o wysokiej rozdzielczości?**
+Ekran każdego urządzenia ma własne skalowanie: domyślnie 175 % na tablecie i 150 % na
+telefonie, od 100 do 250 % w aplikacji, tam gdzie środowisko na to pozwala.
 
 **Czy to jest darmowe?**
 Tak. Vitral to otwarte oprogramowanie na licencji AGPL-3.0, a dla zamkniętych produktów są

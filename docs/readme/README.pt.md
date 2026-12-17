@@ -141,7 +141,8 @@ Mais (em inglês): [visão geral](../overview.md) ·
 
 Você precisa de uma versão estável recente do Rust. No Linux, também de `libxkbcommon-dev`,
 `libpipewire-0.3-dev`, `clang`, `libgstreamer1.0-dev`,
-`libgstreamer-plugins-base1.0-dev` e `libasound2-dev`.
+`libgstreamer-plugins-base1.0-dev`, `libasound2-dev`, `libgbm-dev`,
+`libwayland-dev` e `libxcb1-dev`.
 
 ```sh
 git clone https://github.com/mirrolabs/vitral
@@ -170,6 +171,14 @@ tela, no navegador.
 
 **Minha tela passa por um servidor?**
 Não. Ela viaja criptografada, direto pela sua rede local ou por um cabo USB.
+
+**Preciso de um adaptador HDMI falso (dummy plug)?**
+Não. No Windows, o próprio driver de vídeo do Vitral adiciona as telas; no Linux, quem as
+adiciona é o ambiente de trabalho (GNOME, KDE Plasma 6, Sway ou Hyprland, numa sessão Wayland).
+
+**E um tablet pequeno ao lado de um monitor de alta resolução?**
+A tela de cada dispositivo tem a sua própria escala: 175 % num tablet e 150 % num celular
+por padrão, de 100 a 250 % no aplicativo, onde o ambiente de trabalho permite.
 
 **É grátis?**
 Sim. O Vitral é código aberto sob a AGPL-3.0, e há licenças comerciais para produtos
