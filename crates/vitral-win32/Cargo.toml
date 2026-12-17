@@ -16,7 +16,7 @@ publish = false
 rayon.workspace = true
 
 [target.'cfg(windows)'.dependencies]
-windows = { version = "0.62", features = [
+windows = { version = "0.101", features = [
     "Graphics_Capture",
     "Security_Authorization_AppCapabilityAccess",
     "Win32_Devices_DeviceAndDriverInstallation",
