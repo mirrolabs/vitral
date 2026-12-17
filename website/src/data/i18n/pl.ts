@@ -116,7 +116,7 @@ const pl: Copy = {
       title: 'Zainstaluj jednym poleceniem',
       windows: 'Windows · w PowerShell',
       linux: 'Linux · w terminalu',
-      note: 'Tylko dla twojego użytkownika, bez administratora. Sprawdza SHA-256, a potem otwiera Vitral.',
+      note: 'Tylko dla twojego użytkownika, bez administratora. Sprawdza SHA-256, a potem otwiera Vitral. W systemie Windows rozszerzenie ekranu i otwarcie zapory wymagają jednorazowo uprawnień administratora.',
       script: 'Przeczytaj skrypt',
       copy: 'Kopiuj',
       copied: 'Skopiowano',

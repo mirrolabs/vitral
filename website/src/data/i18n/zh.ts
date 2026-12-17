@@ -116,7 +116,7 @@ const zh: Copy = {
       title: '一条命令安装',
       windows: 'Windows · 在 PowerShell 中',
       linux: 'Linux · 在终端中',
-      note: '仅为当前用户安装，无需管理员权限。先校验 SHA-256，再打开 Vitral。',
+      note: '仅为当前用户安装，无需管理员权限。先校验 SHA-256，再打开 Vitral。在 Windows 上，扩展屏幕和放行防火墙需要一次管理员权限。',
       script: '阅读脚本',
       copy: '复制',
       copied: '已复制',

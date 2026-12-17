@@ -42,7 +42,9 @@ section and in the package's `LEEME - README.txt` (`scripts/download-readme/`):
   package beside that folder and swaps the two, so that a failure leaves the previous
   version in place; adds a Start menu shortcut (and a desktop one, when asked at the
   console); and opens Vitral. It needs no administrator rights and connects to GitHub
-  only (and cosign, when installed, to Sigstore).
+  only (and cosign, when installed, to Sigstore). Later, extending the screen (the
+  display driver) and opening the firewall for devices ask for administrator rights
+  once, which a computer managed by someone else may not allow.
   - **A fixed folder.** Vitral goes to `%LOCALAPPDATA%\Programs\Vitral`, replaced in
     place by each update, so that the firewall rules Vitral asks for (by program path)
     are not made again for each unzipped copy.

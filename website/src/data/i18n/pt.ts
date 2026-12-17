@@ -116,7 +116,7 @@ const pt: Copy = {
       title: 'Instale com um comando',
       windows: 'Windows · no PowerShell',
       linux: 'Linux · no terminal',
-      note: 'Só para o seu usuário, sem administrador. Confere o SHA-256 e abre o Vitral.',
+      note: 'Só para o seu usuário, sem administrador. Confere o SHA-256 e abre o Vitral. No Windows, estender a tela e liberar o firewall pedem permissões de administrador uma vez.',
       script: 'Ler o script',
       copy: 'Copiar',
       copied: 'Copiado',

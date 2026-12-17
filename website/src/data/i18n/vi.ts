@@ -116,7 +116,7 @@ const vi: Copy = {
       title: 'Cài bằng một lệnh',
       windows: 'Windows · trong PowerShell',
       linux: 'Linux · trong terminal',
-      note: 'Chỉ cho người dùng của bạn, không cần quyền quản trị. Kiểm tra SHA-256 rồi mở Vitral.',
+      note: 'Chỉ cho người dùng của bạn, không cần quyền quản trị. Kiểm tra SHA-256 rồi mở Vitral. Trên Windows, mở rộng màn hình và mở tường lửa cần quyền quản trị một lần.',
       script: 'Đọc script',
       copy: 'Sao chép',
       copied: 'Đã sao chép',

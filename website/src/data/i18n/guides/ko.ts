@@ -16,7 +16,7 @@ const ko: GuidesCopy = {
     h1: 'Windows에서 태블릿이나 핸드폰을 보조모니터로 쓰기',
     lead: 'Vitral은 태블릿, 핸드폰, 아이패드, 노트북을 Windows 10 또는 11 PC에 모니터 한 대로 추가합니다. Wi-Fi나 USB-C 케이블로 연결하며, 기기에는 브라우저만 있으면 되고 아무것도 설치하지 않습니다.',
     steps: [
-      { title: 'PC에 Vitral 설치', text: 'PowerShell에서 한 줄 명령 설치를 실행하거나, .zip을 내려받아 압축을 풀고 vitral.exe를 엽니다. 설치에 관리자 권한은 필요 없습니다.' },
+      { title: 'PC에 Vitral 설치', text: 'PowerShell에서 한 줄 명령 설치를 실행하거나, .zip을 내려받아 압축을 풀고 vitral.exe를 엽니다. 설치에 관리자 권한은 필요 없습니다. 화면 확장과 방화벽 허용에는 한 번 관리자 권한이 필요합니다.' },
       { title: 'Windows 경고가 나오면 허용', text: '이 베타는 아직 서명되지 않았습니다. "Windows의 PC 보호" 화면이 나오면 "추가 정보", 이어서 "실행"을 누르세요.' },
       { title: '기기 연결', text: '태블릿이나 핸드폰을 PC와 같은 Wi-Fi에 연결하거나 USB-C 케이블로 연결합니다.' },
       { title: 'QR 코드 스캔', text: 'Vitral에서 데스크톱 확장 또는 미러링을 고르고, 기기로 QR 코드를 스캔합니다. 화면이 기기의 브라우저에서 열립니다.' },

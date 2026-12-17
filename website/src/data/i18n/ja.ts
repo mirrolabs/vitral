@@ -116,7 +116,7 @@ const ja: Copy = {
       title: 'コマンド 1 つでインストール',
       windows: 'Windows · PowerShell で',
       linux: 'Linux · ターミナルで',
-      note: '現在のユーザーにだけインストールし、管理者権限は不要です。SHA-256 を確認してから Vitral を開きます。',
+      note: '現在のユーザーにだけインストールし、管理者権限は不要です。SHA-256 を確認してから Vitral を開きます。Windows では、画面の拡張とファイアウォールの許可に一度だけ管理者権限が必要です。',
       script: 'スクリプトを読む',
       copy: 'コピー',
       copied: 'コピーしました',

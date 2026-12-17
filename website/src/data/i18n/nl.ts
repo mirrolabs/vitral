@@ -116,7 +116,7 @@ const nl: Copy = {
       title: 'Installeren met één opdracht',
       windows: 'Windows · in PowerShell',
       linux: 'Linux · in een terminal',
-      note: 'Alleen voor jouw gebruiker, zonder beheerder. Controleert de SHA-256 en opent dan Vitral.',
+      note: 'Alleen voor jouw gebruiker, zonder beheerder. Controleert de SHA-256 en opent dan Vitral. Op Windows vragen het scherm uitbreiden en de firewall openen eenmalig om beheerdersrechten.',
       script: 'Lees het script',
       copy: 'Kopiëren',
       copied: 'Gekopieerd',

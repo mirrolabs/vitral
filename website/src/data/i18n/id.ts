@@ -116,7 +116,7 @@ const id: Copy = {
       title: 'Pasang dengan satu perintah',
       windows: 'Windows · di PowerShell',
       linux: 'Linux · di terminal',
-      note: 'Hanya untuk pengguna Anda, tanpa administrator. Memeriksa SHA-256, lalu membuka Vitral.',
+      note: 'Hanya untuk pengguna Anda, tanpa administrator. Memeriksa SHA-256, lalu membuka Vitral. Di Windows, memperluas layar dan membuka firewall meminta hak administrator satu kali.',
       script: 'Baca skripnya',
       copy: 'Salin',
       copied: 'Tersalin',
