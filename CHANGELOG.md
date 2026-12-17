@@ -7,6 +7,8 @@ reaches 1.0.
 
 ## [Unreleased]
 
+## [0.1.1-beta] - 2026-12-17
+
 ### Fixed
 
 - **The Linux package starts on Ubuntu 24.04, Linux Mint 22 and Debian 13.** It was built
@@ -165,5 +167,6 @@ installs nothing: it opens a page in its browser.
   refuses to run inside a frame.
 - See `SECURITY.md` to report a vulnerability privately.
 
-[Unreleased]: https://github.com/mirrolabs/vitral/compare/v0.1.0-beta...HEAD
+[Unreleased]: https://github.com/mirrolabs/vitral/compare/v0.1.1-beta...HEAD
+[0.1.1-beta]: https://github.com/mirrolabs/vitral/compare/v0.1.0-beta...v0.1.1-beta
 [0.1.0-beta]: https://github.com/mirrolabs/vitral/releases/tag/v0.1.0-beta

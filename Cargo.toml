@@ -24,7 +24,7 @@ exclude = ["fuzz"]
 
 # Shared by every crate, which inherits each field with `field.workspace = true`.
 [workspace.package]
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 # The oldest Rust that builds the whole workspace, set by the dependencies
 # that need the newest (GStreamer's bindings, egui). CI checks it (ci.yml, MSRV).
@@ -36,11 +36,11 @@ homepage = "https://vitral.sh"
 
 [workspace.dependencies]
 # The libraries that may be published carry a version, which crates.io needs.
-vitral-proto = { path = "crates/vitral-proto", version = "0.1.0" }
-vitral-codec = { path = "crates/vitral-codec", version = "0.1.0" }
-vitral-transport = { path = "crates/vitral-transport", version = "0.1.0" }
-vitral-engine = { path = "crates/vitral-engine", version = "0.1.0" }
-vitral-receiver-core = { path = "crates/vitral-receiver-core", version = "0.1.0" }
+vitral-proto = { path = "crates/vitral-proto", version = "0.1.1" }
+vitral-codec = { path = "crates/vitral-codec", version = "0.1.1" }
+vitral-transport = { path = "crates/vitral-transport", version = "0.1.1" }
+vitral-engine = { path = "crates/vitral-engine", version = "0.1.1" }
+vitral-receiver-core = { path = "crates/vitral-receiver-core", version = "0.1.1" }
 vitral-sender = { path = "crates/vitral-sender", default-features = false }
 vitral-video = { path = "crates/vitral-video" }
 vitral-audio = { path = "crates/vitral-audio" }
