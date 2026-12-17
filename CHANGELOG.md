@@ -13,6 +13,10 @@ reaches 1.0.
   on Ubuntu 26.04 and needed glibc 2.43, so it did not start on systems with an older
   glibc. It is now built on Ubuntu 24.04, and the build fails if a program needs a glibc
   newer than 2.39.
+- **The Windows programs carry Vitral's icon.** `vitral.exe`, `vitral-receiver.exe` and
+  `vitral-windows.exe` showed Windows' generic program icon in Explorer, the Start menu,
+  shortcuts and the taskbar. The icon the window draws is now built into each program,
+  at the sizes Windows uses.
 - **The website's downloads are the release's packages.** The *Pages* workflow built its
   own packages, from the same commit but not byte for byte the same, so a download from
   vitral.sh did not match the release's `SHA256SUMS` or its signatures. It now copies the
