@@ -112,6 +112,8 @@ pub const TEXTS: Texts = Texts {
     gpu_auto_note: "Vitral memakai kartu grafis terpisah saat dicolokkan, dan yang terintegrasi saat memakai baterai.",
     extend_needs_driver: "Salinan ini tidak menyertakan driver layar. Untuk memperluas, gunakan unduhan Vitral untuk Windows: sudah berisi driver milik Vitral.",
     extend_get_driver: "Unduh Vitral",
+    x11_session: ("Sesi ini memakai X11", "Vitral membagikan desktop Linux di Wayland: GNOME, KDE Plasma 6, Sway, atau Hyprland. Keluar dari sesi, pilih sesi Wayland di layar masuk (di Ubuntu, yang namanya tanpa “Xorg”), lalu buka Vitral lagi."),
+    window_failed: ("Vitral tidak dapat membuka jendelanya", "Jendelanya memerlukan OpenGL dari driver grafis. Biasanya tidak tersedia di mesin virtual, lewat Remote Desktop, dan dengan driver tampilan dasar Windows: pasang driver kartu grafis, atau buka Vitral langsung di komputernya."),
     extend_activate: "Aktifkan layar tambahan",
     extend_activate_note: "Vitral memasang driver layar virtualnya (bertanda tangan, sumber terbuka); Windows meminta izin sekali, di layar utama komputer: jawab di sana; sampai saat itu mouse tidak merespons, dan ponsel tidak bisa menjawabnya.",
     extend_activating: "Mengaktifkan… terima izin Windows",

@@ -4,7 +4,7 @@
 //! This is the only crate of the workspace allowed unsafe code, and only in
 //! the modules that call the system, which are compiled on Windows only:
 //! `adapter`, `admin_folder`, `buttons`, `capture_access`, `caret`, `cursor`,
-//! `devices`, `display`, `display_driver`, `notify`, `pen`, `pointer`, `power`,
+//! `devices`, `display`, `display_driver`, `message`, `notify`, `pen`, `pointer`, `power`,
 //! `primary`, `pro_audio`, `settings`, `text_focus`, `timer`, `top_windows`,
 //! `touch`, `video` and `windows`. Each unsafe block holds one call and a
 //! `SAFETY:` comment.
@@ -59,6 +59,9 @@ pub mod display;
 #[cfg(windows)]
 #[allow(unsafe_code)]
 pub mod display_driver;
+#[cfg(windows)]
+#[allow(unsafe_code)]
+pub mod message;
 #[cfg(windows)]
 #[allow(unsafe_code)]
 pub mod notify;

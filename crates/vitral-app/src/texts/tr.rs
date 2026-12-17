@@ -112,6 +112,8 @@ pub const TEXTS: Texts = Texts {
     gpu_auto_note: "Vitral, prize takılıyken harici ekran kartınızı, pildeyken dahili olanı kullanır.",
     extend_needs_driver: "Bu kopyada ekran sürücüsü yok. Genişletmek için Windows için Vitral'i indirin: Vitral'in kendi sürücüsünü içerir.",
     extend_get_driver: "Vitral'i indir",
+    x11_session: ("Bu oturum X11 kullanıyor", "Vitral, Wayland üzerindeki bir Linux masaüstünü paylaşır: GNOME, KDE Plasma 6, Sway veya Hyprland. Oturumu kapatın, giriş ekranında bir Wayland oturumu seçin (Ubuntu'da adında “Xorg” geçmeyen) ve Vitral'i yeniden açın."),
+    window_failed: ("Vitral penceresini açamadı", "Pencerenin ekran kartı sürücüsünden OpenGL alması gerekir. Sanal makinelerde, Uzak Masaüstü üzerinden ve Windows'un temel ekran sürücüsüyle genellikle yoktur: ekran kartının sürücüsünü kurun veya Vitral'i doğrudan bilgisayarda açın."),
     extend_activate: "Ek ekranları etkinleştir",
     extend_activate_note: "Vitral kendi sanal ekran sürücüsünü yükler (imzalı, açık kaynak); Windows bilgisayarın ana ekranında bir kez izin ister: orada yanıtlayın; o zamana kadar fare yanıt vermez ve telefondan yanıtlanamaz.",
     extend_activating: "Etkinleştiriliyor… Windows iznini kabul edin",

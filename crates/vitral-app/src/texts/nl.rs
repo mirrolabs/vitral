@@ -112,6 +112,8 @@ pub const TEXTS: Texts = Texts {
     gpu_auto_note: "Vitral gebruikt je losse videokaart op netstroom en de ingebouwde op de accu.",
     extend_needs_driver: "Deze kopie bevat geen beeldschermstuurprogramma. Gebruik om uit te breiden de download van Vitral voor Windows: die bevat het eigen stuurprogramma van Vitral.",
     extend_get_driver: "Vitral downloaden",
+    x11_session: ("Deze sessie draait op X11", "Vitral deelt een Linux-bureaublad op Wayland: GNOME, KDE Plasma 6, Sway of Hyprland. Meld je af, kies op het aanmeldscherm een Wayland-sessie (op Ubuntu die zonder ‘Xorg’ in de naam) en open Vitral opnieuw."),
+    window_failed: ("Vitral kon zijn venster niet openen", "Het venster heeft OpenGL van het grafische stuurprogramma nodig. Dat ontbreekt vaak in virtuele machines, via Extern bureaublad en met het basisbeeldschermstuurprogramma van Windows: installeer het stuurprogramma van de videokaart of open Vitral op de computer zelf."),
     extend_activate: "Extra schermen activeren",
     extend_activate_note: "Vitral installeert zijn virtuele beeldschermstuurprogramma (ondertekend, open source); Windows vraagt één keer om toestemming, op het hoofdscherm van de computer: antwoord daar; tot dan reageert de muis niet, en vanaf een telefoon kun je niet antwoorden.",
     extend_activating: "Activeren… accepteer de toestemming van Windows",

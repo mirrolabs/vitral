@@ -82,6 +82,12 @@ fn main() -> eframe::Result {
     );
     if let Err(e) = &ended {
         crash::record(&format!("the window system ended: {e}"));
+        // Without its window, the program says so in a box of Windows' own.
+        #[cfg(windows)]
+        {
+            let (title, body) = texts::chosen().texts().window_failed;
+            vitral_win32::message::warn(title, &format!("{body}\n\n{e}"));
+        }
     }
     ended
 }

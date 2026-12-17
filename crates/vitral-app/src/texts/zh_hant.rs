@@ -112,6 +112,8 @@ pub const TEXTS: Texts = Texts {
     gpu_auto_note: "Vitral 在接上電源時使用獨立顯示卡，使用電池時使用內建顯示卡。",
     extend_needs_driver: "此副本未包含顯示器驅動程式。若要延伸螢幕，請下載 Windows 版 Vitral：其中包含 Vitral 自己的驅動程式。",
     extend_get_driver: "下載 Vitral",
+    x11_session: ("此工作階段使用 X11", "Vitral 分享執行於 Wayland 的 Linux 桌面：GNOME、KDE Plasma 6、Sway 或 Hyprland。請登出，在登入畫面選擇 Wayland 工作階段（在 Ubuntu 上，是名稱中沒有「Xorg」的那一個），然後重新開啟 Vitral。"),
+    window_failed: ("Vitral 無法開啟視窗", "視窗需要顯示卡驅動程式提供的 OpenGL。在虛擬機器中、透過遠端桌面，以及使用 Windows 基本顯示驅動程式時常常沒有：請安裝顯示卡驅動程式，或直接在電腦上開啟 Vitral。"),
     extend_activate: "啟用額外螢幕",
     extend_activate_note: "Vitral 會安裝它的虛擬顯示器驅動程式（已簽署，開源）；Windows 會在電腦的主螢幕上要求一次權限：請在那裡確認；在此之前滑鼠不會回應，也無法用手機確認。",
     extend_activating: "正在啟用… 請接受 Windows 的權限要求",

@@ -112,6 +112,8 @@ pub const TEXTS: Texts = Texts {
     gpu_auto_note: "Vitral usa tu tarjeta gráfica dedicada al estar enchufado y la integrada con batería.",
     extend_needs_driver: "Esta copia no trae el driver de pantalla. Para extender, usa la descarga de Vitral para Windows: incluye el driver propio de Vitral.",
     extend_get_driver: "Descargar Vitral",
+    x11_session: ("Esta sesión usa X11", "Vitral comparte un escritorio Linux en Wayland: GNOME, KDE Plasma 6, Sway o Hyprland. Cierra sesión, elige una sesión Wayland en la pantalla de inicio (en Ubuntu, la que no lleva «Xorg» en el nombre) y vuelve a abrir Vitral."),
+    window_failed: ("Vitral no pudo abrir su ventana", "Su ventana necesita OpenGL del driver de video. Suele faltar en máquinas virtuales, por Escritorio remoto y con el driver básico de Windows: instala el driver de la tarjeta de video o abre Vitral en el propio computador."),
     extend_activate: "Activar pantallas extra",
     extend_activate_note: "Vitral instala su driver de pantalla virtual (firmado, de código abierto); Windows pedirá permiso una vez, en la pantalla principal del PC: contéstalo allí; mientras tanto el ratón no responde, y desde el celular no se puede contestar.",
     extend_activating: "Activando… acepta el permiso de Windows",

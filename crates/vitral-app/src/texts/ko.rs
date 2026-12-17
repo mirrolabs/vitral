@@ -112,6 +112,8 @@ pub const TEXTS: Texts = Texts {
     gpu_auto_note: "Vitral은 전원 연결 시 외장 그래픽 카드를, 배터리 사용 시 내장 그래픽을 사용합니다.",
     extend_needs_driver: "이 사본에는 디스플레이 드라이버가 없습니다. 확장하려면 Windows용 Vitral을 내려받으세요. Vitral 자체 드라이버가 포함되어 있습니다.",
     extend_get_driver: "Vitral 받기",
+    x11_session: ("이 세션은 X11에서 실행 중입니다", "Vitral은 Wayland에서 실행되는 Linux 데스크톱(GNOME, KDE Plasma 6, Sway, Hyprland)을 공유합니다. 로그아웃한 뒤 로그인 화면에서 Wayland 세션(Ubuntu에서는 이름에 ‘Xorg’가 없는 세션)을 선택하고 Vitral을 다시 여세요."),
+    window_failed: ("Vitral 창을 열지 못했습니다", "창을 표시하려면 그래픽 드라이버의 OpenGL이 필요합니다. 가상 머신, 원격 데스크톱, Windows 기본 디스플레이 드라이버에서는 없는 경우가 많습니다. 그래픽 카드 드라이버를 설치하거나 컴퓨터에서 직접 Vitral을 여세요."),
     extend_activate: "추가 화면 활성화",
     extend_activate_note: "Vitral이 가상 디스플레이 드라이버(서명됨, 오픈 소스)를 설치합니다. Windows가 컴퓨터의 주 화면에서 한 번 권한을 요청하니 그곳에서 응답하세요. 그전까지는 마우스가 반응하지 않으며, 휴대폰에서는 응답할 수 없습니다.",
     extend_activating: "활성화 중… Windows 권한 요청을 수락하세요",

@@ -112,6 +112,8 @@ pub const TEXTS: Texts = Texts {
     gpu_auto_note: "Vitral dùng card đồ họa rời khi cắm sạc, và card tích hợp khi dùng pin.",
     extend_needs_driver: "Bản này không có trình điều khiển màn hình. Để mở rộng, hãy tải Vitral cho Windows: bản đó có sẵn trình điều khiển riêng của Vitral.",
     extend_get_driver: "Tải Vitral",
+    x11_session: ("Phiên này đang dùng X11", "Vitral chia sẻ màn hình Linux trên Wayland: GNOME, KDE Plasma 6, Sway hoặc Hyprland. Hãy đăng xuất, chọn một phiên Wayland ở màn hình đăng nhập (trên Ubuntu, phiên không có chữ “Xorg” trong tên) rồi mở lại Vitral."),
+    window_failed: ("Vitral không mở được cửa sổ", "Cửa sổ cần OpenGL từ driver đồ họa. Thường thiếu trong máy ảo, qua Remote Desktop và với driver hiển thị cơ bản của Windows: hãy cài driver của card đồ họa hoặc mở Vitral ngay trên máy tính."),
     extend_activate: "Kích hoạt màn hình phụ",
     extend_activate_note: "Vitral cài trình điều khiển màn hình ảo của mình (có chữ ký, mã nguồn mở); Windows sẽ hỏi quyền một lần, trên màn hình chính của máy tính: hãy trả lời ở đó; trước đó chuột không phản hồi, và điện thoại không thể trả lời.",
     extend_activating: "Đang kích hoạt… hãy chấp nhận quyền của Windows",

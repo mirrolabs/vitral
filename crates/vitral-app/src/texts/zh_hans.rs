@@ -112,6 +112,8 @@ pub const TEXTS: Texts = Texts {
     gpu_auto_note: "Vitral 在接通电源时使用独立显卡，使用电池时使用集成显卡。",
     extend_needs_driver: "此副本不含显示器驱动。要扩展屏幕，请下载 Windows 版 Vitral：其中包含 Vitral 自己的驱动。",
     extend_get_driver: "下载 Vitral",
+    x11_session: ("此会话使用 X11", "Vitral 共享运行在 Wayland 上的 Linux 桌面：GNOME、KDE Plasma 6、Sway 或 Hyprland。请注销，在登录界面选择 Wayland 会话（在 Ubuntu 上，是名称中不带“Xorg”的那一个），然后重新打开 Vitral。"),
+    window_failed: ("Vitral 无法打开窗口", "窗口需要显卡驱动提供的 OpenGL。在虚拟机中、通过远程桌面以及使用 Windows 基本显示驱动时常常没有：请安装显卡驱动，或直接在电脑上打开 Vitral。"),
     extend_activate: "启用额外屏幕",
     extend_activate_note: "Vitral 将安装它的虚拟显示器驱动（已签名，开源）；Windows 会在电脑的主屏幕上请求一次权限：请在那里确认；在此之前鼠标不会响应，也无法用手机确认。",
     extend_activating: "正在启用… 请接受 Windows 的权限请求",

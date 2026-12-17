@@ -76,6 +76,11 @@ fn settings(ui: &mut Ui, texts: &Texts, share: &mut Share) -> Option<Action> {
     let (first, second) = texts.share_headline;
     widgets::headline(ui, first, second, 44.0);
     ui.add_space(30.0);
+    if crate::share::x11_session() {
+        let (title, body) = texts.x11_session;
+        widgets::notice(ui, title, body, "");
+        ui.add_space(24.0);
+    }
     // Windows extends where its virtual display driver is installed.
     let driver_known = share.driver_known();
     let can_extend = share.can_extend();
