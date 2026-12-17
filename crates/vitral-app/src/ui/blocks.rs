@@ -4,45 +4,11 @@
 
 use eframe::egui::{self, Color32, Mesh, Painter, Pos2, Rect, Shape, Vec2};
 
+use crate::icon::{LOGO_BLUE, LOGO_WHITE};
 use crate::theme;
 
 /// The logo's blue half.
 pub const BLUE: Color32 = Color32::from_rgb(94, 162, 255);
-
-/// The logo: a "V" of 7 by 7 blocks, its left arm blue, its right arm white.
-const LOGO_BLUE: [(u8, u8); 13] = [
-    (0, 0),
-    (1, 0),
-    (0, 1),
-    (1, 1),
-    (1, 2),
-    (2, 2),
-    (1, 3),
-    (2, 3),
-    (2, 4),
-    (3, 4),
-    (2, 5),
-    (3, 5),
-    (3, 6),
-];
-const LOGO_WHITE: [(u8, u8); 10] = [
-    (5, 0),
-    (6, 0),
-    (5, 1),
-    (6, 1),
-    (4, 2),
-    (5, 2),
-    (4, 3),
-    (5, 3),
-    (4, 4),
-    (4, 5),
-];
-
-/// The logo's blocks: the blue arm's, or the white arm's.
-pub fn logo_blocks(blue: bool) -> impl Iterator<Item = (usize, usize)> {
-    let arm: &[(u8, u8)] = if blue { &LOGO_BLUE } else { &LOGO_WHITE };
-    arm.iter().map(|&(x, y)| (usize::from(x), usize::from(y)))
-}
 
 /// Paints the unframed 7 by 7 block "V" mark at `at`, `size` wide.
 pub fn logo(painter: &Painter, at: Pos2, size: f32) {
