@@ -17,6 +17,13 @@ reaches 1.0.
   `vitral-windows.exe` showed Windows' generic program icon in Explorer, the Start menu,
   shortcuts and the taskbar. The icon the window draws is now built into each program,
   at the sizes Windows uses.
+- **Linux: an X11 session is said plainly.** Sharing needs a Wayland session; in an X11
+  session `vitral-display` failed only when a device connected, with GNOME's screen cast
+  error. The application now says so on the sharing screen, with how to choose a Wayland
+  session, and `vitral-display` stops at once with the same reason.
+- **Windows: a window that cannot open is said plainly.** Without OpenGL from the graphics
+  driver (in some virtual machines, over Remote Desktop, with Windows' basic display
+  driver) the application closed without a word. It now says why in a message box.
 - **The website's downloads are the release's packages.** The *Pages* workflow built its
   own packages, from the same commit but not byte for byte the same, so a download from
   vitral.sh did not match the release's `SHA256SUMS` or its signatures. It now copies the

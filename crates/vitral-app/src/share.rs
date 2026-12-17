@@ -33,6 +33,14 @@ pub enum Sender {
     Windows,
 }
 
+/// True in a Linux session on X11, where no desktop lets `vitral-display`
+/// add or record monitors: the desktops it serves are Wayland compositors.
+pub fn x11_session() -> bool {
+    Sender::HERE == Sender::Display
+        && std::env::var_os("WAYLAND_DISPLAY").is_none_or(|v| v.is_empty())
+        && std::env::var("XDG_SESSION_TYPE").is_ok_and(|t| t.eq_ignore_ascii_case("x11"))
+}
+
 impl Sender {
     /// The sender of this system.
     pub const HERE: Sender = if cfg!(windows) {

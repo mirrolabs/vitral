@@ -112,6 +112,8 @@ pub const TEXTS: Texts = Texts {
     gpu_auto_note: "Vitral は電源接続時は専用グラフィックスカードを、バッテリー駆動時は内蔵のものを使います。",
     extend_needs_driver: "このコピーにはディスプレイドライバーが含まれていません。拡張するには、Windows 版 Vitral をダウンロードしてください（Vitral 独自のドライバーが含まれています）。",
     extend_get_driver: "Vitral をダウンロード",
+    x11_session: ("このセッションは X11 で動いています", "Vitral は Wayland 上の Linux デスクトップ（GNOME、KDE Plasma 6、Sway、Hyprland）を共有します。ログアウトし、ログイン画面で Wayland のセッション（Ubuntu では名前に「Xorg」が付かないもの）を選んでから、Vitral をもう一度開いてください。"),
+    window_failed: ("Vitral のウィンドウを開けませんでした", "ウィンドウの表示にはグラフィックス ドライバーの OpenGL が必要です。仮想マシン、リモート デスクトップ、Windows の基本ディスプレイ ドライバーでは使えないことがよくあります。グラフィックス カードのドライバーをインストールするか、PC 本体で Vitral を開いてください。"),
     extend_activate: "追加の画面を有効にする",
     extend_activate_note: "Vitral は仮想ディスプレイドライバー（署名済み、オープンソース）をインストールします。Windows がコンピューターのメイン画面で一度だけ許可を求めるので、そこで応答してください。それまではマウスが反応せず、スマートフォンからは応答できません。",
     extend_activating: "有効にしています… Windows の確認を許可してください",

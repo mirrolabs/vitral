@@ -112,6 +112,8 @@ pub const TEXTS: Texts = Texts {
     gpu_auto_note: "Vitral używa dedykowanej karty graficznej przy zasilaniu z sieci, a zintegrowanej na baterii.",
     extend_needs_driver: "Ta kopia nie zawiera sterownika ekranu. Aby rozszerzyć, pobierz Vitral dla Windows: zawiera własny sterownik Vitral.",
     extend_get_driver: "Pobierz Vitral",
+    x11_session: ("Ta sesja działa na X11", "Vitral udostępnia pulpit Linuksa w Wayland: GNOME, KDE Plasma 6, Sway lub Hyprland. Wyloguj się, wybierz sesję Wayland na ekranie logowania (w Ubuntu tę bez „Xorg” w nazwie) i otwórz Vitral ponownie."),
+    window_failed: ("Vitral nie mógł otworzyć okna", "Okno potrzebuje OpenGL ze sterownika grafiki. Często go brakuje w maszynach wirtualnych, przez Pulpit zdalny i z podstawowym sterownikiem ekranu Windows: zainstaluj sterownik karty graficznej albo otwórz Vitral bezpośrednio na komputerze."),
     extend_activate: "Włącz dodatkowe ekrany",
     extend_activate_note: "Vitral instaluje swój sterownik wirtualnego ekranu (podpisany, otwarty); Windows raz prosi o zgodę, na głównym ekranie komputera: odpowiedz tam; do tego czasu mysz nie reaguje, a z telefonu nie da się odpowiedzieć.",
     extend_activating: "Włączanie… zaakceptuj zgodę Windows",

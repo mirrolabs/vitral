@@ -54,13 +54,29 @@ mod wlr;
 #[cfg(target_os = "linux")]
 fn main() -> std::process::ExitCode {
     use clap::Parser;
-    match sender::run(sender::Args::parse()) {
+    let args = sender::Args::parse();
+    if x11_session() {
+        say!(
+            "this session runs on X11: vitral-display needs a Wayland session \
+             (GNOME, KDE Plasma 6, Sway, Hyprland or labwc)"
+        );
+        return std::process::ExitCode::FAILURE;
+    }
+    match sender::run(args) {
         Ok(()) => std::process::ExitCode::SUCCESS,
         Err(e) => {
             say!("{e}");
             std::process::ExitCode::FAILURE
         }
     }
+}
+
+/// True in an X11 session, where no desktop lets this program add or
+/// record monitors: the desktops it serves are Wayland compositors.
+#[cfg(target_os = "linux")]
+fn x11_session() -> bool {
+    std::env::var_os("WAYLAND_DISPLAY").is_none_or(|v| v.is_empty())
+        && std::env::var("XDG_SESSION_TYPE").is_ok_and(|t| t.eq_ignore_ascii_case("x11"))
 }
 
 #[cfg(not(target_os = "linux"))]

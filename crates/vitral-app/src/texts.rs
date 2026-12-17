@@ -177,6 +177,12 @@ pub struct Texts {
     /// the download that includes it, and the way to it.
     pub extend_needs_driver: &'static str,
     pub extend_get_driver: &'static str,
+    /// A Linux session on X11, where sharing cannot start: what it is and
+    /// what to do.
+    pub x11_session: (&'static str, &'static str),
+    /// Windows: the window could not open, said in a box of Windows' own.
+    #[cfg_attr(not(windows), allow(dead_code))]
+    pub window_failed: (&'static str, &'static str),
     /// Activating the extra screens with the driver that comes with Vitral:
     /// the button, while it runs, and how it ended.
     pub extend_activate: &'static str,
