@@ -241,7 +241,8 @@ test_sh() {
         for d in /usr/local/bin /usr/bin /bin; do
             for f in "$d"/*; do
                 case "${f##*/}" in curl | wget | cosign) continue ;; esac
-                [ -e "$tools/${f##*/}" ] || ln -s "$f" "$tools/${f##*/}"
+                # -L too: a link to a missing file is not -e, and is made once.
+                [ -e "$tools/${f##*/}" ] || [ -L "$tools/${f##*/}" ] || ln -s "$f" "$tools/${f##*/}"
             done
         done
         run_path() { env -u DISPLAY -u WAYLAND_DISPLAY -u XDG_CURRENT_DESKTOP HOME="$home" XDG_DATA_HOME= PATH="$1" sh "$ROOT/website/public/install.sh"; }
@@ -349,9 +350,11 @@ PS
     pass "install.ps1 (through Invoke-Expression) installs, checks the SHA-256, adds the shortcut, opens Vitral"
 
     # A running copy of the installed version (a program named vitral that
-    # runs from the folder) is closed before the folder is replaced.
-    cp "$(command -v sleep)" "$dir/vitral"
-    "$dir/vitral" 300 &
+    # runs from the folder) is closed before the folder is replaced. perl
+    # runs under any name; sleep may be one program for all of coreutils,
+    # which a copy under another name is not.
+    cp "$(command -v perl)" "$dir/vitral"
+    "$dir/vitral" -e 'sleep 300' &
     local running=$!
     echo v2.0.0 > "$WORK/latest"
     : > "$COSIGN_TEST_LOG"
