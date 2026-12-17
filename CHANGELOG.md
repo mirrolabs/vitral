@@ -9,6 +9,10 @@ reaches 1.0.
 
 ### Fixed
 
+- **The Linux package starts on Ubuntu 24.04, Linux Mint 22 and Debian 13.** It was built
+  on Ubuntu 26.04 and needed glibc 2.43, so it did not start on systems with an older
+  glibc. It is now built on Ubuntu 24.04, and the build fails if a program needs a glibc
+  newer than 2.39.
 - **The website's downloads are the release's packages.** The *Pages* workflow built its
   own packages, from the same commit but not byte for byte the same, so a download from
   vitral.sh did not match the release's `SHA256SUMS` or its signatures. It now copies the
