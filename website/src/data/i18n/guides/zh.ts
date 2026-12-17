@@ -16,7 +16,7 @@ const zh: GuidesCopy = {
     h1: '在 Windows 上把平板或手机当副屏',
     lead: 'Vitral 可以通过 Wi-Fi 或 USB-C 线，把平板、手机、iPad 或笔记本添加为 Windows 10 或 11 电脑的又一台显示器。设备只需要浏览器，无需安装任何东西。',
     steps: [
-      { title: '在电脑上安装 Vitral', text: '在 PowerShell 中运行一条命令安装，或下载 .zip，解压后打开 vitral.exe。安装不需要管理员权限。' },
+      { title: '在电脑上安装 Vitral', text: '在 PowerShell 中运行一条命令安装，或下载 .zip，解压后打开 vitral.exe。安装不需要管理员权限。扩展屏幕和放行防火墙需要一次管理员权限。' },
       { title: 'Windows 提示时允许运行', text: '这个测试版还没有签名。如果 Windows 显示“Windows 已保护你的电脑”，点击“更多信息”，再点击“仍要运行”。' },
       { title: '连接设备', text: '让平板或手机和电脑连接同一个 Wi-Fi，或用 USB-C 线连接。' },
       { title: '扫描二维码', text: '在 Vitral 中选择扩展或镜像桌面，然后用设备扫描二维码，屏幕会在它的浏览器中打开。' },

@@ -17,7 +17,7 @@ const es: GuidesCopy = {
     h1: 'Usa una tablet o un celular como segundo monitor en Windows',
     lead: 'Vitral agrega una tablet, un celular, un iPad o un portátil a un PC con Windows 10 u 11 como un monitor más, por Wi-Fi o por cable USB-C. El dispositivo solo necesita su navegador: no se instala nada en él.',
     steps: [
-      { title: 'Instala Vitral en el PC', text: 'Ejecuta el instalador de un solo comando en PowerShell, o descarga el .zip, descomprímelo y abre vitral.exe. El instalador no necesita permisos de administrador.' },
+      { title: 'Instala Vitral en el PC', text: 'Ejecuta el instalador de un solo comando en PowerShell, o descarga el .zip, descomprímelo y abre vitral.exe. El instalador no necesita permisos de administrador. Extender la pantalla y abrir el firewall piden permisos de administrador una vez.' },
       { title: 'Permítelo si Windows avisa', text: 'Esta beta aún no está firmada. Si Windows muestra «Windows protegió su PC», haz clic en «Más información» y luego en «Ejecutar de todas formas».' },
       { title: 'Conecta el dispositivo', text: 'Pon la tablet o el celular en la misma red Wi-Fi que el PC, o conéctalo con un cable USB-C.' },
       { title: 'Escanea el código QR', text: 'En Vitral, elige extender el escritorio o duplicarlo y escanea el código QR con el dispositivo. La pantalla se abre en su navegador.' },

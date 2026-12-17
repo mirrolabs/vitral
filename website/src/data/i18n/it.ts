@@ -116,7 +116,7 @@ const it: Copy = {
       title: 'Installa con un comando',
       windows: 'Windows · in PowerShell',
       linux: 'Linux · in un terminale',
-      note: 'Solo per il tuo utente, senza amministratore. Controlla lo SHA-256 e poi apre Vitral.',
+      note: 'Solo per il tuo utente, senza amministratore. Controlla lo SHA-256 e poi apre Vitral. Su Windows, estendere lo schermo e aprire il firewall richiedono una volta i permessi di amministratore.',
       script: 'Leggi lo script',
       copy: 'Copia',
       copied: 'Copiato',

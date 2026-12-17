@@ -17,7 +17,7 @@ const vi: GuidesCopy = {
     h1: 'Dùng máy tính bảng hoặc điện thoại làm màn hình phụ trên Windows',
     lead: 'Vitral thêm máy tính bảng, điện thoại, iPad hoặc laptop vào PC Windows 10 hoặc 11 thành một màn hình nữa, qua Wi-Fi hoặc cáp USB-C. Thiết bị chỉ cần trình duyệt: không cài gì trên đó.',
     steps: [
-      { title: 'Cài Vitral trên PC', text: 'Chạy trình cài đặt một lệnh trong PowerShell, hoặc tải tệp .zip, giải nén rồi mở vitral.exe. Trình cài đặt không cần quyền quản trị.' },
+      { title: 'Cài Vitral trên PC', text: 'Chạy trình cài đặt một lệnh trong PowerShell, hoặc tải tệp .zip, giải nén rồi mở vitral.exe. Trình cài đặt không cần quyền quản trị. Mở rộng màn hình và mở tường lửa cần quyền quản trị một lần.' },
       { title: 'Cho phép nếu Windows cảnh báo', text: 'Bản beta này chưa được ký. Nếu Windows hiện “Windows đã bảo vệ PC của bạn”, hãy bấm “Thêm thông tin”, rồi “Vẫn chạy”.' },
       { title: 'Kết nối thiết bị', text: 'Cho máy tính bảng hoặc điện thoại vào cùng mạng Wi-Fi với PC, hoặc nối bằng cáp USB-C.' },
       { title: 'Quét mã QR', text: 'Trong Vitral, chọn mở rộng hoặc phản chiếu màn hình, rồi quét mã QR bằng thiết bị. Màn hình mở trong trình duyệt của nó.' },

@@ -17,7 +17,7 @@ const tr: GuidesCopy = {
     h1: 'Windows’ta tableti veya telefonu ikinci monitör olarak kullanın',
     lead: 'Vitral, bir tableti, telefonu, iPad’i veya laptopu Windows 10 ya da 11 bilgisayara Wi-Fi veya USB-C kablo ile bir monitör daha olarak ekler. Cihaza yalnızca tarayıcısı gerekir: üzerine hiçbir şey kurulmaz.',
     steps: [
-      { title: 'Vitral’i bilgisayara kurun', text: 'PowerShell’de tek komutluk kurulumu çalıştırın veya .zip dosyasını indirip açın ve vitral.exe’yi başlatın. Kurulum yönetici izni gerektirmez.' },
+      { title: 'Vitral’i bilgisayara kurun', text: 'PowerShell’de tek komutluk kurulumu çalıştırın veya .zip dosyasını indirip açın ve vitral.exe’yi başlatın. Kurulum yönetici izni gerektirmez. Ekranı genişletmek ve güvenlik duvarını açmak bir kez yönetici izni ister.' },
       { title: 'Windows uyarırsa izin verin', text: 'Bu beta henüz imzalı değil. Windows “Windows bilgisayarınızı korudu” derse “Ek bilgi”ye, ardından “Yine de çalıştır”a tıklayın.' },
       { title: 'Cihazı bağlayın', text: 'Tableti veya telefonu bilgisayarla aynı Wi-Fi ağına alın ya da USB-C kabloyla bağlayın.' },
       { title: 'QR kodu tarayın', text: 'Vitral’de masaüstünü genişletmeyi veya yansıtmayı seçin ve QR kodu cihazla tarayın. Ekran cihazın tarayıcısında açılır.' },

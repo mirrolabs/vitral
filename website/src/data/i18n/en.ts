@@ -116,7 +116,7 @@ const en: Copy = {
       title: 'Install with one command',
       windows: 'Windows · in PowerShell',
       linux: 'Linux · in a terminal',
-      note: 'For your user only, no administrator needed. It checks the SHA-256, then opens Vitral.',
+      note: 'For your user only, no administrator needed. It checks the SHA-256, then opens Vitral. On Windows, extending the screen and opening the firewall ask for administrator rights once.',
       script: 'Read the script',
       copy: 'Copy',
       copied: 'Copied',

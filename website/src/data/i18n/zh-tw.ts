@@ -116,7 +116,7 @@ const zhTw: Copy = {
       title: '一行指令安裝',
       windows: 'Windows · 在 PowerShell 中',
       linux: 'Linux · 在終端機中',
-      note: '只為目前使用者安裝，不需要系統管理員權限。先驗證 SHA-256，再開啟 Vitral。',
+      note: '只為目前使用者安裝，不需要系統管理員權限。先驗證 SHA-256，再開啟 Vitral。在 Windows 上，延伸螢幕與開放防火牆需要一次系統管理員權限。',
       script: '閱讀指令碼',
       copy: '複製',
       copied: '已複製',

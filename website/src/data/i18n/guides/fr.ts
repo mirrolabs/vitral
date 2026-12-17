@@ -17,7 +17,7 @@ const fr: GuidesCopy = {
     h1: 'Utiliser une tablette ou un téléphone comme second écran sous Windows',
     lead: 'Vitral ajoute une tablette, un téléphone, un iPad ou un portable à un PC Windows 10 ou 11 comme un moniteur de plus, en Wi-Fi ou par câble USB-C. L’appareil n’a besoin que de son navigateur : rien n’y est installé.',
     steps: [
-      { title: 'Installez Vitral sur le PC', text: 'Lancez l’installation en une commande dans PowerShell, ou téléchargez le .zip, décompressez-le et ouvrez vitral.exe. L’installation ne demande pas de droits d’administrateur.' },
+      { title: 'Installez Vitral sur le PC', text: 'Lancez l’installation en une commande dans PowerShell, ou téléchargez le .zip, décompressez-le et ouvrez vitral.exe. L’installation ne demande pas de droits d’administrateur. Étendre l’écran et ouvrir le pare-feu demandent une fois des droits d’administrateur.' },
       { title: 'Autorisez-le si Windows avertit', text: 'Cette bêta n’est pas encore signée. Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur « Informations complémentaires », puis sur « Exécuter quand même ».' },
       { title: 'Connectez l’appareil', text: 'Mettez la tablette ou le téléphone sur le même réseau Wi-Fi que le PC, ou branchez-le avec un câble USB-C.' },
       { title: 'Scannez le QR code', text: 'Dans Vitral, choisissez d’étendre le bureau ou de le dupliquer, puis scannez le QR code avec l’appareil. L’écran s’ouvre dans son navigateur.' },

@@ -116,7 +116,7 @@ const tr: Copy = {
       title: 'Tek komutla kurun',
       windows: 'Windows · PowerShell’de',
       linux: 'Linux · terminalde',
-      note: 'Yalnızca kullanıcınız için, yönetici gerekmez. SHA-256’yı denetler, sonra Vitral’i açar.',
+      note: 'Yalnızca kullanıcınız için, yönetici gerekmez. SHA-256’yı denetler, sonra Vitral’i açar. Windows’ta ekranı genişletmek ve güvenlik duvarını açmak bir kez yönetici izni ister.',
       script: 'Betiği okuyun',
       copy: 'Kopyala',
       copied: 'Kopyalandı',

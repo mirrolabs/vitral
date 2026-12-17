@@ -114,7 +114,7 @@ const es = {
       title: 'Instala con un comando',
       windows: 'Windows · en PowerShell',
       linux: 'Linux · en una terminal',
-      note: 'Solo para tu usuario, sin permisos de administrador. Comprueba el SHA-256 y abre Vitral.',
+      note: 'Solo para tu usuario, sin permisos de administrador. Comprueba el SHA-256 y abre Vitral. En Windows, extender la pantalla y abrir el firewall piden permisos de administrador una vez.',
       script: 'Leer el script',
       copy: 'Copiar',
       copied: 'Copiado',

@@ -116,7 +116,7 @@ const ko: Copy = {
       title: '명령 하나로 설치',
       windows: 'Windows · PowerShell에서',
       linux: 'Linux · 터미널에서',
-      note: '현재 사용자에게만 설치하며 관리자 권한이 필요 없습니다. SHA-256을 확인한 뒤 Vitral을 엽니다.',
+      note: '현재 사용자에게만 설치하며 관리자 권한이 필요 없습니다. SHA-256을 확인한 뒤 Vitral을 엽니다. Windows에서는 화면 확장과 방화벽 허용에 한 번 관리자 권한이 필요합니다.',
       script: '스크립트 읽기',
       copy: '복사',
       copied: '복사됨',

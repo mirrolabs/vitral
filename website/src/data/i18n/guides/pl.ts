@@ -17,7 +17,7 @@ const pl: GuidesCopy = {
     h1: 'Tablet lub telefon jako drugi monitor w Windows',
     lead: 'Vitral dodaje tablet, telefon, iPada lub laptopa do komputera z Windows 10 lub 11 jako kolejny monitor, przez Wi-Fi lub kabel USB-C. Urządzenie potrzebuje tylko przeglądarki: nic się na nim nie instaluje.',
     steps: [
-      { title: 'Zainstaluj Vitral na komputerze', text: 'Uruchom instalator jednym poleceniem w PowerShell albo pobierz .zip, rozpakuj go i otwórz vitral.exe. Instalator nie wymaga uprawnień administratora.' },
+      { title: 'Zainstaluj Vitral na komputerze', text: 'Uruchom instalator jednym poleceniem w PowerShell albo pobierz .zip, rozpakuj go i otwórz vitral.exe. Instalator nie wymaga uprawnień administratora. Rozszerzenie ekranu i otwarcie zapory wymagają jednorazowo uprawnień administratora.' },
       { title: 'Zezwól, jeśli Windows ostrzega', text: 'Ta beta nie jest jeszcze podpisana. Jeśli Windows pokaże „System Windows ochronił ten komputer”, kliknij „Więcej informacji”, a potem „Uruchom mimo to”.' },
       { title: 'Połącz urządzenie', text: 'Podłącz tablet lub telefon do tej samej sieci Wi-Fi co komputer albo połącz go kablem USB-C.' },
       { title: 'Zeskanuj kod QR', text: 'W Vitral wybierz rozszerzenie lub powielenie pulpitu i zeskanuj kod QR urządzeniem. Ekran otworzy się w jego przeglądarce.' },

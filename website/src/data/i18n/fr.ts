@@ -116,7 +116,7 @@ const fr: Copy = {
       title: 'Installer en une commande',
       windows: 'Windows · dans PowerShell',
       linux: 'Linux · dans un terminal',
-      note: 'Pour votre utilisateur seulement, sans administrateur. Il vérifie le SHA-256, puis ouvre Vitral.',
+      note: 'Pour votre utilisateur seulement, sans administrateur. Il vérifie le SHA-256, puis ouvre Vitral. Sous Windows, étendre l’écran et ouvrir le pare-feu demandent une fois des droits d’administrateur.',
       script: 'Lire le script',
       copy: 'Copier',
       copied: 'Copié',

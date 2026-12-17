@@ -32,7 +32,7 @@ const facts = [
 const install = DOWNLOADS_PUBLIC
   ? [
       `- One command, for the user only, with no administrator rights; it checks the download's SHA-256, then opens Vitral:
-  - Windows (PowerShell): \`irm ${SITE_URL}/install.ps1 | iex\`
+  - Windows (PowerShell): \`irm ${SITE_URL}/install.ps1 | iex\`; extending the screen and opening the firewall later ask for administrator rights once
   - Linux (terminal): \`curl -fsSL ${SITE_URL}/install.sh | sh\``,
       `- Or the packages at ${urlFor('en')}#download${REPO_PUBLIC ? ` and ${REPO_URL}/releases` : ''}: Windows \`.zip\` (unzip it and open \`vitral.exe\`), Linux \`.tar.gz\` (unpack it and run \`vitral\`).`,
     ]

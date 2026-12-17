@@ -16,7 +16,7 @@ const zhTw: GuidesCopy = {
     h1: '在 Windows 上把平板或手機當第二螢幕',
     lead: 'Vitral 可以透過 Wi-Fi 或 USB-C 線，把平板、手機、iPad 或筆電加入為 Windows 10 或 11 電腦的另一台顯示器。裝置只需要瀏覽器，不必安裝任何東西。',
     steps: [
-      { title: '在電腦上安裝 Vitral', text: '在 PowerShell 中執行一行指令安裝，或下載 .zip，解壓縮後開啟 vitral.exe。安裝不需要系統管理員權限。' },
+      { title: '在電腦上安裝 Vitral', text: '在 PowerShell 中執行一行指令安裝，或下載 .zip，解壓縮後開啟 vitral.exe。安裝不需要系統管理員權限。延伸螢幕與開放防火牆需要一次系統管理員權限。' },
       { title: 'Windows 警告時允許執行', text: '這個測試版尚未簽署。如果 Windows 顯示「Windows 已保護您的電腦」，請按「其他資訊」，再按「仍要執行」。' },
       { title: '連接裝置', text: '讓平板或手機和電腦連上同一個 Wi-Fi，或用 USB-C 線連接。' },
       { title: '掃描 QR 碼', text: '在 Vitral 中選擇延伸或鏡像桌面，再用裝置掃描 QR 碼，螢幕會在它的瀏覽器中開啟。' },

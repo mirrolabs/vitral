@@ -17,7 +17,7 @@ const nl: GuidesCopy = {
     h1: 'Gebruik een tablet of telefoon als tweede scherm op Windows',
     lead: 'Vitral voegt een tablet, telefoon, iPad of laptop toe aan een pc met Windows 10 of 11 als extra monitor, via wifi of een USB-C-kabel. Het toestel heeft alleen zijn browser nodig: er wordt niets op geïnstalleerd.',
     steps: [
-      { title: 'Installeer Vitral op de pc', text: 'Voer de installatie met één opdracht uit in PowerShell, of download de .zip, pak hem uit en open vitral.exe. De installatie heeft geen beheerdersrechten nodig.' },
+      { title: 'Installeer Vitral op de pc', text: 'Voer de installatie met één opdracht uit in PowerShell, of download de .zip, pak hem uit en open vitral.exe. De installatie heeft geen beheerdersrechten nodig. Het scherm uitbreiden en de firewall openen vragen eenmalig om beheerdersrechten.' },
       { title: 'Sta het toe als Windows waarschuwt', text: 'Deze bèta is nog niet ondertekend. Toont Windows „Uw pc is beveiligd door Windows”, klik dan op „Meer informatie” en daarna op „Toch uitvoeren”.' },
       { title: 'Verbind het toestel', text: 'Zet de tablet of telefoon op hetzelfde wifinetwerk als de pc, of sluit hem aan met een USB-C-kabel.' },
       { title: 'Scan de QR-code', text: 'Kies in Vitral of je het bureaublad uitbreidt of spiegelt, en scan de QR-code met het toestel. Het scherm opent in zijn browser.' },

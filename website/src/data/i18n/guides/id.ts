@@ -17,7 +17,7 @@ const id: GuidesCopy = {
     h1: 'Jadikan tablet atau HP monitor kedua di Windows',
     lead: 'Vitral menambahkan tablet, HP, iPad, atau laptop ke PC Windows 10 atau 11 sebagai satu monitor lagi, lewat Wi-Fi atau kabel USB-C. Perangkat hanya butuh browsernya: tidak ada yang dipasang di sana.',
     steps: [
-      { title: 'Pasang Vitral di PC', text: 'Jalankan pemasang satu perintah di PowerShell, atau unduh .zip, ekstrak, lalu buka vitral.exe. Pemasang tidak butuh hak administrator.' },
+      { title: 'Pasang Vitral di PC', text: 'Jalankan pemasang satu perintah di PowerShell, atau unduh .zip, ekstrak, lalu buka vitral.exe. Pemasang tidak butuh hak administrator. Memperluas layar dan membuka firewall meminta hak administrator satu kali.' },
       { title: 'Izinkan jika Windows memperingatkan', text: 'Beta ini belum ditandatangani. Jika Windows menampilkan “Windows melindungi PC Anda”, klik “Info selengkapnya”, lalu “Tetap jalankan”.' },
       { title: 'Hubungkan perangkat', text: 'Sambungkan tablet atau HP ke Wi-Fi yang sama dengan PC, atau hubungkan dengan kabel USB-C.' },
       { title: 'Pindai kode QR', text: 'Di Vitral, pilih memperluas (extend) atau mencerminkan (mirror) desktop, lalu pindai kode QR dengan perangkat. Layar terbuka di browsernya.' },
