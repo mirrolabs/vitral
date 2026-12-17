@@ -27,8 +27,8 @@ What Vitral adds is knowing which addresses are on a cable (`vitral-transport::u
 - **Windows**: an adapter is a USB link when its description names one: "Remote NDIS
   based Internet Sharing Device" (Android), "UsbNcm Host Device" (NCM),
   "USB Ethernet/RNDIS Gadget", "Apple Mobile Device Ethernet" (iPhone). PowerShell lists
-  them with their addresses (`Get-NetIPAddress`, `Get-NetAdapter`); no new call to
-  Windows is made.
+  them with their addresses through .NET's `NetworkInterface.GetAllNetworkInterfaces()`;
+  no new call to Windows is made.
 
 With that:
 
@@ -69,6 +69,13 @@ an address in a page cannot carry.
    Personal Hotspot, Allow Others to Join; on Windows, iTunes or the Apple Devices app
    provides the driver. A Wi-Fi-only iPad has no Personal Hotspot, and no link over USB.
 3. Start sharing on the computer, then scan the code on the device as usual.
+
+An Android device with USB debugging on can also connect without tethering: the
+application finds it with `adb` and maps the sender's port onto the device
+(`adb reverse`), so its browser reaches the sender at `http://127.0.0.1:<port>`, and
+*Open over USB* opens Vitral's page on it (`crates/vitral-app/src/usb_connect.rs`). The
+device asks once to allow the computer's debugging, and `adb` must be installed, which
+the application offers to do.
 
 Tethering also offers the phone's internet to the computer, which may take it as its
 own route. To keep the computer's own network for everything else:

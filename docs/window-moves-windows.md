@@ -116,7 +116,7 @@ covered), sent as a layer, placed and stacked with `LayerPlace`; a move is then 
    visible window its frame read once, whether it is cloaked, minimized or a
    click-through overlay. `capture/window_list.rs` keeps the windows shown on the
    monitor, in its pixels, in stacking order (`on_monitor`, tested on Linux), and gives
-   them with `Latest::set_stacked_windows`. On Linux, where the sender is tested on X11,
+   them with `Latest::set_stacked_windows_with_classes`. On Linux, where the sender is tested on X11,
    `xcap` lists them as before, without an order.
 2. **Copies around the windows above** (`moves::covered`). Where the list is stacked and
    the whole window's copy is refused, the part of the window that the windows above it
@@ -155,7 +155,7 @@ about 230 000 bytes, some 18 times fewer.
 
 - **Here (Linux).** The cutting around windows above, the choice of the windows on a
   monitor and their order, and the copies they make, are unit tests that run on every
-  system; `vitral-win32` and `vitral-windows` pass Clippy for `x86_64-pc-windows-gnu`.
+  system; the CI workflow's Windows option runs Clippy and the tests on Windows.
 - **On a Windows desktop.**
   - That `EnumWindows` gives the stacking order, topmost first: this note relies on it as
     observed behaviour, not as a documented guarantee; and the place in it of the window

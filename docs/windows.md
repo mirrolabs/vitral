@@ -2,8 +2,8 @@
 
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 
-**Status:** in development (roadmap stage 2d). Level 1 works on X11, where it is
-tested, and on a Windows computer.
+**Status:** in development (roadmap stage 2d). Level 1 and the first step of level 2
+work on Windows computers; they are also tested on X11 (*Tests*, below).
 
 `vitral-windows` shows a monitor of a Windows computer on Vitral receivers: browsers,
 the desktop receiver, or the application. Mirroring needs no driver and no
@@ -152,7 +152,7 @@ section and in the package's `LEEME - README.txt` (`scripts/download-readme/`):
   again at once; a second down of a finger already touching lifts it first. A frame
   refused as too soon (`ERROR_NOT_READY`) is played again a millisecond later; any
   other refusal takes every finger away and starts touch injection again.
-  The web receiver keeps a finger's tremble out of its taps (`vitral-web::slop`): a
+  The web receiver keeps a finger's tremble out of its taps (`vitral-web::tap_slop`): a
   finger stays where it touched while within 8 CSS pixels of there, then catches up
   with it over the next 8. On a small device a CSS pixel is several pixels of the
   desktop, and programs take a contact that moved past their own slop (Chrome: 15
@@ -177,13 +177,14 @@ section and in the package's `LEEME - README.txt` (`scripts/download-readme/`):
 
 - **Processor.** With `--capture read`, reading the whole screen costs processor time
   even while it stays still.
-- **Video.** An area where a video plays goes as an H.264 video layer, coded by the
-  system's hardware encoder through Media Foundation (`vitral-win32`), as `vitral-display`
+- **Video.** An area where a video plays goes as an AV1, HEVC or H.264 video layer,
+  coded by the system's hardware encoder through Media Foundation (`vitral-win32`), as `vitral-display`
   does with VA-API or NVENC. `--check-video` codes 60 pictures and prints the encoder,
   the time and size of each. On a laptop with Intel graphics it chose Intel Quick Sync
   Video: one coded picture for each picture given, 4 to 13 ms each after the first
   (30 ms, a key frame), 4.3 Mbit/s for 1280x720 bars moving at 60 pictures a second. Without
-  a hardware encoder the area goes losslessly like the rest of the screen.
+  a hardware encoder, the processor encodes the area (Windows' own H.264 encoder),
+  except on an ARM processor, where it goes losslessly like the rest of the screen.
   `--stress-video` works each codec's encoder the ways the sender does (sizes a tablet's
   video areas take, bit rates changed while it runs, key frames, encoders dropped while
   busy or replaced from another thread, two at once), saying each step before it takes it:
@@ -349,7 +350,8 @@ vitral-windows --extend --web 0.0.0.0:7421  # browsers show a new monitor
   mode. Adding a display leaves the others as they are.
 - **Scaled for its device.** A tablet's display is scaled to 175 % and a phone's to 150 %
   (Windows' own scale elsewhere), where text at 100 % is small and soft; the application
-  offers another scale for each device (Auto, 125, 150, 175 or 200 %), remembered with the
+  offers another scale for each device (Auto, or 100 to 250 % in steps of 25), remembered
+  with the
   display (`displays.txt`, `scale Vitral 1=175`). Windows offers no documented call for a
   monitor's scale: `vitral-win32::scale` uses the request types Windows' own settings use.
 - **Kept while the application runs.** Stop, then Share again, finds each display as it
@@ -453,8 +455,8 @@ vitral-windows --extend --web 0.0.0.0:7421  # browsers show a new monitor
 
 ## Removing Vitral
 
-Vitral has no installer: it runs from the folder it was unzipped to. What it installs
-on the computer outside that folder is removed in one step, as an administrator: in the
+Vitral runs from its folder: the one it was unzipped to, or the one the command installs
+it in (*Installing Vitral*, above). What it installs on the computer outside that folder is removed in one step, as an administrator: in the
 application, *Advanced options* > *Remove Vitral from this computer…*, which asks
 first in the window, stops sharing and has Windows ask for permission; or by hand:
 
@@ -555,5 +557,6 @@ clicks a terminal and types a line, which must reach it; the picture must have t
 screen's size and the receiver must be asked to hide its own cursor. It needs `Xvfb`,
 `xterm` and `xdotool`. `scripts/windows-drag-test.sh` drags a window under a window
 manager and checks that copies cut what is sent and keep the picture exact; it also
-needs `mutter` and `dbus-daemon`. The Windows build is checked with
-`cargo clippy -p vitral-windows --target x86_64-pc-windows-gnu -- -D warnings`.
+needs `mutter` and `dbus-daemon`. On Windows, the CI workflow's Windows option runs
+`cargo clippy` and `cargo test` for the whole workspace and codes and decodes video through
+Media Foundation; the driver's own workflow installs and tests the display driver.
