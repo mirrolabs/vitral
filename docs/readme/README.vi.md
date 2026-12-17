@@ -134,7 +134,8 @@ Thêm (tiếng Anh): [tổng quan](../overview.md) · [kiến trúc](../architec
 
 Bạn cần một bộ công cụ Rust ổn định gần đây. Trên Linux, cần thêm `libxkbcommon-dev`,
 `libpipewire-0.3-dev`, `clang`, `libgstreamer1.0-dev`,
-`libgstreamer-plugins-base1.0-dev` và `libasound2-dev`.
+`libgstreamer-plugins-base1.0-dev`, `libasound2-dev`, `libgbm-dev`,
+`libwayland-dev` và `libxcb1-dev`.
 
 ```sh
 git clone https://github.com/mirrolabs/vitral
@@ -163,6 +164,14 @@ làm màn hình, trong trình duyệt.
 
 **Màn hình của tôi có đi qua máy chủ không?**
 Không. Hình ảnh được mã hóa và truyền thẳng qua mạng cục bộ hoặc cáp USB.
+
+**Có cần đầu cắm HDMI giả (dummy plug) không?**
+Không. Trên Windows, driver màn hình riêng của Vitral thêm các màn hình; trên Linux, môi
+trường desktop thêm chúng (GNOME, KDE Plasma 6, Sway hoặc Hyprland, trong phiên Wayland).
+
+**Còn máy tính bảng nhỏ cạnh màn hình độ phân giải cao?**
+Màn hình của mỗi thiết bị có tỉ lệ riêng: mặc định 175 % trên máy tính bảng và 150 % trên
+điện thoại, từ 100 đến 250 % trong ứng dụng, nơi desktop cho phép.
 
 **Có miễn phí không?**
 Có. Vitral là mã nguồn mở theo giấy phép AGPL-3.0, và có giấy phép thương mại cho các sản

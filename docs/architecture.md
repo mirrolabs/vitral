@@ -37,8 +37,12 @@
 | `vitral-display` | A receiver as a monitor of a Linux desktop: GNOME and KDE Plasma 6, recorded through PipeWire; Sway, Hyprland and labwc, recorded through screencopy. |
 | `vitral-compositor` | Wayland compositor whose screen is a receiver (Linux). |
 | `vitral-sender` | What every sender shares: links to receivers, input, `--stats`; GNOME's interfaces behind the `gnome` feature. |
-| `vitral-video` | Video encoding for video layers, through the system's codecs: GStreamer on Linux. Vitral bundles no codec. |
-| `vitral-fuzz` | Fuzz targets: decoding, the receiver core, whole sessions. |
+| `vitral-windows` | A receiver as a monitor of a Windows computer, extended through Vitral's display driver or mirrored. |
+| `vitral-win32` | The calls to Windows no safe library offers; the only crate with `unsafe` code. |
+| `vitral-video` | Video encoding and decoding for video layers, through the system's codecs: GStreamer on Linux, Media Foundation on Windows. Vitral bundles no codec. |
+| `vitral-audio` | The computer's sound, recorded and coded as Opus for the receivers. |
+| `vitral-app` | The application, `vitral`, which runs the senders and the desktop receiver. |
+| `vitral-fuzz` | Fuzz targets: decoding, the codec, the receiver core, whole sessions, cursor datagrams, the sender's input. |
 
 The engine and the receiver core perform no I/O. They take and return `Message` values,
 which keeps them deterministic and easy to test.
@@ -151,12 +155,13 @@ data against its declared size, and total memory against configurable limits.
 
 | Component | Purpose |
 |-----------|---------|
-| USB links | Android accessory mode and Linux USB gadget mode. |
-| Video layers | Hardware-encoded video and passthrough of already-compressed streams. |
+| USB links | Android accessory mode. |
+| Video layers | Passthrough of already-compressed streams, and video layers made by `vitral-compositor`. |
 
 ## Known limitations of version 0
 
 - Composition is done on the CPU. A commit recomposes only the area that changed since
   the previous one, but every layer under that area is drawn again.
-- One TCP link carries all outputs. Flow control limits the frames in flight per output
-  (spec section 4.3); there is no bandwidth estimation yet.
+- One link carries all the outputs of a receiver. Flow control limits the frames in
+  flight per output (spec section 4.3), and the bytes of each frame follow the link's
+  delay (`crates/vitral-sender/src/rate.rs`); the link's capacity is not estimated.

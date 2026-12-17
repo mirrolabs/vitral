@@ -46,7 +46,7 @@ website.
    of the address, the part after `#`:
 
    ```text
-   https://vitral.sh/receiver/#v=0&a=192.168.1.5:7443&h=<fingerprint>,<fingerprint>
+   https://vitral.sh/receiver/#v=0&a=192.168.1.5:7421&h=<fingerprint>,<fingerprint>
    ```
 
    A sender linked to devices by a USB cable adds the cable's addresses in `u`, which
@@ -67,8 +67,7 @@ website.
 
 Browsers accept a certificate named by its fingerprint only if it is valid for at most
 14 days and uses ECDSA. The sender therefore keeps a schedule of certificates: the
-current one and the next ones, made in advance, each valid for 14 days and overlapping
-the next. A new one starts every 6 days, each is valid for 13, and they are made eight
+current one and the next ones, made in advance, each overlapping the next. A new one starts every 6 days, each is valid for 13, and they are made eight
 weeks ahead. The QR code carries the fingerprints of the current certificate and of the
 next one, which keeps the code small; the page keeps the address it was opened with.
 During each session the sender also tells the page the fingerprints of up to 16
@@ -83,7 +82,8 @@ link *or scan another code*).
 
 - WebTransport sessions only from the page's origin: `https://vitral.sh` for the
   project's page, or the origin of a page the user publishes themselves (see *Hosting
-  the page yourself*).
+  the page yourself*); and the sender's own page opened on the same computer
+  (`http://127.0.0.1` or `http://localhost`, at the sender's port).
 - After that, only paired devices, or a pairing with the code, as on every link.
 
 ### Linking, and linking again
@@ -125,7 +125,7 @@ link *or scan another code*).
   minute away.
 - **Spaced from their start.** A link that closes before the sender's first record is
   followed by the next 2 s after it *started*, not after it closed
-  (`ways::wait_before_next`). A phone's first link, given up after 1.5 s and followed 2 s
+  (`routes::wait_before_next`). A phone's first link, given up after 1.5 s and followed 2 s
   later, held its first picture back 3.5 s.
 - **Saying what to check.** After 10 s looking for the computer, the page no longer
   just says it reconnects: it says it cannot find the computer, to check that Vitral
@@ -146,12 +146,12 @@ link *or scan another code*).
 
 Senders take `--web-page`:
 
-- the address of the published page, `https://vitral.sh/receiver/`, which will be the
-  default once the page is published there;
+- the address of the published page, `https://vitral.sh/receiver/`, which the
+  application gives its senders by default;
 - the address of a copy the user publishes themselves (see *Hosting the page
   yourself*);
-- `local`, the default until then: the QR code points to the page the sender serves
-  itself, over plain HTTP, and nothing is loaded from any website.
+- `local`, the default of a sender run on its own: the QR code points to the page the
+  sender serves itself, over plain HTTP, and nothing is loaded from any website.
 
 The sender serves its own page in every case, at `http://<computer>:<port>`. That page
 is not a secure context, so on another device it has neither WebCodecs nor
@@ -263,7 +263,7 @@ names the computer, as it introduced itself, and the screen's rate, and offers:
 - *Disconnect*, and a link to support Vitral.
 
 Three fingers that tap the picture open or close the keyboard. The texts follow the
-browser's language, Spanish or English.
+browser's language, among the 18 the page speaks, English otherwise.
 
 The same page runs over HTTPS from the website and over plain HTTP from a sender. Over
 plain HTTP it is not a secure page, and the browser withholds what needs one: the menu
@@ -314,9 +314,9 @@ How the website and the receiver page are published:
   `/download/` (`vitral-windows-x86_64.zip`, `vitral-linux-x86_64.tar.gz` and their
   `SHA256SUMS`), which the website's Download section links to: the same files as the
   release, with the same SHA-256, signatures and provenance ([releasing.md](releasing.md)).
-  They are never committed. The run's "Publish the downloads", ticked by
-  default, can be unticked to publish the site alone; the section then says they are
-  coming.
+  They are never committed. The run's "Publish the downloads", unticked by
+  default, must be ticked for them to be published; without it the site is published
+  alone and the section says they are coming.
   `PAGES=target/pages node scripts/web-test.cjs` tests the built site served over HTTPS
   from another origin, as the website serves it.
 - **One origin, one rule.** The website and the receiver page share an origin, so they
@@ -342,8 +342,8 @@ How the website and the receiver page are published:
   address, and what browsers keep for it, stay the same.
 - **Accounts.** Every account that can publish to the repository or change the DNS uses
   two-factor authentication, preferably a hardware key.
-- **Default.** Once the page is published there, `--web-page` defaults to it; until
-  then senders default to `local`.
+- **Default.** The application gives its senders the published page; a sender run on
+  its own defaults to `local`.
 
 ## Steps
 
@@ -351,7 +351,8 @@ How the website and the receiver page are published:
    `webtransport`), with the certificate schedule, `--web-page` and the QR code.
 2. Done: the WebTransport link in the browser receiver, the sender's address kept for
    the next visit, and the fallback to the WebSocket after three links that bring
-   nothing, where the sender served the page.
+   nothing (eight once a link has worked), where the sender served the page.
 3. Trying it on real devices: Chrome on Android, Safari on an iPad, Firefox.
 4. Publishing, as above, with a reproducibility check in continuous integration.
-5. The sender tells a connected page the fingerprints of its upcoming certificates.
+5. Done: the sender tells a connected page the fingerprints of its upcoming
+   certificates.

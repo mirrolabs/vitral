@@ -9,9 +9,9 @@ measurement happens in each search engine's own tools, never on the page.
 
 ## What the site already does
 
-- **Pages.** In each of the 18 languages: the home page and three guides (a tablet or
+- **Pages.** In each of the 18 languages: the home page and four guides (a tablet or
   phone as a second monitor on Windows; the same on Linux; a wireless second screen over
-  Wi-Fi, with USB-C as the option). 72 pages, each with its own `<title>` (60 characters
+  Wi-Fi, with USB-C as the option; a Raspberry Pi). 90 pages, each with its own `<title>` (60 characters
   at most) and description (155 at most), written around the phrases people search in
   that language.
 - **Languages.** Every page names its canonical address and all 18 language versions of

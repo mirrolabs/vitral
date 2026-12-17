@@ -137,7 +137,8 @@ Selengkapnya (bahasa Inggris): [ikhtisar](../overview.md) · [arsitektur](../arc
 
 Anda memerlukan toolchain Rust stabil yang baru. Di Linux, juga `libxkbcommon-dev`,
 `libpipewire-0.3-dev`, `clang`, `libgstreamer1.0-dev`,
-`libgstreamer-plugins-base1.0-dev`, dan `libasound2-dev`.
+`libgstreamer-plugins-base1.0-dev`, `libasound2-dev`, `libgbm-dev`,
+`libwayland-dev`, dan `libxcb1-dev`.
 
 ```sh
 git clone https://github.com/mirrolabs/vitral
@@ -166,6 +167,14 @@ menjadi layar, lewat browsernya.
 
 **Apakah layar saya lewat server?**
 Tidak. Layar dikirim terenkripsi, langsung lewat jaringan lokal Anda atau kabel USB.
+
+**Apakah perlu colokan HDMI dummy?**
+Tidak. Di Windows, driver layar milik Vitral sendiri yang menambahkan layar; di Linux,
+desktop yang menambahkannya (GNOME, KDE Plasma 6, Sway, atau Hyprland, dalam sesi Wayland).
+
+**Bagaimana dengan tablet kecil di samping monitor beresolusi tinggi?**
+Layar setiap perangkat punya skalanya sendiri: bawaannya 175 % di tablet dan 150 % di
+ponsel, dari 100 hingga 250 % di aplikasi, jika desktop mengizinkannya.
 
 **Apakah gratis?**
 Ya. Vitral bersumber terbuka di bawah AGPL-3.0, dan tersedia lisensi komersial untuk produk

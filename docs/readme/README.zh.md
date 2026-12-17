@@ -120,7 +120,7 @@ Vitral 也是一个可嵌入的引擎：[`vitral-engine`](../../crates/vitral-en
 
 <br>
 
-需要较新的 Rust 稳定版工具链。在 Linux 上还需要 `libxkbcommon-dev`、 `libpipewire-0.3-dev`、`clang`、`libgstreamer1.0-dev`、 `libgstreamer-plugins-base1.0-dev` 和 `libasound2-dev`。
+需要较新的 Rust 稳定版工具链。在 Linux 上还需要 `libxkbcommon-dev`、 `libpipewire-0.3-dev`、`clang`、`libgstreamer1.0-dev`、 `libgstreamer-plugins-base1.0-dev`、`libasound2-dev`、`libgbm-dev`、`libwayland-dev` 和 `libxcb1-dev`。
 
 ```sh
 git clone https://github.com/mirrolabs/vitral
@@ -144,6 +144,10 @@ cargo test --workspace              # the tests
 **哪些电脑可以共享屏幕？** Windows 10 和 11，以及使用 GNOME、KDE Plasma、Sway、Hyprland 或 Raspberry Pi OS 的 Linux。Mac 可以在浏览器中作为屏幕使用。
 
 **我的屏幕会经过服务器吗？** 不会。画面加密后直接通过你的局域网或 USB 线传输。
+
+**需要 HDMI 假负载（dummy plug）吗？** 不需要。在 Windows 上由 Vitral 自己的显示驱动程序添加屏幕；在 Linux 上由桌面添加（Wayland 会话中的 GNOME、KDE Plasma 6、Sway 或 Hyprland）。
+
+**小平板放在高分辨率显示器旁边呢？** 每台设备的屏幕都有自己的缩放比例：默认平板 175 %、手机 150 %，在桌面允许的情况下，可在应用中设为 100 至 250 %。
 
 **免费吗？** 免费。Vitral 以 AGPL-3.0 开源，闭源产品可以获取商业许可。
 

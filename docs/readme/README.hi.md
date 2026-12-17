@@ -136,7 +136,8 @@ Vitral एक एम्बेड किया जा सकने वाला �
 
 आपको हाल का स्टेबल Rust टूलचेन चाहिए। Linux पर इसके अलावा `libxkbcommon-dev`,
 `libpipewire-0.3-dev`, `clang`, `libgstreamer1.0-dev`,
-`libgstreamer-plugins-base1.0-dev` और `libasound2-dev`।
+`libgstreamer-plugins-base1.0-dev`, `libasound2-dev`, `libgbm-dev`,
+`libwayland-dev` और `libxcb1-dev`।
 
 ```sh
 git clone https://github.com/mirrolabs/vitral
@@ -165,6 +166,14 @@ Windows 10 और 11, और GNOME, KDE Plasma, Sway, Hyprland या Raspberry 
 
 **क्या मेरी स्क्रीन किसी सर्वर से होकर जाती है?**
 नहीं। यह एन्क्रिप्टेड होकर सीधे आपके लोकल नेटवर्क या USB केबल से जाती है।
+
+**क्या डमी HDMI प्लग चाहिए?**
+नहीं। Windows पर Vitral का अपना डिस्प्ले ड्राइवर स्क्रीन जोड़ता है; Linux पर डेस्कटॉप उन्हें जोड़ता है
+(Wayland सेशन में GNOME, KDE Plasma 6, Sway या Hyprland)।
+
+**और तेज़ रिज़ॉल्यूशन वाले मॉनिटर के पास छोटा टैबलेट?**
+हर डिवाइस की स्क्रीन का अपना स्केल होता है: डिफ़ॉल्ट रूप से टैबलेट पर 175 % और फ़ोन पर 150 %, ऐप में
+100 से 250 % तक, जहाँ डेस्कटॉप इसकी अनुमति देता है।
 
 **क्या यह मुफ़्त है?**
 हाँ। Vitral AGPL-3.0 के तहत ओपन सोर्स है, और बंद उत्पादों के लिए कमर्शियल लाइसेंस उपलब्ध हैं।

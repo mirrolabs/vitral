@@ -120,7 +120,7 @@ Vitral は組み込んで使えるエンジンでもあります：[`vitral-engi
 
 <br>
 
-最近の安定版 Rust ツールチェーンが必要です。Linux ではさらに `libxkbcommon-dev`、 `libpipewire-0.3-dev`、`clang`、`libgstreamer1.0-dev`、 `libgstreamer-plugins-base1.0-dev`、`libasound2-dev` が必要です。
+最近の安定版 Rust ツールチェーンが必要です。Linux ではさらに `libxkbcommon-dev`、 `libpipewire-0.3-dev`、`clang`、`libgstreamer1.0-dev`、 `libgstreamer-plugins-base1.0-dev`、`libasound2-dev`、`libgbm-dev`、`libwayland-dev`、`libxcb1-dev` が必要です。
 
 ```sh
 git clone https://github.com/mirrolabs/vitral
@@ -144,6 +144,10 @@ cargo test --workspace              # the tests
 **画面を共有できるパソコンは？** Windows 10 と 11、そして GNOME、KDE Plasma、Sway、Hyprland、Raspberry Pi OS の Linux です。Mac はブラウザで画面として使えます。
 
 **画面はサーバーを経由しますか？** いいえ。暗号化されたまま、ローカルネットワークか USB ケーブルで直接届きます。
+
+**ダミー HDMI プラグは必要ですか？** いいえ。Windows では Vitral 独自のディスプレイドライバーが画面を追加し、Linux ではデスクトップが追加します（Wayland セッションの GNOME、KDE Plasma 6、Sway、Hyprland）。
+
+**高解像度モニターの横に小さなタブレットを置く場合は？** 各デバイスの画面には個別の拡大率があります。既定ではタブレットで 175 %、スマホで 150 %、アプリで 100〜250 % に変更できます（デスクトップが対応している場合）。
 
 **無料ですか？** はい。Vitral は AGPL-3.0 のオープンソースで、クローズドな製品向けには商用ライセンスがあります。
 
