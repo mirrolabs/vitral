@@ -32,7 +32,9 @@ The jobs, in order:
 2. **Build the application**: the *Binaries* workflow (reusable) builds the Windows and
    Linux programs from the tag, with the display driver from the *Display driver*
    workflow, and signs the Windows programs with Authenticode if
-   `WINDOWS_SIGNING_CERTIFICATE` is set.
+   `WINDOWS_SIGNING_CERTIFICATE` is set. The Linux programs are built on Ubuntu 24.04
+   and checked to need glibc 2.39 at most (`scripts/check-glibc.sh`), so they run on
+   Ubuntu 24.04, Linux Mint 22, Debian 13 and newer systems.
 3. **Pack, sign and attest**: packs, writes the checksums, signs with cosign (and checks
    each signature as users will), attests the provenance, and signs with GPG if
    `GPG_PRIVATE_KEY` is set. Permissions: `contents: read`, `id-token: write`,

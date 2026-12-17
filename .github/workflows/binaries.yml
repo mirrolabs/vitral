@@ -85,7 +85,9 @@ jobs:
       matrix:
         include:
           - { name: windows-x86_64, os: windows-latest, exe: ".exe", sender: vitral-windows, target: x86_64-pc-windows-msvc }
-          - { name: linux-x86_64, os: ubuntu-latest, exe: "", sender: vitral-display, target: x86_64-unknown-linux-gnu }
+          # The oldest Ubuntu the Linux package supports: a program linked on
+          # a newer glibc does not start on an older one (check-glibc.sh).
+          - { name: linux-x86_64, os: ubuntu-24.04, exe: "", sender: vitral-display, target: x86_64-unknown-linux-gnu }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -123,6 +125,11 @@ jobs:
       - if: matrix.name == 'linux-x86_64' || matrix.name == 'windows-x86_64'
         shell: bash
         run: rustup target add wasm32-unknown-unknown && scripts/build-web.sh
+      - name: Check the glibc the Linux programs need
+        if: runner.os == 'Linux'
+        run: >-
+          scripts/check-glibc.sh 2.39 target/release/vitral target/release/vitral-receiver
+          target/release/vitral-demo target/release/${{ matrix.sender }}
       - name: Collect binaries
         shell: bash
         run: |
