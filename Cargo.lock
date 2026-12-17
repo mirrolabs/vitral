@@ -5403,7 +5403,7 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
 name = "vitral-app"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "eframe",
  "png",
@@ -5418,7 +5418,7 @@ dependencies = [
 
 [[package]]
 name = "vitral-audio"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "gstreamer",
  "gstreamer-app",
@@ -5431,7 +5431,7 @@ dependencies = [
 
 [[package]]
 name = "vitral-codec"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "bytemuck",
  "lz4_flex",
@@ -5442,7 +5442,7 @@ dependencies = [
 
 [[package]]
 name = "vitral-compositor"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "clap",
  "smithay",
@@ -5458,7 +5458,7 @@ dependencies = [
 
 [[package]]
 name = "vitral-display"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "clap",
  "pipewire",
@@ -5478,7 +5478,7 @@ dependencies = [
 
 [[package]]
 name = "vitral-engine"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "rayon",
  "vitral-codec",
@@ -5489,7 +5489,7 @@ dependencies = [
 
 [[package]]
 name = "vitral-fuzz"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "vitral-codec",
  "vitral-engine",
@@ -5500,11 +5500,11 @@ dependencies = [
 
 [[package]]
 name = "vitral-proto"
-version = "0.1.0"
+version = "0.1.1"
 
 [[package]]
 name = "vitral-receiver"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "clap",
  "cpal",
@@ -5520,7 +5520,7 @@ dependencies = [
 
 [[package]]
 name = "vitral-receiver-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "vitral-codec",
  "vitral-proto",
@@ -5529,7 +5529,7 @@ dependencies = [
 
 [[package]]
 name = "vitral-sender"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "clap",
  "rayon",
@@ -5545,7 +5545,7 @@ dependencies = [
 
 [[package]]
 name = "vitral-tools"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "ab_glyph",
  "clap",
@@ -5562,7 +5562,7 @@ dependencies = [
 
 [[package]]
 name = "vitral-transport"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chacha20poly1305 0.10.1",
  "getrandom 0.3.4",
@@ -5585,7 +5585,7 @@ dependencies = [
 
 [[package]]
 name = "vitral-video"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "gstreamer",
  "gstreamer-app",
@@ -5597,7 +5597,7 @@ dependencies = [
 
 [[package]]
 name = "vitral-web"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "bytemuck",
  "getrandom 0.2.17",
@@ -5615,7 +5615,7 @@ dependencies = [
 
 [[package]]
 name = "vitral-win32"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "rayon",
  "windows 0.62.2",
@@ -5623,7 +5623,7 @@ dependencies = [
 
 [[package]]
 name = "vitral-windows"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "clap",
  "enigo",
