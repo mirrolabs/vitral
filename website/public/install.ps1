@@ -26,8 +26,9 @@
 # the SHA-256 itself. The fixed folder also keeps Windows' firewall from asking
 # again for each new copy of Vitral.
 #
-# To uninstall (runs `vitral-windows.exe --uninstall`, then deletes the folder
-# and the shortcuts):
+# To uninstall (runs `vitral-windows.exe --uninstall`, as an administrator
+# where what Vitral added takes one to remove, then deletes the folder and the
+# shortcuts):
 #
 #   & ([scriptblock]::Create((irm https://vitral.sh/install.ps1))) -Uninstall
 
@@ -84,17 +85,49 @@ param([switch]$Uninstall)
         Invoke-WebRequest -Uri $Url -OutFile $OutFile -UseBasicParsing
     }
 
+    # Runs `$Program --uninstall` and returns its exit code, or $null if
+    # Windows' permission is refused. It runs as the user first, which is
+    # enough where Vitral added nothing that takes an administrator to
+    # remove, then, if that fails, as an administrator, whom Windows asks
+    # for. Outside Windows (the installers' tests, under PowerShell 7) it
+    # runs once, as it is.
+    function Invoke-Removal([string]$Program) {
+        if ([Environment]::OSVersion.Platform -ne 'Win32NT') {
+            & $Program --uninstall | Out-Host
+            return $LASTEXITCODE
+        }
+        $process = Start-Process -FilePath $Program -ArgumentList '--uninstall' -Wait -PassThru -WindowStyle Hidden
+        if ($process.ExitCode -in 0, 3010) { return $process.ExitCode }
+        Write-Host 'Removing the display driver and the firewall rules takes an administrator; Windows asks for permission...'
+        try {
+            $process = Start-Process -FilePath $Program -ArgumentList '--uninstall' -Verb RunAs -Wait -PassThru -WindowStyle Hidden
+        } catch {
+            return $null
+        }
+        $process.ExitCode
+    }
+
     if ($Uninstall) {
         Stop-Vitral
         $windowsSender = Join-Path $Dir 'vitral-windows.exe'
         if (Test-Path $windowsSender) {
             # Removes what Vitral added to Windows: its display driver and its
-            # firewall rules. Windows may ask for permission.
+            # firewall rules. The folder stays until that is done, so that
+            # this can run again.
             Write-Host 'Removing what Vitral added to Windows...'
-            & $windowsSender --uninstall
-            if ($LASTEXITCODE -ne 0) { Write-Warning "vitral-windows.exe --uninstall ended with code $LASTEXITCODE." }
+            $code = Invoke-Removal $windowsSender
+            if ($null -eq $code) {
+                throw "Windows' permission was not given, so the display driver and the firewall rules stay, and so does $Dir. Run this again and allow it, or delete $Dir to leave them."
+            }
+            if ($code -eq 3010) {
+                Write-Host 'Windows finishes removing the display driver after a restart.'
+            } elseif ($code -ne 0) {
+                $log = "$env:ProgramData\Vitral\vitral-windows-admin.log"
+                throw "Not everything Vitral added to Windows could be removed (code $code), so $Dir stays; $log says what is left. Run this again."
+            }
         }
         Remove-Item $Dir, $StartMenu, $Desktop -Recurse -Force -ErrorAction SilentlyContinue
+        if (Test-Path $Dir) { throw "Could not delete $Dir; close what runs from it and run this again." }
         Write-Host "Vitral is uninstalled: $Dir and its shortcuts are deleted."
         Write-Host "Your settings and paired devices stay in $env:APPDATA\Vitral and $env:LOCALAPPDATA\Vitral;"
         Write-Host 'delete those folders too to forget them.'
